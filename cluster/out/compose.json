@@ -1,0 +1,524 @@
+{
+  "name": "crosszone",
+  "services": {
+    "net-roach1": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach1",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.11",
+          "aliases": [
+            "roach1"
+          ]
+        }
+      },
+      "ports": [
+        "26257:26257",
+        "8090:8080"
+      ]
+    },
+    "roach1": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach1",
+      "depends_on": [
+        "net-roach1"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach1:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach1:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1a",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach2": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach2",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.12",
+          "aliases": [
+            "roach2"
+          ]
+        }
+      }
+    },
+    "roach2": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach2",
+      "depends_on": [
+        "net-roach2"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach2:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach2:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1a",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach3": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach3",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.13",
+          "aliases": [
+            "roach3"
+          ]
+        }
+      }
+    },
+    "roach3": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach3",
+      "depends_on": [
+        "net-roach3"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach3:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach3:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1a",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach4": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach4",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.14",
+          "aliases": [
+            "roach4"
+          ]
+        }
+      }
+    },
+    "roach4": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach4",
+      "depends_on": [
+        "net-roach4"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach4:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach4:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1b",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach5": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach5",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.15",
+          "aliases": [
+            "roach5"
+          ]
+        }
+      }
+    },
+    "roach5": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach5",
+      "depends_on": [
+        "net-roach5"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach5:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach5:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1b",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach6": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach6",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.16",
+          "aliases": [
+            "roach6"
+          ]
+        }
+      }
+    },
+    "roach6": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach6",
+      "depends_on": [
+        "net-roach6"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach6:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach6:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1b",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach7": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach7",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.17",
+          "aliases": [
+            "roach7"
+          ]
+        }
+      }
+    },
+    "roach7": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach7",
+      "depends_on": [
+        "net-roach7"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach7:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach7:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1c",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach8": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach8",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.18",
+          "aliases": [
+            "roach8"
+          ]
+        }
+      }
+    },
+    "roach8": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach8",
+      "depends_on": [
+        "net-roach8"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach8:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach8:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1c",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-roach9": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "roach9",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.19",
+          "aliases": [
+            "roach9"
+          ]
+        }
+      }
+    },
+    "roach9": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-roach9",
+      "depends_on": [
+        "net-roach9"
+      ],
+      "command": [
+        "start",
+        "--insecure",
+        "--listen-addr=:26357",
+        "--advertise-addr=roach9:26357",
+        "--sql-addr=:26257",
+        "--advertise-sql-addr=roach9:26257",
+        "--http-addr=:8080",
+        "--join=roach1:26357,roach4:26357,roach7:26357",
+        "--locality=region=us-east-1,zone=us-east-1c",
+        "--cache=64MiB",
+        "--max-sql-memory=128MiB"
+      ]
+    },
+    "net-client1": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "client1",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.101",
+          "aliases": [
+            "client1"
+          ]
+        }
+      }
+    },
+    "client1": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-client1",
+      "depends_on": [
+        "net-client1"
+      ],
+      "entrypoint": [
+        "sleep",
+        "infinity"
+      ],
+      "init": true
+    },
+    "net-client2": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "client2",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.102",
+          "aliases": [
+            "client2"
+          ]
+        }
+      }
+    },
+    "client2": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-client2",
+      "depends_on": [
+        "net-client2"
+      ],
+      "entrypoint": [
+        "sleep",
+        "infinity"
+      ],
+      "init": true
+    },
+    "net-client3": {
+      "build": "../../netagent",
+      "image": "crosszone-netagent",
+      "init": true,
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "environment": {
+        "MEMBER_NAME": "client3",
+        "ZONE_DELAY": "500us",
+        "REGION_DELAY": "30ms"
+      },
+      "volumes": [
+        "./topology.txt:/topology.txt:ro"
+      ],
+      "networks": {
+        "xz": {
+          "ipv4_address": "172.28.0.103",
+          "aliases": [
+            "client3"
+          ]
+        }
+      }
+    },
+    "client3": {
+      "image": "cockroachdb/cockroach:v25.2.4",
+      "network_mode": "service:net-client3",
+      "depends_on": [
+        "net-client3"
+      ],
+      "entrypoint": [
+        "sleep",
+        "infinity"
+      ],
+      "init": true
+    }
+  },
+  "networks": {
+    "xz": {
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.28.0.0/24"
+          }
+        ]
+      }
+    }
+  }
+}

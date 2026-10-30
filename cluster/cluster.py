@@ -87,8 +87,8 @@ def read_topology():
 def netagent_service(m, zone_delay, region_delay):
     """Owns the member's network: adds delay and counts bytes (see netagent/)."""
     return {
-        "build": "../../netagent",           # relative to cluster/out/
         "image": "crosszone-netagent",
+        "pull_policy": "never",
         "init": True,                         # lets the container stop cleanly
         "cap_add": ["NET_ADMIN"],             # needed for tc and iptables
         "environment": {
@@ -179,9 +179,17 @@ def live_node_count():
     return int(words[-1])
 
 
+def build_netagent(quiet=False):
+    """"Build the netagent image once. Fixes issue where all 12 netagent services build
+    it themselves and causes it to fail."""
+    subprocess.run(["docker", "build", "-t", "crosszone-netagent", str(ROOT / "netagent")],
+                   check=True, capture_output=quiet)
+
+
 def up(preset, zone_delay="500us", region_delay="30ms", sql_port=SQL_PORT, ui_port=8090, quiet=False):
     generate(preset, zone_delay, region_delay, sql_port, ui_port)
-    subprocess.run(["docker", "compose", "-f", str(COMPOSE_FILE), "up", "-d", "--build", "--quiet-pull"],
+    build_netagent(quiet)
+    subprocess.run(["docker", "compose", "-f", str(COMPOSE_FILE), "up", "-d", "--quiet-pull"],
                    check=True, capture_output=quiet)
     deadline = time.time() + 120
 
