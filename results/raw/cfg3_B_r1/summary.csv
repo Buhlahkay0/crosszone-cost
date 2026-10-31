@@ -1,0 +1,2 @@
+run_id,config,preset,mix,repeat,started,warmup_s,duration_s,concurrency,targets,elapsed_s,errors,ops_total,ops_per_sec,avg_ms,p50_ms,p95_ms,p99_ms,pmax_ms
+cfg3_B_r1,3,three-zone,B,1,2026-10-30 22:52:52,60,300,8,3,300.0,0,583507,1945.0,4.1,2.9,9.4,23.1,2550.1
