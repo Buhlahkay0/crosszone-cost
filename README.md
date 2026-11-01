@@ -1,3 +1,24 @@
+Run an experiment from the project directory with Docker Desktop running:
+
+```powershell
+python3 run/run.py smoke
+python3 run/run.py single 2 A
+python3 run/run.py matrix
+```
+
+Use `smoke` for a short check, `single` for one experiment, or `matrix` for all
+configured experiments. After each measured run, `run.py` automatically prints
+the cost totals and saves `cost.csv` alongside that run's `traffic.csv`,
+`summary.csv`, and `workload.log` under `results/raw/<run_id>/`.
+
+The cost report contains traffic in GB, estimated AWS data-transfer cost in USD,
+and cost per million measured workload operations. Latency remains in the same
+run's `summary.csv`. Missing or zero operation counts leave the cost-per-million
+field blank. No separate command is needed to calculate costs for new runs.
+
+To recalculate an existing saved run, use
+`python3 cost_calc.py results/raw/cfg2_A_r1/traffic.csv`.
+
 ## traffic.csv
  
 One row per sender -> receiver -> traffic type. Bytes are counted at the **sender only**, so summing rows never double-counts.

@@ -10,7 +10,11 @@ Commonly used setups:
 Each run writes one folder in results/raw/:
     traffic.csv    bytes each machine SENT to each other machine
     summary.csv    one row: throughput and latency from the workload
+    cost.csv       traffic GB, estimated AWS transfer cost, and cost per million operations
     workload.log   the workload's full output
+
+Costs are calculated and printed automatically after every measured run.
+No separate cost-calculation command is needed for smoke, single, or matrix.
 
 Configs:
     1  single-zone   all 9 nodes in one zone           client1 talks to all 9 nodes
@@ -29,8 +33,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "cluster"))
-import cluster
+sys.path.insert(0, str(ROOT))
+from cluster import cluster
+from cost_calc import calculate_cost, cost_summary, print_totals, save_costs
 
 RESULTS = ROOT / "results" / "raw"
 CLIENT = "client1"
@@ -172,7 +177,13 @@ def run_single(config, mix, repeat, warmup, duration, topology):
         writer.writerow(summary)
     (folder / "workload.log").write_text(result.stdout + "\n--- stderr ---\n" + result.stderr)
 
-    # 6. Sanity line but cost script does the actual math
+    # 6. Calculate costs using this run's traffic and measured operation count.
+    operations = int(stats["ops_total"]) if stats["ops_total"] else None
+    costs = cost_summary(calculate_cost(traffic), operations)
+    save_costs(costs, folder / "cost.csv")
+    print_totals(costs)
+
+    # 7. Sanity line
     cross_zone_bytes = sum(r["bytes"] for r in traffic if r["cross_zone"])
     ops = float(stats["ops_total"] or 0)
     per_op = f"{cross_zone_bytes / ops:,.0f} bytes/op" if ops else "n/a"
