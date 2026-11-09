@@ -1,17 +1,24 @@
 """The entire run script for experimentation.
 
 Commonly used setups:
-    python3 run/run.py smoke                    # Confirms if everything is working. 20-second test of config 2, mix A
+    python3 run/run.py smoke                    # Confirms if everything is working. Short test of config 2, mix A
     python3 run/run.py single 2 A               # Single full run: config 2, mix A, repeat 1
     python3 run/run.py single 3 B --repeat 2    # Single full run: config 3, mix B, repeat 2
     python3 run/run.py matrix                   # Configs 1-3 x mixes A/B/C x 3 repeats
     python3 run/run.py matrix --configs 2 --mixes A C --repeats 1   # Self explanatory
 
+Every run gets a fresh cluster, then: load data -> warm-up (thrown away) -> measured run
+-> idle period with no workload (the traffic the cluster makes on its own).
+The warm-up is 5 minutes because a new cluster spends its first ~4 minutes on startup
+work that sends extra traffic between zones; this keeps that out of the measured run.
+
 Each run writes one folder in results/raw/:
-    traffic.csv    bytes each machine SENT to each other machine
-    summary.csv    one row: throughput and latency from the workload
-    cost.csv       traffic GB, estimated AWS transfer cost, and cost per million operations
-    workload.log   the workload's full output
+    traffic.csv      bytes each machine SENT to each other machine (iptables: bytes on the wire)
+    attribution.csv  bytes each node sent, by cause: raft / forwarding / snapshot (CockroachDB's own counters)
+    summary.csv      one row: throughput and latency from the workload
+    cost.csv         traffic GB, estimated AWS transfer cost, and cost per million operations
+    workload.log     the workload's full output
+    idle/            traffic.csv, attribution.csv, summary.csv and cost.csv for the idle period
 
 Costs are calculated and printed automatically after every measured run.
 No separate cost-calculation command is needed for smoke, single, or matrix.
@@ -48,6 +55,20 @@ CONFIGS = {
 }
 MIXES = ["A", "B", "C"]
 
+# CockroachDB's byte counters by what caused the traffic. iptables can't tell these
+# apart because they all use the RPC port. They count messages BEFORE
+# compression so they will have to be used for each cause's share of the traffic, not for dollars.
+CRDB_COUNTERS = {
+    "raft_sent_cross_zone_bytes":                    ("raft",       "cross_zone"),
+    "raft_sent_cross_region_bytes":                  ("raft",       "cross_region"),
+    "distsender_batch_requests_cross_zone_bytes":    ("forwarding", "cross_zone"),
+    "distsender_batch_requests_cross_region_bytes":  ("forwarding", "cross_region"),
+    "distsender_batch_responses_cross_zone_bytes":   ("forwarding", "cross_zone"),
+    "distsender_batch_responses_cross_region_bytes": ("forwarding", "cross_region"),
+    "range_snapshots_cross_zone_sent_bytes":         ("snapshot",   "cross_zone"),
+    "range_snapshots_cross_region_sent_bytes":       ("snapshot",   "cross_region"),
+}
+
 
 # Helpers
 
@@ -77,6 +98,24 @@ def workload(args_list, capture=True):
 def netagent(member, *args_list):
     command = ["docker", "exec", cluster.container(f"net-{member}"), "netagent", *args_list]
     return subprocess.run(command, capture_output=True, text=True, check=True)
+
+
+def node_vars(node):
+    """Magic function that gets a node's /_status/vars page (every counter it keeps). Fetched with wget inside the
+    node's netagent, which shares the node's network, so it goes over localhost and adds
+    no traffic between machines.
+    https://www.cockroachlabs.com/docs/stable/monitoring-and-alerting#prometheus-endpoint"""
+    command = ["docker", "exec", cluster.container(f"net-{node}"),
+               "wget", "-qO-", f"http://localhost:{cluster.HTTP_PORT}/_status/vars"]
+    return subprocess.run(command, capture_output=True, text=True, check=True).stdout
+
+
+def write_csv(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["run_id"])
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 # Parsing
@@ -123,6 +162,68 @@ def collect_traffic(run_id, topology):
     return rows
 
 
+def parse_counters(page):
+    """Pick CRDB_COUNTERS out of a /_status/vars page"""
+    values = {}
+    for line in page.splitlines():
+        if line.startswith("#"):
+            continue
+        name = line.split("{")[0].split(" ")[0]
+        if name in CRDB_COUNTERS:
+            values[name] = float(line.split()[-1])
+    return values
+
+
+def read_crdb_counters(topology):
+    """CRDB_COUNTERS on every node, as {node name: {counter: value}}."""
+    result = {}
+    for member in topology:
+        if member["kind"] != "node":
+            continue
+        values = parse_counters(node_vars(member["name"]))
+        missing = [name for name in CRDB_COUNTERS if name not in values]
+        if missing:
+            sys.exit(f"{member['name']}: /_status/vars has no {', '.join(missing)}")
+        result[member["name"]] = values
+    return result
+
+
+def attribution_rows(run_id, topology, before, after):
+    """One row per node per counter: the bytes it counted between the two readings."""
+    rows = []
+    for member in topology:
+        if member["name"] not in after:
+            continue
+        for name, (mechanism, scope) in CRDB_COUNTERS.items():
+            rows.append({
+                "run_id": run_id,
+                "node": member["name"], "zone": member["zone"], "region": member["region"],
+                "mechanism": mechanism, "scope": scope, "metric": name,
+                "bytes": round(after[member["name"]][name] - before[member["name"]][name]),
+            })
+    return rows
+
+
+# Meters
+
+def start_meters(topology):
+    """Zero the iptables meters and take a "before" reading of CockroachDB's counters
+    since they can't be zeroed"""
+    started = time.monotonic()
+    for member in topology:
+        netagent(member["name"], "counters-reset")
+    return started, read_crdb_counters(topology)
+
+
+def stop_meters(run_id, topology, before):
+    """Take the "after" reading of CockroachDB's counters and read the iptables meters"""
+    started, counters_before = before
+    counters_after = read_crdb_counters(topology)
+    seconds = time.monotonic() - started
+    traffic = collect_traffic(run_id, topology)
+    return traffic, attribution_rows(run_id, topology, counters_before, counters_after), seconds
+
+
 # Single run
 
 def run_folder(run_id):
@@ -134,56 +235,62 @@ def run_folder(run_id):
     return folder
 
 
-def run_single(config, mix, repeat, warmup, duration, topology):
+def run_single(config, mix, repeat, warmup, duration, idle, topology):
     run_id = f"cfg{config}_{mix}_r{repeat}"
     urls = [db_url(node) for node in target_nodes(config, topology)]
     common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
     log(f"{run_id}: client talks to {len(urls)} node(s)")
 
-    # 1. Let caches fill and connections settle. Throw away
+    # 1. Warm-up (thrown away). Lets caches fill, and lets a fresh cluster finish its
+    #    startup work (~4 min) so that traffic isn't counted as the workload's.
     log(f"{run_id}: warm-up {warmup}s")
     warm = workload(["run", *common, f"--duration={warmup}s", *urls])
     if warm.returncode != 0:
         sys.exit(f"warm-up failed:\n{warm.stderr[-2000:]}")
 
-    # 2. Zero meters right before the measured run
-    for member in topology:
-        netagent(member["name"], "counters-reset")
-
-    # 3. Measured run
+    # 2. Measured run
     log(f"{run_id}: measuring {duration}s")
     started = datetime.datetime.now()
+    before = start_meters(topology)
     result = workload(["run", *common, f"--duration={duration}s", *urls])
+    traffic, attribution, metered = stop_meters(run_id, topology, before)
     if result.returncode != 0:
         sys.exit(f"workload failed:\n{result.stderr[-2000:]}")
-
-    # 4. Read every meter immediately after
-    traffic = collect_traffic(run_id, topology)
     stats = parse_workload_summary(result.stdout)
 
-    # 5. Save
+    # 3. Idle: same meters with no workload. Measures what the cluster sends on its own (liveness
+    #    heartbeats, etc.). Cost per second not per operation.
+    log(f"{run_id}: idle {idle}s (no workload)")
+    idle_started = datetime.datetime.now()
+    before = start_meters(topology)
+    time.sleep(idle)
+    idle_traffic, idle_attribution, idle_seconds = stop_meters(run_id, topology, before)
+
+    # 4. Save
     folder = run_folder(run_id)
-    with open(folder / "traffic.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(traffic[0].keys()) if traffic else ["run_id"])
-        writer.writeheader()
-        writer.writerows(traffic)
+    write_csv(folder / "traffic.csv", traffic)
+    write_csv(folder / "attribution.csv", attribution)
     summary = {"run_id": run_id, "config": config, "preset": CONFIGS[config]["preset"], "mix": mix,
             "repeat": repeat, "started": f"{started:%Y-%m-%d %H:%M:%S}",
-            "warmup_s": warmup, "duration_s": duration,
+            "warmup_s": warmup, "duration_s": duration, "metered_s": round(metered, 1),
             "concurrency": CONCURRENCY, "targets": len(urls), **stats}
-    with open(folder / "summary.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(summary.keys()))
-        writer.writeheader()
-        writer.writerow(summary)
+    write_csv(folder / "summary.csv", [summary])
     (folder / "workload.log").write_text(result.stdout + "\n--- stderr ---\n" + result.stderr)
+    write_csv(folder / "idle" / "traffic.csv", idle_traffic)
+    write_csv(folder / "idle" / "attribution.csv", idle_attribution)
+    write_csv(folder / "idle" / "summary.csv", [{
+        "run_id": run_id, "phase": "idle", "started": f"{idle_started:%Y-%m-%d %H:%M:%S}",
+        "duration_s": round(idle_seconds, 1)}])
 
-    # 6. Calculate costs using this run's traffic and measured operation count.
+    # 5. Calculate costs using this run's traffic and measured operation count.
+    #    The idle period has no operations, so its cost.csv only has dollars.
     operations = int(stats["ops_total"]) if stats["ops_total"] else None
     costs = cost_summary(calculate_cost(traffic), operations)
     save_costs(costs, folder / "cost.csv")
     print_totals(costs)
+    save_costs(cost_summary(calculate_cost(idle_traffic)), folder / "idle" / "cost.csv")
 
-    # 7. Sanity line
+    # 6. Sanity line
     cross_zone_bytes = sum(r["bytes"] for r in traffic if r["cross_zone"])
     ops = float(stats["ops_total"] or 0)
     per_op = f"{cross_zone_bytes / ops:,.0f} bytes/op" if ops else "n/a"
@@ -194,27 +301,29 @@ def run_single(config, mix, repeat, warmup, duration, topology):
 # cluster lifecycle
 
 def start_cluster(preset):
-    log(f"starting cluster: {preset}")
+    log(f"starting fresh cluster: {preset}")
+    t0 = time.time()
     cluster.down(quiet=True)
     cluster.up(preset, quiet=True)
     log("loading YCSB data")
     init = workload(["init", "ycsb", db_url("roach1")])
     if init.returncode != 0:
         sys.exit(f"workload init failed:\n{init.stderr[-2000:]}")
+    log(f"cluster ready in {time.time() - t0:.0f}s")
     return cluster.read_topology()
 
 
-def run_matrix(configs, mixes, repeats, warmup, duration, keep):
+def run_matrix(configs, mixes, repeats, warmup, duration, idle, keep):
     """One fresh cluster per config, then every mix and repeat on it."""
     total = len(configs) * len(mixes) * repeats
     done = 0
     t0 = time.time()
     try:
         for config in configs:
-            topology = start_cluster(CONFIGS[config]["preset"])
             for repeat in range(1, repeats + 1):
                 for mix in mixes:
-                    run_single(config, mix, repeat, warmup, duration, topology)
+                    topology = start_cluster(CONFIGS[config]["preset"])
+                    run_single(config, mix, repeat, warmup, duration, idle, topology)
                     done += 1
                     elapsed = time.time() - t0
                     log(f"progress {done}/{total} ({elapsed / 60:.0f} min so far, "
@@ -229,38 +338,39 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    def timing(p, warmup, duration):
+    def timing(p, warmup, duration, idle):
         p.add_argument("--warmup", type=int, default=warmup, help=f"seconds of warm-up (default {warmup})")
         p.add_argument("--duration", type=int, default=duration, help=f"seconds measured (default {duration})")
+        p.add_argument("--idle", type=int, default=idle, help=f"seconds of idle measurement (default {idle})")
         p.add_argument("--keep", action="store_true", help="leave the cluster running afterwards")
 
-    smoke = commands.add_parser("smoke", help="20-second test that everything works")
-    timing(smoke, 10, 20)
+    smoke = commands.add_parser("smoke", help="short test that everything works (a few minutes)")
+    timing(smoke, 10, 20, 20)
 
     single = commands.add_parser("single", help="one config + one mix")
     single.add_argument("config", type=int, choices=CONFIGS)
     single.add_argument("mix", choices=MIXES)
     single.add_argument("--repeat", type=int, default=1)
-    timing(single, 60, 300)
+    timing(single, 300, 300, 60)
 
     matrix = commands.add_parser("matrix", help="every config x mix x repeat")
     matrix.add_argument("--configs", type=int, nargs="+", choices=CONFIGS, default=[1, 2, 3])
     matrix.add_argument("--mixes", nargs="+", choices=MIXES, default=MIXES)
     matrix.add_argument("--repeats", type=int, default=3)
-    timing(matrix, 60, 300)
+    timing(matrix, 300, 300, 60)
 
     args = parser.parse_args()
     if args.command == "smoke":
-        run_matrix([2], ["A"], 1, args.warmup, args.duration, args.keep)
+        run_matrix([2], ["A"], 1, args.warmup, args.duration, args.idle, args.keep)
     elif args.command == "single":
         topology = start_cluster(CONFIGS[args.config]["preset"])
         try:
-            run_single(args.config, args.mix, args.repeat, args.warmup, args.duration, topology)
+            run_single(args.config, args.mix, args.repeat, args.warmup, args.duration, args.idle, topology)
         finally:
             if not args.keep:
                 cluster.down(quiet=True)
     elif args.command == "matrix":
-        run_matrix(args.configs, args.mixes, args.repeats, args.warmup, args.duration, args.keep)
+        run_matrix(args.configs, args.mixes, args.repeats, args.warmup, args.duration, args.idle, args.keep)
 
 
 if __name__ == "__main__":
