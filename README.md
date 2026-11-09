@@ -46,3 +46,18 @@ One row per run
 | `targets` | Number of nodes the client talked to |
 | `elapsed_s`, `errors`, `ops_total`, `ops_per_sec` | Stuff done |
 | `avg_ms`, `p50_ms`, `p95_ms`, `p99_ms`, `pmax_ms` | Latency in milliseconds |
+
+## cost.csv
+
+One row per where-the-bytes-went (`category`) and traffic type (`class`). Written by `cost_calc.py`.
+
+| Column | Meaning |
+| --- | --- |
+| `category` | `same_zone`, `cross_zone`, `cross_region`, or `total` |
+| `class` | `sql`, `rpc`, `other` (same meaning as in traffic.csv), or `all` |
+| `traffic_bytes`, `traffic_gb` | Bytes sent |
+| `estimated_cost_usd` | AWS data-transfer cost for those bytes |
+| `operations` | Operations in the measured run (from summary.csv) |
+| `cost_per_million_ops_usd` | `estimated_cost_usd` / `operations` × 1,000,000 |
+
+The row with `category` = `total` and `class` = `all` is the whole run's cost.

@@ -11,6 +11,11 @@ Live mode reads cluster/out/topology.txt and each netagent's counters. CSV mode
 uses the saved regions/zones, since the current topology may belong to a later run.
 Only outbound counters count toward traffic; inbound counters duplicate them.
 Cost per million operations = estimated transfer cost / operations * 1,000,000.
+
+Costs are split two ways: by where the bytes went (same zone, cross-zone,
+cross-region) and by traffic class (sql = app <-> database, rpc = database <->
+database, other). Rows with class "all" add up every class.
+rows with category "total" add up every location.
 """
 import argparse
 import csv
@@ -36,6 +41,9 @@ INTER_REGION_RATES = {
     ("eu-west-1", "us-west-2"): 0.02,
 }
 
+LOCATIONS = ("same_zone", "cross_zone", "cross_region")
+CLASSES = ("sql", "rpc", "other")  # The labels netagent.sh puts on its counters.
+
 
 def live_traffic(topology):
     """Read the dir/peer/class/packets/bytes format emitted by netagent.sh."""
@@ -59,20 +67,25 @@ def live_traffic(topology):
             yield {
                 "from_region": member["region"], "from_zone": member["zone"],
                 "to_region": other["region"], "to_zone": other["zone"],
+                "class": traffic_class,
                 "bytes": byte_count,
             }
 
 
 def calculate_cost(traffic):
-    """Aggregate each directed transfer once and apply its endpoint charges."""
-    totals = {kind: {"bytes": 0, "cost_usd": 0.0}
-              for kind in ("same_zone", "cross_zone", "cross_region")}
+    """Aggregate each directed transfer once and apply its endpoint charges.
+    Totals are kept per (location, class) pair, e.g. ("cross_zone", "rpc")."""
+    totals = {(kind, traffic_class): {"bytes": 0, "cost_usd": 0.0}
+              for kind in LOCATIONS for traffic_class in CLASSES}
     for row in traffic:
         byte_count = int(row["bytes"])
         if byte_count < 0:
             raise ValueError("Traffic bytes must be nonnegative")
         if byte_count == 0:
             continue
+        traffic_class = row["class"]
+        if traffic_class not in CLASSES:
+            raise ValueError(f"Unknown traffic class: {traffic_class}")
         source, destination = row["from_region"], row["to_region"]
         if source != destination:
             kind = "cross_region"
@@ -84,27 +97,32 @@ def calculate_cost(traffic):
             kind, rate = "cross_zone", CROSS_ZONE_RATE
         else:
             kind, rate = "same_zone", 0.0
-        totals[kind]["bytes"] += byte_count
-        totals[kind]["cost_usd"] += byte_count / BYTES_PER_GB * rate
+        totals[kind, traffic_class]["bytes"] += byte_count
+        totals[kind, traffic_class]["cost_usd"] += byte_count / BYTES_PER_GB * rate
     return totals
 
 
 def cost_summary(totals, operations=None):
-    """Build the category and total rows shared by console and CSV output."""
+    """Build the rows shared by console and CSV output: one row per (category, class).
+    category "total" adds up the locations; class "all" adds up the classes."""
     if operations is not None and operations < 0:
         raise ValueError("Operation count must be nonnegative")
-    combined = {"bytes": sum(values["bytes"] for values in totals.values()),
-                "cost_usd": sum(values["cost_usd"] for values in totals.values())}
     rows = []
-    for kind, values in [*totals.items(), ("total", combined)]:
-        rows.append({
-            "category": kind,
-            "traffic_bytes": values["bytes"],
-            "traffic_gb": values["bytes"] / BYTES_PER_GB,
-            "estimated_cost_usd": values["cost_usd"],
-            "operations": operations,
-            "cost_per_million_ops_usd": values["cost_usd"] / operations * 1_000_000 if operations else None,
-        })
+    for kind in (*LOCATIONS, "total"):
+        for traffic_class in (*CLASSES, "all"):
+            matching = [values for (k, c), values in totals.items()
+                        if (kind == "total" or k == kind) and (traffic_class == "all" or c == traffic_class)]
+            byte_count = sum(values["bytes"] for values in matching)
+            cost = sum(values["cost_usd"] for values in matching)
+            rows.append({
+                "category": kind,
+                "class": traffic_class,
+                "traffic_bytes": byte_count,
+                "traffic_gb": byte_count / BYTES_PER_GB,
+                "estimated_cost_usd": cost,
+                "operations": operations,
+                "cost_per_million_ops_usd": cost / operations * 1_000_000 if operations else None,
+            })
     return rows
 
 
@@ -112,16 +130,24 @@ def print_totals(rows):
     print("Traffic counted once per transfer (1 GB = 1,073,741,824 bytes)")
     labels = {"same_zone": "Same zone", "cross_zone": "Cross-zone, same region",
               "cross_region": "Cross-region"}
-    for row in rows[:-1]:
-        print(f"{labels[row['category']]}: {row['traffic_gb']:,.6f} GB | ${row['estimated_cost_usd']:,.8f}")
-    total = rows[-1]
+    by_key = {(row["category"], row["class"]): row for row in rows}
+    for kind in LOCATIONS:
+        row = by_key[kind, "all"]
+        print(f"{labels[kind]}: {row['traffic_gb']:,.6f} GB | ${row['estimated_cost_usd']:,.8f}")
+    total = by_key["total", "all"]
     print(f"Total traffic: {total['traffic_gb']:,.6f} GB")
     print(f"Estimated AWS cost (data transfer only): ${total['estimated_cost_usd']:,.8f} USD")
+    print("  by class: " + " | ".join(
+        f"{c} ${by_key['total', c]['estimated_cost_usd']:,.8f}" for c in CLASSES))
     operations = total["operations"]
     print(f"Operations: {operations:,}" if operations is not None else "Operations: N/A")
     per_million = total["cost_per_million_ops_usd"]
-    print(f"Cost per million operations: ${per_million:,.8f} USD" if per_million is not None
-          else "Cost per million operations: N/A (requires a positive operation count)")
+    if per_million is None:
+        print("Cost per million operations: N/A (requires a positive operation count)")
+    else:
+        print(f"Cost per million operations: ${per_million:,.8f} USD")
+        print("  by class: " + " | ".join(
+            f"{c} ${by_key['total', c]['cost_per_million_ops_usd']:,.8f}" for c in CLASSES))
 
 
 def save_costs(rows, output):
@@ -160,7 +186,7 @@ def main():
         if args.traffic:
             with args.traffic.open(newline="", encoding="utf-8-sig") as file:
                 reader = csv.DictReader(file)
-                required = {"from_region", "from_zone", "to_region", "to_zone", "bytes"}
+                required = {"from_region", "from_zone", "to_region", "to_zone", "class", "bytes"}
                 if not required.issubset(reader.fieldnames or []):
                     raise ValueError(f"Traffic CSV requires columns: {', '.join(sorted(required))}")
                 totals = calculate_cost(reader)
