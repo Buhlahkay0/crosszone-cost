@@ -64,6 +64,7 @@ CONFIGS = {
                      "constraints = '[]', lease_preferences = '[[+zone=us-east-1a]]'"},
     5: {"preset": "three-zone", "targets": "all",
         "url_options": "&options=-c%20default_transaction_use_follower_reads%3Don",
+        "workload_flags": ["--tolerate-errors"],
         "mixes": ["C"]},
     6: {"preset": "three-region", "targets": "region",
         "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
@@ -285,7 +286,8 @@ def run_folder(run_id):
 def run_single(config, mix, repeat, warmup, duration, idle, topology):
     run_id = f"cfg{config}_{mix}_r{repeat}"
     urls = [db_url(node) + CONFIGS[config].get("url_options", "") for node in target_nodes(config, topology)]
-    common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
+    common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}",
+              *CONFIGS[config].get("workload_flags", [])]
     log(f"{run_id}: client talks to {len(urls)} node(s)")
 
     setup_sql = CONFIGS[config].get("setup_sql")
