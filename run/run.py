@@ -30,8 +30,10 @@ Configs:
     3  three-zone    same cluster as config 2          client1 talks only to roach1-3 (its own zone)
     4  three-zone    config 3 + leases pinned to       client1 talks only to roach1-3, and the table's
                      us-east-1a (client1's zone)       leaseholders are in that zone too
-    5  three-zone    config 3 + follower reads         client1 talks only to roach1-3; reads can be answered
-                     (no pinning)                      by the copy in its zone, a few seconds stale
+    5  three-zone    config 2 + follower reads         client1 talks to all 9 nodes; each read is answered
+                     (mix C only)                      by the copy in that node's zone, ~4.2 s stale
+    6  three-region  roach1-3 us-east-1, roach4-6      client1 talks to roach1-3 (its own region, one node
+                     us-west-2, roach7-9 eu-west-1     per zone); copies go one per region
 
 YCSB mixes: A = 50% reads / 50% updates, B = 95/5, C = 100% reads.
 """
@@ -60,10 +62,19 @@ CONFIGS = {
     4: {"preset": "three-zone", "targets": "local",
         "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
                      "constraints = '[]', lease_preferences = '[[+zone=us-east-1a]]'"},
-    5: {"preset": "three-zone", "targets": "local",
-        "setup_sql": "ALTER ROLE ALL SET default_transaction_use_follower_reads = on"},
+    5: {"preset": "three-zone", "targets": "all",
+        "url_options": "&options=-c%20default_transaction_use_follower_reads%3Don",
+        "mixes": ["C"]},
+    6: {"preset": "three-region", "targets": "region",
+        "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
+                     "constraints = '[]', lease_preferences = '[[+region=us-east-1]]'"},
 }
 MIXES = ["A", "B", "C"]
+
+
+def mixes_for(config, mixes):
+    """The mixes from `mixes` that this config can run (all of them unless CONFIGS says otherwise)."""
+    return [mix for mix in mixes if mix in CONFIGS[config].get("mixes", MIXES)]
 
 # CockroachDB's byte counters by what caused the traffic. iptables can't tell these
 # apart because they all use the RPC port. They count messages BEFORE
@@ -91,11 +102,14 @@ def db_url(node):
 
 
 def target_nodes(config, topology):
-    """'all' = every node (default); 'local' = only nodes in the client's zone."""
+    """'all' = every node (default); 'local' = only nodes in the client's zone;
+    'region' = only nodes in the client's region."""
     nodes = [m for m in topology if m["kind"] == "node"]
+    client = next(m for m in topology if m["name"] == CLIENT)
     if CONFIGS[config]["targets"] == "local":
-        client_zone = next(m["zone"] for m in topology if m["name"] == CLIENT)
-        nodes = [m for m in nodes if m["zone"] == client_zone]
+        nodes = [m for m in nodes if m["zone"] == client["zone"]]
+    elif CONFIGS[config]["targets"] == "region":
+        nodes = [m for m in nodes if m["region"] == client["region"]]
     return [m["name"] for m in nodes]
 
 
@@ -270,7 +284,7 @@ def run_folder(run_id):
 
 def run_single(config, mix, repeat, warmup, duration, idle, topology):
     run_id = f"cfg{config}_{mix}_r{repeat}"
-    urls = [db_url(node) for node in target_nodes(config, topology)]
+    urls = [db_url(node) + CONFIGS[config].get("url_options", "") for node in target_nodes(config, topology)]
     common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
     log(f"{run_id}: client talks to {len(urls)} node(s)")
 
@@ -356,19 +370,20 @@ def start_cluster(preset):
     init = workload(["init", "ycsb", db_url("roach1")])
     if init.returncode != 0:
         sys.exit(f"workload init failed:\n{init.stderr[-2000:]}")
+    time.sleep(10)
     log(f"cluster ready in {time.time() - t0:.0f}s")
     return cluster.read_topology()
 
 
 def run_matrix(configs, mixes, repeats, warmup, duration, idle, keep):
     """One fresh cluster per config, then every mix and repeat on it."""
-    total = len(configs) * len(mixes) * repeats
+    total = sum(len(mixes_for(config, mixes)) for config in configs) * repeats
     done = 0
     t0 = time.time()
     try:
         for config in configs:
             for repeat in range(1, repeats + 1):
-                for mix in mixes:
+                for mix in mixes_for(config, mixes):
                     topology = start_cluster(CONFIGS[config]["preset"])
                     run_single(config, mix, repeat, warmup, duration, idle, topology)
                     done += 1
@@ -410,6 +425,8 @@ def main():
     if args.command == "smoke":
         run_matrix([2], ["A"], 1, args.warmup, args.duration, args.idle, args.keep)
     elif args.command == "single":
+        if not mixes_for(args.config, [args.mix]):
+            parser.error(f"config {args.config} only runs mix {' '.join(CONFIGS[args.config]['mixes'])}")
         topology = start_cluster(CONFIGS[args.config]["preset"])
         try:
             run_single(args.config, args.mix, args.repeat, args.warmup, args.duration, args.idle, topology)
