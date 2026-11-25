@@ -65,6 +65,7 @@ One row per run
 | `metered_s` | Seconds the byte meters actually ran: the measurement plus a few seconds spent reading the meters |
 | `concurrency` | Connections the client used |
 | `targets` | Number of nodes the client talked to |
+| `lease_zones_start`, `lease_zones_end` | Zone of each table range's leaseholder just before and just after measuring, e.g. `us-east-1a us-east-1a us-east-1b`. Leases can move during a run |
 | `elapsed_s`, `errors`, `ops_total`, `ops_per_sec` | Stuff done |
 | `avg_ms`, `p50_ms`, `p95_ms`, `p99_ms`, `pmax_ms` | Latency in milliseconds |
 

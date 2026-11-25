@@ -15,7 +15,7 @@ work that sends extra traffic between zones; this keeps that out of the measured
 Each run writes one folder in results/raw/:
     traffic.csv      bytes each machine SENT to each other machine (iptables: bytes on the wire)
     attribution.csv  bytes each node sent, by cause: raft / forwarding / snapshot (CockroachDB's own counters)
-    summary.csv      one row: throughput and latency from the workload
+    summary.csv      one row: throughput and latency from the workload, and where the leases were
     cost.csv         traffic GB, estimated AWS transfer cost, and cost per million operations
     workload.log     the workload's full output
     idle/            traffic.csv, attribution.csv, summary.csv and cost.csv for the idle period
@@ -27,6 +27,8 @@ Configs:
     1  single-zone   all 9 nodes in one zone           client1 talks to all 9 nodes
     2  three-zone    3 nodes per zone                  client1 talks to all 9 nodes
     3  three-zone    same cluster as config 2          client1 talks only to roach1-3 (its own zone)
+    4  three-zone    config 3 + leases pinned to       client1 talks only to roach1-3, and the table's
+                     us-east-1a (client1's zone)       leaseholders are in that zone too
 
 YCSB mixes: A = 50% reads / 50% updates, B = 95/5, C = 100% reads.
 """
@@ -52,6 +54,9 @@ CONFIGS = {
     1: {"preset": "single-zone", "targets": "all"},
     2: {"preset": "three-zone", "targets": "all"},
     3: {"preset": "three-zone", "targets": "local"},
+    4: {"preset": "three-zone", "targets": "local",
+        "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
+                     "constraints = '[]', lease_preferences = '[[+zone=us-east-1a]]'"},
 }
 MIXES = ["A", "B", "C"]
 
@@ -87,6 +92,14 @@ def target_nodes(config, topology):
         client_zone = next(m["zone"] for m in topology if m["name"] == CLIENT)
         nodes = [m for m in nodes if m["zone"] == client_zone]
     return [m["name"] for m in nodes]
+
+
+def lease_zones():
+    """Zone of each usertable range's leaseholder, e.g. "us-east-1a us-east-1a us-east-1b".
+    Leases can move during a run, so run_single reads this before and after measuring."""
+    result = cluster.sql("SELECT lease_holder_locality FROM [SHOW RANGES FROM TABLE ycsb.usertable "
+                         "WITH DETAILS] ORDER BY range_id")
+    return " ".join(line.split("zone=")[-1] for line in result.stdout.splitlines()[1:])
 
 
 def workload(args_list, capture=True):
@@ -241,6 +254,12 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
     common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
     log(f"{run_id}: client talks to {len(urls)} node(s)")
 
+    setup_sql = CONFIGS[config].get("setup_sql")
+    if setup_sql:
+        setup = cluster.sql(setup_sql, check=False)
+        if setup.returncode != 0:
+            sys.exit(f"setup SQL failed:\n{setup.stderr}")
+
     # 1. Warm-up (thrown away). Lets caches fill, and lets a fresh cluster finish its
     #    startup work (~4 min) so that traffic isn't counted as the workload's.
     log(f"{run_id}: warm-up {warmup}s")
@@ -251,9 +270,12 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
     # 2. Measured run
     log(f"{run_id}: measuring {duration}s")
     started = datetime.datetime.now()
+    leases_start = lease_zones()
     before = start_meters(topology)
     result = workload(["run", *common, f"--duration={duration}s", *urls])
     traffic, attribution, metered = stop_meters(run_id, topology, before)
+    leases_end = lease_zones()
+    log(f"{run_id}: leases in {leases_start} (start) -> {leases_end} (end)")
     if result.returncode != 0:
         sys.exit(f"workload failed:\n{result.stderr[-2000:]}")
     stats = parse_workload_summary(result.stdout)
@@ -273,7 +295,8 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
     summary = {"run_id": run_id, "config": config, "preset": CONFIGS[config]["preset"], "mix": mix,
             "repeat": repeat, "started": f"{started:%Y-%m-%d %H:%M:%S}",
             "warmup_s": warmup, "duration_s": duration, "metered_s": round(metered, 1),
-            "concurrency": CONCURRENCY, "targets": len(urls), **stats}
+            "concurrency": CONCURRENCY, "targets": len(urls),
+            "lease_zones_start": leases_start, "lease_zones_end": leases_end, **stats}
     write_csv(folder / "summary.csv", [summary])
     (folder / "workload.log").write_text(result.stdout + "\n--- stderr ---\n" + result.stderr)
     write_csv(folder / "idle" / "traffic.csv", idle_traffic)
