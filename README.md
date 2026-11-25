@@ -66,6 +66,7 @@ One row per run
 | `concurrency` | Connections the client used |
 | `targets` | Number of nodes the client talked to |
 | `lease_zones_start`, `lease_zones_end` | Zone of each table range's leaseholder just before and just after measuring, e.g. `us-east-1a us-east-1a us-east-1b`. Leases can move during a run |
+| `follower_reads` | Reads answered by a copy that isn't the leaseholder during the measured run. Should be 0 except in config 5 |
 | `elapsed_s`, `errors`, `ops_total`, `ops_per_sec` | Stuff done |
 | `avg_ms`, `p50_ms`, `p95_ms`, `p99_ms`, `pmax_ms` | Latency in milliseconds |
 

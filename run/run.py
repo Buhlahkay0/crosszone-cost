@@ -15,7 +15,8 @@ work that sends extra traffic between zones; this keeps that out of the measured
 Each run writes one folder in results/raw/:
     traffic.csv      bytes each machine SENT to each other machine (iptables: bytes on the wire)
     attribution.csv  bytes each node sent, by cause: raft / forwarding / snapshot (CockroachDB's own counters)
-    summary.csv      one row: throughput and latency from the workload, and where the leases were
+    summary.csv      one row: throughput and latency from the workload, where the leases were,
+                     and how many follower reads there were
     cost.csv         traffic GB, estimated AWS transfer cost, and cost per million operations
     workload.log     the workload's full output
     idle/            traffic.csv, attribution.csv, summary.csv and cost.csv for the idle period
@@ -29,6 +30,8 @@ Configs:
     3  three-zone    same cluster as config 2          client1 talks only to roach1-3 (its own zone)
     4  three-zone    config 3 + leases pinned to       client1 talks only to roach1-3, and the table's
                      us-east-1a (client1's zone)       leaseholders are in that zone too
+    5  three-zone    config 3 + follower reads         client1 talks only to roach1-3; reads can be answered
+                     (no pinning)                      by the copy in its zone, a few seconds stale
 
 YCSB mixes: A = 50% reads / 50% updates, B = 95/5, C = 100% reads.
 """
@@ -57,6 +60,8 @@ CONFIGS = {
     4: {"preset": "three-zone", "targets": "local",
         "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
                      "constraints = '[]', lease_preferences = '[[+zone=us-east-1a]]'"},
+    5: {"preset": "three-zone", "targets": "local",
+        "setup_sql": "ALTER ROLE ALL SET default_transaction_use_follower_reads = on"},
 }
 MIXES = ["A", "B", "C"]
 
@@ -121,6 +126,21 @@ def node_vars(node):
     command = ["docker", "exec", cluster.container(f"net-{node}"),
                "wget", "-qO-", f"http://localhost:{cluster.HTTP_PORT}/_status/vars"]
     return subprocess.run(command, capture_output=True, text=True, check=True).stdout
+
+
+def follower_reads(topology):
+    """Reads answered by a copy that isn't the leaseholder, so far, added up over all nodes.
+    Can't be reset, so run_single reads it before and after measuring and subtracts."""
+    total = 0.0
+    for member in topology:
+        if member["kind"] != "node":
+            continue
+        values = [float(line.split()[-1]) for line in node_vars(member["name"]).splitlines()
+                  if line.split("{")[0].split(" ")[0] == "follower_reads_success_count"]
+        if not values:
+            sys.exit(f"{member['name']}: /_status/vars has no follower_reads_success_count")
+        total += sum(values)
+    return total
 
 
 def write_csv(path, rows):
@@ -271,11 +291,14 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
     log(f"{run_id}: measuring {duration}s")
     started = datetime.datetime.now()
     leases_start = lease_zones()
+    follower_start = follower_reads(topology)
     before = start_meters(topology)
     result = workload(["run", *common, f"--duration={duration}s", *urls])
     traffic, attribution, metered = stop_meters(run_id, topology, before)
+    follower_count = round(follower_reads(topology) - follower_start)
     leases_end = lease_zones()
-    log(f"{run_id}: leases in {leases_start} (start) -> {leases_end} (end)")
+    log(f"{run_id}: leases in {leases_start} (start) -> {leases_end} (end), "
+        f"{follower_count:,} follower reads")
     if result.returncode != 0:
         sys.exit(f"workload failed:\n{result.stderr[-2000:]}")
     stats = parse_workload_summary(result.stdout)
@@ -296,7 +319,8 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
             "repeat": repeat, "started": f"{started:%Y-%m-%d %H:%M:%S}",
             "warmup_s": warmup, "duration_s": duration, "metered_s": round(metered, 1),
             "concurrency": CONCURRENCY, "targets": len(urls),
-            "lease_zones_start": leases_start, "lease_zones_end": leases_end, **stats}
+            "lease_zones_start": leases_start, "lease_zones_end": leases_end,
+            "follower_reads": follower_count, **stats}
     write_csv(folder / "summary.csv", [summary])
     (folder / "workload.log").write_text(result.stdout + "\n--- stderr ---\n" + result.stderr)
     write_csv(folder / "idle" / "traffic.csv", idle_traffic)
