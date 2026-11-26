@@ -1,0 +1,2 @@
+run_id,config,preset,mix,repeat,started,warmup_s,duration_s,metered_s,concurrency,targets,lease_zones_start,lease_zones_end,follower_reads,elapsed_s,errors,ops_total,ops_per_sec,avg_ms,p50_ms,p95_ms,p99_ms,pmax_ms
+cfg2_A_r1,2,three-zone,A,1,2026-11-25 02:46:52,300,300,305.9,8,9,us-east-1a us-east-1a us-east-1a,us-east-1c us-east-1a us-east-1a,107,300.0,0,412039,1373.5,5.8,4.5,13.1,24.1,570.4
