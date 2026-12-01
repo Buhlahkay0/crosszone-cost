@@ -1,0 +1,6 @@
+phase,start_s,end_s,start_snapshot_s,end_snapshot_s,sample_seconds,estimated_successful_ops,sampled_ops_per_sec,estimated_cost_usd,cost_per_million_ops_usd
+healthy,0,61.523,2.766,3.015,61,39828,652.9180327868852,0.0,0.0
+kill,61.523,65.156,3.015,2.969,3,0,0.0,0.0,
+outage,65.156,128.109,2.969,2.937,62,0,0.0,0.0,
+start,128.109,135.375,2.937,5.156,6,0,0.0,0.0,
+recovery,135.375,199.781,5.156,3.625,63,8626,136.9206349206349,0.0,0.0

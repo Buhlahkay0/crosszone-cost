@@ -1,0 +1,4 @@
+I261130 00:20:24.549504 1 workload/cli/run.go:649  [-] 1  random seed: 6390713843802501060
+I261130 00:20:24.549729 1 workload/cli/run.go:460  [-] 2  creating load generator...
+I261130 00:20:24.639443 1 workload/cli/run.go:499  [-] 3  creating load generator... done (took 89.712404ms)
+E261130 00:21:30.540100 1 workload/cli/run.go:578  [-] 4  ERROR: result is ambiguous: error=failed to connect to n4 at roach4:26357: grpc: connection error: desc = "transport: error while dialing: connection interrupted (did the remote node shut down or are there networking issues?)" [code 14/Unavailable] [exhausted] (last error: failed to send RPC: sending to all replicas failed; last error: failed to connect to n4 at roach4:26357: grpc: connection error: desc = "transport: error while dialing: connection interrupted (did the remote node shut down or are there networking issues?)" [code 14/Unavailable]) (SQLSTATE 40003)

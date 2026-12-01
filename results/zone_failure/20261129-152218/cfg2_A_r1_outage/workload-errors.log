@@ -1,0 +1,5 @@
+I261129 21:37:23.717626 1 workload/cli/run.go:649  [-] 1  random seed: 9268152097860422228
+I261129 21:37:23.717804 1 workload/cli/run.go:460  [-] 2  creating load generator...
+I261129 21:37:24.058689 1 workload/cli/run.go:499  [-] 3  creating load generator... done (took 340.882127ms)
+E261129 21:38:26.559612 1 workload/cli/run.go:578  [-] 4  unexpected EOF
+E261129 21:38:30.109747 1 workload/cli/run.go:578  [-] 5  ERROR: result is ambiguous: error=failed to connect to n7 at roach6:26357: initial connection heartbeat failed: grpc: connection error: desc = "transport: error while dialing: dial tcp 172.28.0.16:26357: connect: connection refused" [code 14/Unavailable] [exhausted] (last error: failed to send RPC: sending to all replicas failed; last error: failed to connect to n7 at roach6:26357: initial connection heartbeat failed: grpc: connection error: desc = "transport: error while dialing: dial tcp 172.28.0.16:26357: connect: connection refused" [code 14/Unavailable]) (SQLSTATE 40003)

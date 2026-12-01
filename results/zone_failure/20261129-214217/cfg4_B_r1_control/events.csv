@@ -1,0 +1,3 @@
+event,zone,control,start_s,end_s
+kill,us-east-1b,True,62.953,62.953
+start,us-east-1b,True,128.906,128.906

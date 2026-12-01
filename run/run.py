@@ -418,7 +418,7 @@ def main():
     timing(single, 300, 300, 60)
 
     matrix = commands.add_parser("matrix", help="every config x mix x repeat")
-    matrix.add_argument("--configs", type=int, nargs="+", choices=CONFIGS, default=[1, 2, 3])
+    matrix.add_argument("--configs", type=int, nargs="+", choices=CONFIGS, default=[1, 2, 3, 4, 5, 6])
     matrix.add_argument("--mixes", nargs="+", choices=MIXES, default=MIXES)
     matrix.add_argument("--repeats", type=int, default=3)
     timing(matrix, 300, 300, 60)

@@ -1,0 +1,3 @@
+I261130 02:34:50.519484 1 workload/cli/run.go:649  [-] 1  random seed: 4206065875272014336
+I261130 02:34:50.519645 1 workload/cli/run.go:460  [-] 2  creating load generator...
+I261130 02:34:50.608803 1 workload/cli/run.go:499  [-] 3  creating load generator... done (took 89.154573ms)

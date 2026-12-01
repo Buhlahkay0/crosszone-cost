@@ -1,0 +1,5 @@
+category,traffic_bytes,traffic_gb,estimated_cost_usd,operations,cost_per_million_ops_usd
+same_zone,3123279321,2.9087805384770036,0.0,895992,0.0
+cross_zone,0,0.0,0.0,895992,0.0
+cross_region,0,0.0,0.0,895992,0.0
+total,3123279321,2.9087805384770036,0.0,895992,0.0

@@ -44,6 +44,10 @@ other_members() {
 #   https://man7.org/linux/man-pages/man8/tc-u32.8.html
 
 setup_delay() {
+    if [ "${DISABLE_DELAY:-0}" = "1" ]; then
+        echo "netagent: simulated delay disabled; traffic counters remain enabled" >&2
+        return
+    fi
     # Remove old lanes if there are any.
     tc qdisc del dev "$DEVICE" root 2>/dev/null || true
 

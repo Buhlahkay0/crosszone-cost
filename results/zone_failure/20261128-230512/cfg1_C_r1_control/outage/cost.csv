@@ -1,0 +1,17 @@
+category,class,traffic_bytes,traffic_gb,estimated_cost_usd,operations,cost_per_million_ops_usd
+same_zone,sql,265936143,0.24767233338207006,0.0,168395,0.0
+same_zone,rpc,295838676,0.2755212374031544,0.0,168395,0.0
+same_zone,other,0,0.0,0.0,168395,0.0
+same_zone,all,561774819,0.5231935707852244,0.0,168395,0.0
+cross_zone,sql,0,0.0,0.0,168395,0.0
+cross_zone,rpc,0,0.0,0.0,168395,0.0
+cross_zone,other,0,0.0,0.0,168395,0.0
+cross_zone,all,0,0.0,0.0,168395,0.0
+cross_region,sql,0,0.0,0.0,168395,0.0
+cross_region,rpc,0,0.0,0.0,168395,0.0
+cross_region,other,0,0.0,0.0,168395,0.0
+cross_region,all,0,0.0,0.0,168395,0.0
+total,sql,265936143,0.24767233338207006,0.0,168395,0.0
+total,rpc,295838676,0.2755212374031544,0.0,168395,0.0
+total,other,0,0.0,0.0,168395,0.0
+total,all,561774819,0.5231935707852244,0.0,168395,0.0

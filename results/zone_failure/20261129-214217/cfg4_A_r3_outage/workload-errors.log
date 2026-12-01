@@ -1,0 +1,5 @@
+I261130 04:33:50.288557 1 workload/cli/run.go:649  [-] 1  random seed: 8192804560434785680
+I261130 04:33:50.288803 1 workload/cli/run.go:460  [-] 2  creating load generator...
+I261130 04:33:50.396557 1 workload/cli/run.go:499  [-] 3  creating load generator... done (took 107.752424ms)
+E261130 05:25:36.993739 1 workload/cli/run.go:578  [-] 4  unexpected EOF
+E261130 05:26:27.910318 1 workload/cli/run.go:578  [-] 5  ERROR: result is ambiguous: error=failed to connect to n1 at roach1:26357: grpc: error reading from server: read tcp 172.28.0.18:35108->172.28.0.11:26357: read: connection reset by peer [code 14/Unavailable] [exhausted] (last error: failed to send RPC: sending to all replicas failed; last error: failed to connect to n9 at roach6:26357: initial connection heartbeat failed: grpc: connection error: desc = "transport: error while dialing: dial tcp 172.28.0.16:26357: connect: connection refused" [code 14/Unavailable]) (SQLSTATE 40003)

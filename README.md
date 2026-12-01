@@ -24,6 +24,52 @@ field blank. No separate command is needed to calculate costs for new runs.
 To recalculate an existing saved run, use
 `python3 cost_calc.py results/raw/cfg2_A_r1/traffic.csv`.
 
+## Zone-failure benchmark
+
+```powershell
+python run/zone_failure.py
+python run/zone_failure.py --mixes C --repeats 1
+python run/zone_failure.py --configs 2 3 4 5 6 --zone us-east-1a
+```
+
+The first command runs workloads A, B, and C with three repeats for each of the
+six configurations, with a fresh cluster for both the outage and its no-outage
+control. Config 5 always skips A and B. As with the regular runner, this replaces the local `crosszone` Docker
+cluster and its data. The workload client and network agents remain running while
+the database containers in the selected zone are killed and restarted.
+
+By default the runner selects another zone in the client's region when available.
+Config 1 loses all nine database nodes in its only zone. Configs 2–5 lose three nodes in
+`us-east-1b`. Config 6 loses one node in `us-east-1b`, since it has one node per
+zone. Pass `--zone us-east-1a` to test the loss of the client's SQL endpoints.
+The workload client remains available to observe the outage in that scenario.
+
+Results go to `results/zone_failure/<timestamp>/`. To replace an existing batch,
+pass its folder name to `--overwrite`:
+
+```powershell
+python run/zone_failure.py --overwrite 20261127-052148
+```
+
+This replaces the entire named batch after all requested runs succeed. If you
+select only some configurations, the replacement will contain only those runs.
+
+Each case includes:
+
+- `events.csv` with Docker command start and end times and the selected zone.
+- `intervals.csv` with YCSB's per-operation one-second throughput, reported errors,
+  and p50/p95/p99. These are interval percentiles. `boundary` marks samples that
+  straddle a phase window.
+- `phases.csv` with traffic snapshot timings and estimated operations from complete
+  workload intervals. Each phase also gets its own `traffic.csv` and `cost.csv`,
+  including the transitions when containers are killed or restarted.
+- `workload.log` and `workload-errors.log` with the raw client output.
+
+Phase costs use outbound byte counter deltas. Snapshots read the agents in sequence,
+so phase boundaries use approximate snapshot midpoints. Cost per million operations
+uses the rounded one-second throughput samples and is blank when no operations
+succeed. Compare the workload intervals against the event timestamps for recovery.
+
 ## traffic.csv
  
 One row per sender -> receiver -> traffic type. Bytes are counted at the **sender only**, so summing rows never double-counts.
