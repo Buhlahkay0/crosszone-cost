@@ -13,7 +13,8 @@ CONFIG_NAMES = {
     5: "Follower reads",
     6: "Three regions",
 }
-METRICS = ["raw_per_million", "workload_per_million", "background_share", "p99_ms", "ops_per_sec"]
+METRICS = ["raw_per_million", "workload_per_million", "background_share", "background_per_hour",
+           "p99_ms", "ops_per_sec"]
 
 
 def read_rows(path):
@@ -35,7 +36,8 @@ def load_runs(results=RESULTS):
         idle_seconds = float(read_rows(folder / "idle" / "summary.csv")[0]["duration_s"])
         ops = int(summary["ops_total"])
         cost = total_cost(folder / "cost.csv")
-        background = total_cost(folder / "idle" / "cost.csv") / idle_seconds * float(summary["metered_s"])
+        background_rate = total_cost(folder / "idle" / "cost.csv") / idle_seconds
+        background = background_rate * float(summary["metered_s"])
         runs.append({
             "config": int(summary["config"]),
             "mix": summary["mix"],
@@ -45,6 +47,7 @@ def load_runs(results=RESULTS):
             "raw_per_million": cost / ops * 1e6,
             "workload_per_million": max(cost - background, 0) / ops * 1e6,
             "background_share": min(background / cost, 1) if cost else 0,
+            "background_per_hour": background_rate * 3600,
         })
     return runs
 
@@ -81,9 +84,8 @@ def cost_table(summary):
     return [{
         "Config": f"{row['config']} {row['name']}",
         "Mix": row["mix"],
-        "Raw $/M ops": spread(row, "raw_per_million", ".4f"),
-        "Workload-only $/M ops": spread(row, "workload_per_million", ".4f"),
-        "Background": f"{row['background_share_mean']:.0%}",
+        "Workload $/M ops": spread(row, "workload_per_million", ".4f"),
+        "Background $/hour": spread(row, "background_per_hour", ".3f"),
     } for row in summary]
 
 
@@ -96,6 +98,23 @@ def latency_table(summary):
     } for row in summary]
 
 
+def savings(summary):
+    baseline = {row["mix"]: row for row in summary if row["config"] == 2}
+    rows = []
+    for row in summary:
+        if row["config"] == 2:
+            continue
+        base = baseline[row["mix"]]
+        rows.append({
+            "config": row["config"],
+            "name": row["name"],
+            "mix": row["mix"],
+            "raw_savings": 1 - row["raw_per_million_mean"] / base["raw_per_million_mean"],
+            "workload_savings": 1 - row["workload_per_million_mean"] / base["workload_per_million_mean"],
+        })
+    return rows
+
+
 def main():
     runs = load_runs()
     write_csv(runs, OUTPUT / "runs.csv")
@@ -103,6 +122,7 @@ def main():
     write_csv(summary, OUTPUT / "summary.csv")
     write_csv(cost_table(summary), OUTPUT / "cost_table.csv")
     write_csv(latency_table(summary), OUTPUT / "latency_table.csv")
+    write_csv(savings(summary), OUTPUT / "savings.csv")
     print(f"Saved {len(runs)} runs and {len(summary)} config/mix summaries to {OUTPUT}")
 
 

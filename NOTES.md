@@ -535,6 +535,39 @@ broke, since `--tolerate-errors` hides every error, not just this one.
 
 ---
 
+## 13. Analysis: workload cost and background reported separately (Dec 6)
+
+**Decision:** headline numbers use **workload-only cost** ($/M ops with background
+removed). Background is reported on its own as **$/hour**. This is the fixed vs. variable
+split planned in section 2. Raw cost stays in `results/analysis/runs.csv` and
+`summary.csv` for reference, but not in the tables or charts.
+
+**Why:** background costs a fixed amount per second, so its share of each operation's
+cost depends on how fast the machine ran, not on the config. Config 6 A's raw cost was
+$0.127/M ops, ~66% background, because the laptop only did ~200 ops/s. Workload-only it's
+$0.043, about the same as config 2 A ($0.039). Raw cost per op mostly measures laptop speed.
+
+**Background is about the same for every config:** ~$0.05/hour for configs 2–5, $0.058 for
+config 6 (~$36/month for 9 nodes). No setting changes it, so the configs only differ in
+workload cost.
+
+**Applied to:**
+- `cost_table.csv`: workload $/M ops + background $/hour (raw and background % dropped)
+- `savings_vs_mix.png`: workload-only savings, one panel (raw panel dropped)
+- Main cost chart (`analysis/charts.py`): switching to workload-only too, reading
+  `summary.csv`, so every figure and table agrees. Run `analysis/analysis.py` before the charts.
+
+**Caveats for the paper:**
+- Assumes background during a run = the 60 s idle measured right after it. Idle is a bit
+  higher after write-heavy mix A (config 2: $0.058/h after A vs $0.047 after C), probably
+  leftover database work, and a bit low in general because idle ranges quiesce (section 2).
+  One run (config 4 C r2) came out slightly negative and was clamped to 0.
+- Workload-only isn't fully machine-independent. Faster repeats were still a bit cheaper per
+  op after subtracting (config 2 A: $0.044 at 1,297 ops/s vs $0.031 at 1,605), probably
+  because a busier database packs more ops into each message. A cloud run would test this.
+
+---
+
 # Measurement Update, Nov 9
 
 Nov 9, 2026 · @Blake Gabriel
