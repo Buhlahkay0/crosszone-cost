@@ -1,9 +1,19 @@
 import csv
 from pathlib import Path
+from statistics import fmean
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results" / "11-25 results"
 OUTPUT = ROOT / "results" / "analysis"
+CONFIG_NAMES = {
+    1: "Single zone",
+    2: "Three zones",
+    3: "Local routing",
+    4: "Pinned leaseholder",
+    5: "Follower reads",
+    6: "Three regions",
+}
+METRICS = ["raw_per_million", "workload_per_million", "background_share", "p99_ms", "ops_per_sec"]
 
 
 def read_rows(path):
@@ -41,16 +51,59 @@ def load_runs(results=RESULTS):
 
 def write_csv(rows, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as file:
+    with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
 
 
+def summarize(runs):
+    groups = {}
+    for run in runs:
+        groups.setdefault((run["config"], run["mix"]), []).append(run)
+    summary = []
+    for (config, mix), group in sorted(groups.items()):
+        row = {"config": config, "name": CONFIG_NAMES[config], "mix": mix, "repeats": len(group)}
+        for metric in METRICS:
+            values = [run[metric] for run in group]
+            row[f"{metric}_mean"] = fmean(values)
+            row[f"{metric}_min"] = min(values)
+            row[f"{metric}_max"] = max(values)
+        summary.append(row)
+    return summary
+
+
+def spread(row, metric, fmt):
+    return f"{row[metric + '_mean']:{fmt}} ({row[metric + '_min']:{fmt}}–{row[metric + '_max']:{fmt}})"
+
+
+def cost_table(summary):
+    return [{
+        "Config": f"{row['config']} {row['name']}",
+        "Mix": row["mix"],
+        "Raw $/M ops": spread(row, "raw_per_million", ".4f"),
+        "Workload-only $/M ops": spread(row, "workload_per_million", ".4f"),
+        "Background": f"{row['background_share_mean']:.0%}",
+    } for row in summary]
+
+
+def latency_table(summary):
+    return [{
+        "Config": f"{row['config']} {row['name']}",
+        "Mix": row["mix"],
+        "p99 latency (ms)": spread(row, "p99_ms", ".1f"),
+        "Throughput (ops/s)": spread(row, "ops_per_sec", ".0f"),
+    } for row in summary]
+
+
 def main():
     runs = load_runs()
     write_csv(runs, OUTPUT / "runs.csv")
-    print(f"Saved {len(runs)} runs to {OUTPUT / 'runs.csv'}")
+    summary = summarize(runs)
+    write_csv(summary, OUTPUT / "summary.csv")
+    write_csv(cost_table(summary), OUTPUT / "cost_table.csv")
+    write_csv(latency_table(summary), OUTPUT / "latency_table.csv")
+    print(f"Saved {len(runs)} runs and {len(summary)} config/mix summaries to {OUTPUT}")
 
 
 if __name__ == "__main__":
