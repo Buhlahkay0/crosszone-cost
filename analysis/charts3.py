@@ -47,8 +47,8 @@ def create_chart(costs, latencies):
         cost_axis.bar_label(cost_bars, fmt="%.4f", padding=4, fontsize=9)
         latency_axis.bar_label(latency_bars, fmt="%.1f", padding=4, fontsize=9)
 
-    cost_axis.set_title("Mean estimated transfer cost", loc="left", fontsize=12, pad=10)
-    cost_axis.set_ylabel("Estimated USD per\nmillion operations")
+    cost_axis.set_title("Mean workload transfer cost (background removed)", loc="left", fontsize=12, pad=10)
+    cost_axis.set_ylabel("Workload USD per\nmillion operations")
     cost_axis.yaxis.set_major_formatter(StrMethodFormatter("${x:.3f}"))
     latency_axis.set_title("Mean p99 transaction latency", loc="left", fontsize=12, pad=10)
     latency_axis.set_ylabel("p99 transaction latency (ms)")
