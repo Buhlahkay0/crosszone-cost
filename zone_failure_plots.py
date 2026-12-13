@@ -19,6 +19,7 @@ MODES = {'control': ('Healthy control', '#567186', 'o', -.15),
          'outage': ('Zone outage', '#B54623', 'D', .15)}
 OPERATIONS = {'A': ('read', 'update'), 'B': ('read', 'update'), 'C': ('read',)}
 EXCLUDED = (4, 'A', 3, 'outage')
+PLOT_BATCHES = ('20261128-230512', '20261129-152218', '20261129-214217', '20261130-202049')
 
 
 def read_csv(path):
@@ -28,7 +29,14 @@ def read_csv(path):
 
 def load_data():
     data = {}
-    for report in sorted((ROOT / 'results/zone_failure').glob('*/*/phases.csv')):
+    results = ROOT / 'results/zone_failure'
+    reports = sorted(
+        report
+        for batch in PLOT_BATCHES
+        for pattern in (f'{batch}/*/phases.csv', f'config [1-6]/{batch}/*/phases.csv')
+        for report in results.glob(pattern)
+    )
+    for report in reports:
         config, mix, repeat, mode = re.fullmatch(
             r'cfg([1-6])_([ABC])_r([123])_(control|outage)', report.parent.name).groups()
         key = int(config), mix, int(repeat), mode
