@@ -6,6 +6,9 @@ Commonly used setups:
     python3 run/run.py single 3 B --repeat 2    # Single full run: config 3, mix B, repeat 2
     python3 run/run.py matrix                   # Configs 1-3 x mixes A/B/C x 3 repeats
     python3 run/run.py matrix --configs 2 --mixes A C --repeats 1   # Self explanatory
+    python3 run/run.py smoke --workload tpcc                        # Same as smoke, but TPC-C
+    python3 run/run.py single 2 --workload tpcc                     # TPC-C, config 2 (no mix)
+    python3 run/run.py matrix --workload tpcc --configs 2 3 4       # TPC-C on configs 2-4
 
 Every run gets a fresh cluster, then: load data -> warm-up (thrown away) -> measured run
 -> idle period with no workload (the traffic the cluster makes on its own).
@@ -36,6 +39,13 @@ Configs:
                      us-west-2, roach7-9 eu-west-1     per zone); copies go one per region
 
 YCSB mixes: A = 50% reads / 50% updates, B = 95/5, C = 100% reads.
+
+TPC-C (--workload tpcc) has no mix: it runs the standard TPC-C transaction mix over
+--warehouses warehouses, with "tpcc" standing in for the mix in run ids and summary.csv
+(e.g. cfg2_tpcc_r1). It uses --workers=CONCURRENCY and --wait=false (no think/keying
+time), so like YCSB it is a closed loop of CONCURRENCY workers going as fast as they can.
+One "operation" in ops_total / cost-per-million-ops is one TPC-C transaction, of any type.
+Config 5 is skipped: follower reads make every transaction read-only, and TPC-C writes.
 """
 import argparse
 import csv
@@ -54,28 +64,43 @@ from cost_calc import calculate_cost, cost_summary, print_totals, save_costs
 RESULTS = ROOT / "results" / "raw"
 CLIENT = "client1"
 CONCURRENCY = 8
+YCSB_TABLE = "TABLE ycsb.usertable"   # what setup_sql configures; TPC-C configures its whole database
 
 CONFIGS = {
     1: {"preset": "single-zone", "targets": "all"},
     2: {"preset": "three-zone", "targets": "all"},
     3: {"preset": "three-zone", "targets": "local"},
     4: {"preset": "three-zone", "targets": "local",
-        "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
+        "setup_sql": f"ALTER {YCSB_TABLE} CONFIGURE ZONE USING "
                      "constraints = '[]', lease_preferences = '[[+zone=us-east-1a]]'"},
     5: {"preset": "three-zone", "targets": "all",
         "url_options": "&options=-c%20default_transaction_use_follower_reads%3Don",
         "workload_flags": ["--tolerate-errors"],
         "mixes": ["C"]},
     6: {"preset": "three-region", "targets": "region",
-        "setup_sql": "ALTER TABLE ycsb.usertable CONFIGURE ZONE USING "
+        "setup_sql": f"ALTER {YCSB_TABLE} CONFIGURE ZONE USING "
                      "constraints = '[]', lease_preferences = '[[+region=us-east-1]]'"},
 }
 MIXES = ["A", "B", "C"]
+TPCC = "tpcc"           # TPC-C's stand-in for a mix (run ids, summary.csv's mix column)
+WAREHOUSES = 5          # default TPC-C size: ~500 MB of data, ~3 min to load (10 takes ~6 min)
 
 
 def mixes_for(config, mixes):
-    """The mixes from `mixes` that this config can run (all of them unless CONFIGS says otherwise)."""
-    return [mix for mix in mixes if mix in CONFIGS[config].get("mixes", MIXES)]
+    """The mixes from `mixes` that this config can run (all of them, TPC-C included, unless CONFIGS says otherwise)."""
+    return [mix for mix in mixes if mix in CONFIGS[config].get("mixes", [*MIXES, TPCC])]
+
+
+def workload_name(mix):
+    return "tpcc" if mix == TPCC else "ycsb"
+
+
+def workload_args(mix, warehouses):
+    """Arguments after 'cockroach workload run' that pick the workload, the same in every config."""
+    if mix == TPCC:
+        # tpcc ignores --concurrency; its workers are --workers. --conns defaults to --workers with --wait=false.
+        return ["tpcc", f"--warehouses={warehouses}", f"--workers={CONCURRENCY}", "--wait=false"]
+    return ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
 
 # CockroachDB's byte counters by what caused the traffic. iptables can't tell these
 # apart because they all use the RPC port. They count messages BEFORE
@@ -114,10 +139,12 @@ def target_nodes(config, topology):
     return [m["name"] for m in nodes]
 
 
-def lease_zones():
-    """Zone of each usertable range's leaseholder, e.g. "us-east-1a us-east-1a us-east-1b".
+def lease_zones(mix="A"):
+    """Zone of each usertable range's leaseholder (every range of the tpcc database for TPC-C),
+    e.g. "us-east-1a us-east-1a us-east-1b".
     Leases can move during a run, so run_single reads this before and after measuring."""
-    result = cluster.sql("SELECT lease_holder_locality FROM [SHOW RANGES FROM TABLE ycsb.usertable "
+    source = "DATABASE tpcc" if mix == TPCC else YCSB_TABLE
+    result = cluster.sql(f"SELECT lease_holder_locality FROM [SHOW RANGES FROM {source} "
                          "WITH DETAILS] ORDER BY range_id")
     return " ".join(line.split("zone=")[-1] for line in result.stdout.splitlines()[1:])
 
@@ -283,14 +310,16 @@ def run_folder(run_id):
     return folder
 
 
-def run_single(config, mix, repeat, warmup, duration, idle, topology):
+def run_single(config, mix, repeat, warmup, duration, idle, topology, warehouses=WAREHOUSES):
+    """`mix` is A/B/C for YCSB, or TPCC for TPC-C with `warehouses` warehouses."""
     run_id = f"cfg{config}_{mix}_r{repeat}"
     urls = [db_url(node) + CONFIGS[config].get("url_options", "") for node in target_nodes(config, topology)]
-    common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}",
-              *CONFIGS[config].get("workload_flags", [])]
+    common = [*workload_args(mix, warehouses), *CONFIGS[config].get("workload_flags", [])]
     log(f"{run_id}: client talks to {len(urls)} node(s)")
 
     setup_sql = CONFIGS[config].get("setup_sql")
+    if setup_sql and mix == TPCC:
+        setup_sql = setup_sql.replace(YCSB_TABLE, "DATABASE tpcc")
     if setup_sql:
         setup = cluster.sql(setup_sql, check=False)
         if setup.returncode != 0:
@@ -306,13 +335,13 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
     # 2. Measured run
     log(f"{run_id}: measuring {duration}s")
     started = datetime.datetime.now()
-    leases_start = lease_zones()
+    leases_start = lease_zones(mix)
     follower_start = follower_reads(topology)
     before = start_meters(topology)
     result = workload(["run", *common, f"--duration={duration}s", *urls])
     traffic, attribution, metered = stop_meters(run_id, topology, before)
     follower_count = round(follower_reads(topology) - follower_start)
-    leases_end = lease_zones()
+    leases_end = lease_zones(mix)
     log(f"{run_id}: leases in {leases_start} (start) -> {leases_end} (end), "
         f"{follower_count:,} follower reads")
     if result.returncode != 0:
@@ -334,7 +363,7 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
     summary = {"run_id": run_id, "config": config, "preset": CONFIGS[config]["preset"], "mix": mix,
             "repeat": repeat, "started": f"{started:%Y-%m-%d %H:%M:%S}",
             "warmup_s": warmup, "duration_s": duration, "metered_s": round(metered, 1),
-            "concurrency": CONCURRENCY, "targets": len(urls),
+            "concurrency": CONCURRENCY, "warehouses": warehouses if mix == TPCC else "", "targets": len(urls),
             "lease_zones_start": leases_start, "lease_zones_end": leases_end,
             "follower_reads": follower_count, **stats}
     write_csv(folder / "summary.csv", [summary])
@@ -363,13 +392,19 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology):
 
 # cluster lifecycle
 
-def start_cluster(preset):
+def start_cluster(preset, mix="A", warehouses=WAREHOUSES):
+    """Fresh cluster loaded with the data `mix` needs: YCSB's usertable, or TPC-C's `warehouses` warehouses."""
     log(f"starting fresh cluster: {preset}")
     t0 = time.time()
     cluster.down(quiet=True)
     cluster.up(preset, quiet=True)
-    log("loading YCSB data")
-    init = workload(["init", "ycsb", db_url("roach1")])
+    if mix == TPCC:
+        log(f"loading TPC-C data ({warehouses} warehouses)")
+        # INSERT, not the default IMPORT: IMPORT runs out of memory with --max-sql-memory=128MiB.
+        init = workload(["init", "tpcc", f"--warehouses={warehouses}", "--data-loader=INSERT", db_url("roach1")])
+    else:
+        log("loading YCSB data")
+        init = workload(["init", "ycsb", db_url("roach1")])
     if init.returncode != 0:
         sys.exit(f"workload init failed:\n{init.stderr[-2000:]}")
     time.sleep(10)
@@ -377,7 +412,7 @@ def start_cluster(preset):
     return cluster.read_topology()
 
 
-def run_matrix(configs, mixes, repeats, warmup, duration, idle, keep):
+def run_matrix(configs, mixes, repeats, warmup, duration, idle, keep, warehouses=WAREHOUSES):
     """One fresh cluster per config, then every mix and repeat on it."""
     total = sum(len(mixes_for(config, mixes)) for config in configs) * repeats
     done = 0
@@ -386,8 +421,8 @@ def run_matrix(configs, mixes, repeats, warmup, duration, idle, keep):
         for config in configs:
             for repeat in range(1, repeats + 1):
                 for mix in mixes_for(config, mixes):
-                    topology = start_cluster(CONFIGS[config]["preset"])
-                    run_single(config, mix, repeat, warmup, duration, idle, topology)
+                    topology = start_cluster(CONFIGS[config]["preset"], mix, warehouses)
+                    run_single(config, mix, repeat, warmup, duration, idle, topology, warehouses)
                     done += 1
                     elapsed = time.time() - t0
                     log(f"progress {done}/{total} ({elapsed / 60:.0f} min so far, "
@@ -407,36 +442,52 @@ def main():
         p.add_argument("--duration", type=int, default=duration, help=f"seconds measured (default {duration})")
         p.add_argument("--idle", type=int, default=idle, help=f"seconds of idle measurement (default {idle})")
         p.add_argument("--keep", action="store_true", help="leave the cluster running afterwards")
+        p.add_argument("--workload", choices=["ycsb", "tpcc"], default="ycsb",
+                       help="ycsb (default) or tpcc; tpcc takes no mix")
+        p.add_argument("--warehouses", type=int, default=WAREHOUSES,
+                       help=f"TPC-C warehouses to load and run against (default {WAREHOUSES})")
 
     smoke = commands.add_parser("smoke", help="short test that everything works (a few minutes)")
     timing(smoke, 10, 20, 20)
 
     single = commands.add_parser("single", help="one config + one mix")
     single.add_argument("config", type=int, choices=CONFIGS)
-    single.add_argument("mix", choices=MIXES)
+    single.add_argument("mix", choices=MIXES, nargs="?", help="YCSB mix (required for ycsb, omitted for tpcc)")
     single.add_argument("--repeat", type=int, default=1)
     timing(single, 300, 300, 60)
 
     matrix = commands.add_parser("matrix", help="every config x mix x repeat")
     matrix.add_argument("--configs", type=int, nargs="+", choices=CONFIGS, default=[1, 2, 3, 4, 5, 6])
-    matrix.add_argument("--mixes", nargs="+", choices=MIXES, default=MIXES)
+    matrix.add_argument("--mixes", nargs="+", choices=MIXES, help="YCSB mixes (default A B C; not for tpcc)")
     matrix.add_argument("--repeats", type=int, default=3)
     timing(matrix, 300, 300, 60)
 
     args = parser.parse_args()
+    tpcc = args.workload == "tpcc"
     if args.command == "smoke":
-        run_matrix([2], ["A"], 1, args.warmup, args.duration, args.idle, args.keep)
+        run_matrix([2], [TPCC if tpcc else "A"], 1, args.warmup, args.duration, args.idle, args.keep,
+                   args.warehouses)
     elif args.command == "single":
-        if not mixes_for(args.config, [args.mix]):
+        if tpcc and args.mix:
+            parser.error("tpcc has no mix: leave it out")
+        if not tpcc and not args.mix:
+            parser.error("ycsb needs a mix: A, B or C")
+        mix = TPCC if tpcc else args.mix
+        if not mixes_for(args.config, [mix]):
             parser.error(f"config {args.config} only runs mix {' '.join(CONFIGS[args.config]['mixes'])}")
-        topology = start_cluster(CONFIGS[args.config]["preset"])
+        topology = start_cluster(CONFIGS[args.config]["preset"], mix, args.warehouses)
         try:
-            run_single(args.config, args.mix, args.repeat, args.warmup, args.duration, args.idle, topology)
+            run_single(args.config, mix, args.repeat, args.warmup, args.duration, args.idle, topology,
+                       args.warehouses)
         finally:
             if not args.keep:
                 cluster.down(quiet=True)
     elif args.command == "matrix":
-        run_matrix(args.configs, args.mixes, args.repeats, args.warmup, args.duration, args.idle, args.keep)
+        if tpcc and args.mixes:
+            parser.error("tpcc has no mixes: leave out --mixes")
+        mixes = [TPCC] if tpcc else args.mixes or MIXES
+        run_matrix(args.configs, mixes, args.repeats, args.warmup, args.duration, args.idle, args.keep,
+                   args.warehouses)
 
 
 if __name__ == "__main__":

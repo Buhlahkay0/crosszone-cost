@@ -24,6 +24,36 @@ field blank. No separate command is needed to calculate costs for new runs.
 To recalculate an existing saved run, use
 `python3 cost_calc.py results/raw/cfg2_A_r1/traffic.csv`.
 
+## TPC-C
+
+YCSB is the default. Add `--workload tpcc` to any command to run TPC-C instead:
+
+```powershell
+python3 run/run.py smoke --workload tpcc
+python3 run/run.py single 2 --workload tpcc
+python3 run/run.py single 4 --workload tpcc --warehouses 10
+python3 run/run.py matrix --workload tpcc --configs 2 3 4 --repeats 1
+```
+
+TPC-C has no A/B/C mix, so leave out the mix (and `--mixes`). In its place, run
+ids and summary.csv's `mix` column say `tpcc`, e.g. `results/raw/cfg2_tpcc_r1/`,
+and summary.csv's `warehouses` column gives the data size (blank for YCSB). The
+output files are the same as for YCSB.
+
+- `--warehouses` sets how much data is loaded and used (default 5, about 500 MB,
+  about 3 minutes to load. 10 takes about 6 minutes). Data is loaded with
+  `--data-loader=INSERT`, since the default IMPORT runs out of memory on these small nodes.
+- The workload runs 8 workers (same as YCSB's concurrency) with `--wait=false`,
+  i.e. no TPC-C think/keying time, so it is a closed loop like YCSB rather than
+  spec-paced. tpmC in workload.log is therefore not a valid TPC-C result.
+- One operation in `ops_total` and cost per million operations is one TPC-C
+  transaction of any type (newOrder, payment, orderStatus, delivery, stockLevel).
+  These are multi-statement transactions, so per-op costs are not directly
+  comparable to YCSB's single-row operations.
+- Configs 4 and 6 pin leases for the whole `tpcc` database rather than
+  `ycsb.usertable`. Config 5 is skipped: follower reads make every transaction
+  read-only, and TPC-C writes.
+
 ## Zone-failure benchmark
 
 ```powershell
@@ -109,7 +139,8 @@ One row per run
 | `started` | start date/time |
 | `warmup_s`, `duration_s` | Seconds of warm-up (thrown away) and measurement |
 | `metered_s` | Seconds the byte meters actually ran: the measurement plus a few seconds spent reading the meters |
-| `concurrency` | Connections the client used |
+| `concurrency` | Connections the client used (TPC-C workers) |
+| `warehouses` | TPC-C warehouses loaded and used. Blank for YCSB |
 | `targets` | Number of nodes the client talked to |
 | `lease_zones_start`, `lease_zones_end` | Zone of each table range's leaseholder just before and just after measuring, e.g. `us-east-1a us-east-1a us-east-1b`. Leases can move during a run |
 | `follower_reads` | Reads answered by a copy that isn't the leaseholder during the measured run. Should be 0 except in config 5 |
