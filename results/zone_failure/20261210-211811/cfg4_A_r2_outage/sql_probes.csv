@@ -1,0 +1,671 @@
+gateway,start_s,end_s,latency_ms,success,error,run_id,phase
+roach1,0.015,1.562,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,healthy
+roach1,1.562,2.828,1266.0,True,,cfg4_A_r2_outage,healthy
+roach1,2.828,3.875,1047.0,True,,cfg4_A_r2_outage,healthy
+roach1,3.875,4.859,984.0,False,"ERROR: remote wall time is too far ahead (1.272237509s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,healthy
+roach1,4.89,5.875,985.0,True,,cfg4_A_r2_outage,healthy
+roach1,5.937,6.859,922.0,True,,cfg4_A_r2_outage,healthy
+roach1,6.953,7.765,812.0,True,,cfg4_A_r2_outage,healthy
+roach1,7.953,8.734,781.0,True,,cfg4_A_r2_outage,healthy
+roach1,8.953,10.484,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,healthy
+roach1,10.484,11.797,1313.0,True,,cfg4_A_r2_outage,healthy
+roach1,11.797,12.609,812.0,True,,cfg4_A_r2_outage,healthy
+roach1,12.812,13.984,1172.0,True,,cfg4_A_r2_outage,healthy
+roach1,13.984,14.765,781.0,True,,cfg4_A_r2_outage,healthy
+roach1,15.0,15.953,953.0,True,,cfg4_A_r2_outage,healthy
+roach1,16.015,16.812,797.0,True,,cfg4_A_r2_outage,healthy
+roach1,17.031,17.781,750.0,True,,cfg4_A_r2_outage,healthy
+roach1,18.031,19.031,1000.0,True,,cfg4_A_r2_outage,healthy
+roach1,19.031,19.922,891.0,True,,cfg4_A_r2_outage,healthy
+roach1,20.031,21.562,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,healthy
+roach1,21.562,22.672,1110.0,True,,cfg4_A_r2_outage,healthy
+roach1,22.672,23.453,781.0,True,,cfg4_A_r2_outage,healthy
+roach1,23.687,24.687,1000.0,True,,cfg4_A_r2_outage,healthy
+roach1,24.687,25.484,797.0,True,,cfg4_A_r2_outage,healthy
+roach1,25.687,26.687,1000.0,True,,cfg4_A_r2_outage,healthy
+roach1,26.687,27.531,844.0,True,,cfg4_A_r2_outage,healthy
+roach1,27.687,28.468,781.0,True,,cfg4_A_r2_outage,healthy
+roach1,28.687,29.672,985.0,True,,cfg4_A_r2_outage,healthy
+roach1,29.703,31.234,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,healthy
+roach1,31.234,32.047,813.0,True,,cfg4_A_r2_outage,healthy
+roach1,32.25,33.187,937.0,True,,cfg4_A_r2_outage,healthy
+roach1,33.25,34.14,890.0,True,,cfg4_A_r2_outage,healthy
+roach1,34.265,35.14,875.0,True,,cfg4_A_r2_outage,healthy
+roach1,35.265,36.265,1000.0,False,"ERROR: remote wall time is too far ahead (635.853311ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,healthy
+roach1,36.265,37.078,813.0,True,,cfg4_A_r2_outage,healthy
+roach1,37.281,38.078,797.0,True,,cfg4_A_r2_outage,healthy
+roach1,38.297,39.031,734.0,True,,cfg4_A_r2_outage,healthy
+roach1,39.297,39.906,609.0,True,,cfg4_A_r2_outage,healthy
+roach1,40.297,41.859,1562.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,healthy
+roach1,41.859,42.75,891.0,True,,cfg4_A_r2_outage,healthy
+roach1,42.875,43.734,859.0,True,,cfg4_A_r2_outage,healthy
+roach1,43.89,44.922,1032.0,True,,cfg4_A_r2_outage,healthy
+roach1,44.922,45.859,937.0,True,,cfg4_A_r2_outage,healthy
+roach1,45.937,46.718,781.0,True,,cfg4_A_r2_outage,healthy
+roach1,46.937,47.843,906.0,True,,cfg4_A_r2_outage,healthy
+roach1,47.953,49.187,1234.0,True,,cfg4_A_r2_outage,healthy
+roach1,49.187,50.312,1125.0,True,,cfg4_A_r2_outage,healthy
+roach1,50.312,51.828,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,healthy
+roach1,51.828,52.89,1062.0,True,,cfg4_A_r2_outage,healthy
+roach1,52.89,53.922,1032.0,True,,cfg4_A_r2_outage,healthy
+roach1,53.922,54.781,859.0,True,,cfg4_A_r2_outage,healthy
+roach1,54.937,55.75,813.0,True,,cfg4_A_r2_outage,healthy
+roach1,55.953,57.312,1359.0,True,,cfg4_A_r2_outage,healthy
+roach1,57.312,58.578,1266.0,True,,cfg4_A_r2_outage,healthy
+roach1,58.578,60.172,1594.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,boundary
+roach1,60.172,61.703,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,boundary
+roach1,61.703,63.25,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,63.25,64.734,1484.0,True,,cfg4_A_r2_outage,outage
+roach1,64.734,65.875,1141.0,True,,cfg4_A_r2_outage,outage
+roach1,65.875,66.953,1078.0,False,"ERROR: remote wall time is too far ahead (762.267214ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,66.953,67.75,797.0,True,,cfg4_A_r2_outage,outage
+roach1,67.953,68.828,875.0,True,,cfg4_A_r2_outage,outage
+roach1,68.953,69.781,828.0,True,,cfg4_A_r2_outage,outage
+roach1,69.953,71.484,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,71.484,72.468,984.0,True,,cfg4_A_r2_outage,outage
+roach1,72.5,73.281,781.0,True,,cfg4_A_r2_outage,outage
+roach1,73.515,74.297,782.0,True,,cfg4_A_r2_outage,outage
+roach1,74.515,75.281,766.0,True,,cfg4_A_r2_outage,outage
+roach1,75.515,76.297,782.0,True,,cfg4_A_r2_outage,outage
+roach1,76.531,77.375,844.0,True,,cfg4_A_r2_outage,outage
+roach1,77.531,78.25,719.0,True,,cfg4_A_r2_outage,outage
+roach1,78.547,79.297,750.0,True,,cfg4_A_r2_outage,outage
+roach1,79.547,80.75,1203.0,True,,cfg4_A_r2_outage,outage
+roach1,80.75,81.797,1047.0,True,,cfg4_A_r2_outage,outage
+roach1,81.797,82.562,765.0,True,,cfg4_A_r2_outage,outage
+roach1,82.797,83.75,953.0,True,,cfg4_A_r2_outage,outage
+roach1,83.812,84.531,719.0,True,,cfg4_A_r2_outage,outage
+roach1,84.812,85.453,641.0,True,,cfg4_A_r2_outage,outage
+roach1,85.828,86.359,531.0,True,,cfg4_A_r2_outage,outage
+roach1,86.828,87.578,750.0,True,,cfg4_A_r2_outage,outage
+roach1,87.843,88.547,704.0,True,,cfg4_A_r2_outage,outage
+roach1,88.843,89.687,844.0,True,,cfg4_A_r2_outage,outage
+roach1,89.859,91.297,1438.0,True,,cfg4_A_r2_outage,outage
+roach1,91.297,92.375,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,92.375,93.312,937.0,True,,cfg4_A_r2_outage,outage
+roach1,93.39,94.156,766.0,True,,cfg4_A_r2_outage,outage
+roach1,94.39,95.218,828.0,True,,cfg4_A_r2_outage,outage
+roach1,95.406,96.297,891.0,True,,cfg4_A_r2_outage,outage
+roach1,96.422,97.203,781.0,False,"ERROR: remote wall time is too far ahead (1.330172342s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,97.437,98.234,797.0,True,,cfg4_A_r2_outage,outage
+roach1,98.453,99.359,906.0,True,,cfg4_A_r2_outage,outage
+roach1,99.468,99.968,500.0,True,,cfg4_A_r2_outage,outage
+roach1,100.484,101.703,1219.0,True,,cfg4_A_r2_outage,outage
+roach1,101.703,102.515,812.0,True,,cfg4_A_r2_outage,outage
+roach1,102.703,103.453,750.0,True,,cfg4_A_r2_outage,outage
+roach1,103.703,104.468,765.0,True,,cfg4_A_r2_outage,outage
+roach1,104.703,105.531,828.0,True,,cfg4_A_r2_outage,outage
+roach1,105.703,106.625,922.0,True,,cfg4_A_r2_outage,outage
+roach1,106.718,107.484,766.0,True,,cfg4_A_r2_outage,outage
+roach1,107.718,108.531,813.0,True,,cfg4_A_r2_outage,outage
+roach1,108.718,109.562,844.0,True,,cfg4_A_r2_outage,outage
+roach1,109.718,111.203,1485.0,True,,cfg4_A_r2_outage,outage
+roach1,111.203,112.078,875.0,True,,cfg4_A_r2_outage,outage
+roach1,112.203,113.0,797.0,True,,cfg4_A_r2_outage,outage
+roach1,113.218,114.0,782.0,True,,cfg4_A_r2_outage,outage
+roach1,114.218,115.062,844.0,True,,cfg4_A_r2_outage,outage
+roach1,115.234,116.047,813.0,True,,cfg4_A_r2_outage,outage
+roach1,116.234,116.828,594.0,True,,cfg4_A_r2_outage,outage
+roach1,117.234,117.687,453.0,True,,cfg4_A_r2_outage,outage
+roach1,118.234,119.062,828.0,True,,cfg4_A_r2_outage,outage
+roach1,119.234,120.047,813.0,True,,cfg4_A_r2_outage,outage
+roach1,120.234,121.672,1438.0,True,,cfg4_A_r2_outage,outage
+roach1,121.672,122.593,921.0,True,,cfg4_A_r2_outage,outage
+roach1,122.687,123.422,735.0,True,,cfg4_A_r2_outage,outage
+roach1,123.687,124.64,953.0,True,,cfg4_A_r2_outage,outage
+roach1,124.687,125.531,844.0,True,,cfg4_A_r2_outage,outage
+roach1,125.703,126.468,765.0,True,,cfg4_A_r2_outage,outage
+roach1,126.718,127.484,766.0,True,,cfg4_A_r2_outage,outage
+roach1,127.718,128.515,797.0,False,"ERROR: remote wall time is too far ahead (784.088936ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,128.718,130.265,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,130.265,131.797,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,131.797,133.328,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,133.328,134.172,844.0,True,,cfg4_A_r2_outage,outage
+roach1,134.328,135.125,797.0,True,,cfg4_A_r2_outage,outage
+roach1,135.328,136.234,906.0,True,,cfg4_A_r2_outage,outage
+roach1,136.343,137.25,907.0,True,,cfg4_A_r2_outage,outage
+roach1,137.343,138.093,750.0,True,,cfg4_A_r2_outage,outage
+roach1,138.343,139.187,844.0,True,,cfg4_A_r2_outage,outage
+roach1,139.343,140.25,907.0,True,,cfg4_A_r2_outage,outage
+roach1,140.359,141.859,1500.0,True,,cfg4_A_r2_outage,outage
+roach1,141.859,142.375,516.0,True,,cfg4_A_r2_outage,outage
+roach1,142.859,143.609,750.0,True,,cfg4_A_r2_outage,outage
+roach1,143.875,144.625,750.0,True,,cfg4_A_r2_outage,outage
+roach1,144.89,145.734,844.0,True,,cfg4_A_r2_outage,outage
+roach1,145.906,146.672,766.0,True,,cfg4_A_r2_outage,outage
+roach1,146.906,147.703,797.0,True,,cfg4_A_r2_outage,outage
+roach1,147.906,148.656,750.0,True,,cfg4_A_r2_outage,outage
+roach1,148.906,149.843,937.0,True,,cfg4_A_r2_outage,outage
+roach1,149.922,151.406,1484.0,True,,cfg4_A_r2_outage,outage
+roach1,151.406,152.25,844.0,True,,cfg4_A_r2_outage,outage
+roach1,152.406,153.343,937.0,True,,cfg4_A_r2_outage,outage
+roach1,153.422,154.297,875.0,True,,cfg4_A_r2_outage,outage
+roach1,154.422,155.343,921.0,True,,cfg4_A_r2_outage,outage
+roach1,155.437,156.172,735.0,True,,cfg4_A_r2_outage,outage
+roach1,156.437,157.234,797.0,True,,cfg4_A_r2_outage,outage
+roach1,157.453,158.187,734.0,True,,cfg4_A_r2_outage,outage
+roach1,158.468,159.234,766.0,False,"ERROR: remote wall time is too far ahead (775.309259ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,159.468,160.359,891.0,True,,cfg4_A_r2_outage,outage
+roach1,160.484,161.703,1219.0,True,,cfg4_A_r2_outage,outage
+roach1,161.703,162.593,890.0,True,,cfg4_A_r2_outage,outage
+roach1,162.703,163.515,812.0,True,,cfg4_A_r2_outage,outage
+roach1,163.703,164.484,781.0,True,,cfg4_A_r2_outage,outage
+roach1,164.718,165.547,829.0,True,,cfg4_A_r2_outage,outage
+roach1,165.718,166.484,766.0,True,,cfg4_A_r2_outage,outage
+roach1,166.718,167.547,829.0,True,,cfg4_A_r2_outage,outage
+roach1,167.718,168.656,938.0,True,,cfg4_A_r2_outage,outage
+roach1,168.718,169.797,1079.0,True,,cfg4_A_r2_outage,outage
+roach1,169.797,171.265,1468.0,True,,cfg4_A_r2_outage,outage
+roach1,171.265,172.156,891.0,True,,cfg4_A_r2_outage,outage
+roach1,172.281,173.109,828.0,True,,cfg4_A_r2_outage,outage
+roach1,173.297,174.109,812.0,True,,cfg4_A_r2_outage,outage
+roach1,174.312,175.281,969.0,True,,cfg4_A_r2_outage,outage
+roach1,175.312,176.125,813.0,True,,cfg4_A_r2_outage,outage
+roach1,176.328,176.89,562.0,True,,cfg4_A_r2_outage,outage
+roach1,177.343,178.062,719.0,True,,cfg4_A_r2_outage,outage
+roach1,178.343,179.172,829.0,True,,cfg4_A_r2_outage,outage
+roach1,179.343,180.593,1250.0,True,,cfg4_A_r2_outage,outage
+roach1,180.593,181.937,1344.0,True,,cfg4_A_r2_outage,outage
+roach1,181.953,182.953,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,182.953,183.843,890.0,True,,cfg4_A_r2_outage,outage
+roach1,183.953,184.922,969.0,True,,cfg4_A_r2_outage,outage
+roach1,184.953,185.765,812.0,True,,cfg4_A_r2_outage,outage
+roach1,185.953,186.828,875.0,True,,cfg4_A_r2_outage,outage
+roach1,186.953,187.718,765.0,True,,cfg4_A_r2_outage,outage
+roach1,187.968,188.812,844.0,True,,cfg4_A_r2_outage,outage
+roach1,188.968,189.765,797.0,False,"ERROR: remote wall time is too far ahead (1.013191661s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,189.984,191.515,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,191.515,193.047,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,193.047,194.187,1140.0,True,,cfg4_A_r2_outage,outage
+roach1,194.187,195.281,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,195.281,196.203,922.0,True,,cfg4_A_r2_outage,outage
+roach1,196.281,196.765,484.0,True,,cfg4_A_r2_outage,outage
+roach1,197.297,197.781,484.0,True,,cfg4_A_r2_outage,outage
+roach1,198.297,198.734,437.0,True,,cfg4_A_r2_outage,outage
+roach1,199.297,200.172,875.0,True,,cfg4_A_r2_outage,outage
+roach1,200.297,201.828,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,201.828,202.64,812.0,True,,cfg4_A_r2_outage,outage
+roach1,202.843,203.578,735.0,True,,cfg4_A_r2_outage,outage
+roach1,203.859,204.656,797.0,True,,cfg4_A_r2_outage,outage
+roach1,204.875,205.718,843.0,True,,cfg4_A_r2_outage,outage
+roach1,205.89,206.672,782.0,True,,cfg4_A_r2_outage,outage
+roach1,206.89,207.75,860.0,True,,cfg4_A_r2_outage,outage
+roach1,207.89,208.734,844.0,True,,cfg4_A_r2_outage,outage
+roach1,208.906,209.828,922.0,True,,cfg4_A_r2_outage,outage
+roach1,209.906,211.437,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,211.437,212.281,844.0,True,,cfg4_A_r2_outage,outage
+roach1,212.453,213.312,859.0,True,,cfg4_A_r2_outage,outage
+roach1,213.453,214.297,844.0,True,,cfg4_A_r2_outage,outage
+roach1,214.468,215.265,797.0,True,,cfg4_A_r2_outage,outage
+roach1,215.468,215.922,454.0,True,,cfg4_A_r2_outage,outage
+roach1,216.484,216.906,422.0,True,,cfg4_A_r2_outage,outage
+roach1,217.5,217.937,437.0,True,,cfg4_A_r2_outage,outage
+roach1,218.5,218.953,453.0,True,,cfg4_A_r2_outage,outage
+roach1,219.515,220.625,1110.0,False,"ERROR: remote wall time is too far ahead (1.076526028s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,220.625,221.875,1250.0,True,,cfg4_A_r2_outage,outage
+roach1,221.875,222.781,906.0,True,,cfg4_A_r2_outage,outage
+roach1,222.89,223.656,766.0,True,,cfg4_A_r2_outage,outage
+roach1,223.89,224.64,750.0,True,,cfg4_A_r2_outage,outage
+roach1,224.906,225.734,828.0,True,,cfg4_A_r2_outage,outage
+roach1,225.906,226.875,969.0,True,,cfg4_A_r2_outage,outage
+roach1,226.922,227.797,875.0,True,,cfg4_A_r2_outage,outage
+roach1,227.922,228.718,796.0,True,,cfg4_A_r2_outage,outage
+roach1,228.922,229.937,1015.0,True,,cfg4_A_r2_outage,outage
+roach1,229.937,231.437,1500.0,True,,cfg4_A_r2_outage,outage
+roach1,231.437,232.406,969.0,True,,cfg4_A_r2_outage,outage
+roach1,232.437,233.968,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,233.968,235.093,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,235.093,236.093,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,236.093,237.015,922.0,True,,cfg4_A_r2_outage,outage
+roach1,237.093,238.047,954.0,True,,cfg4_A_r2_outage,outage
+roach1,238.093,239.093,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,239.093,240.265,1172.0,True,,cfg4_A_r2_outage,outage
+roach1,240.265,241.797,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,241.797,243.109,1312.0,True,,cfg4_A_r2_outage,outage
+roach1,243.109,244.234,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,244.234,245.0,766.0,True,,cfg4_A_r2_outage,outage
+roach1,245.234,246.14,906.0,True,,cfg4_A_r2_outage,outage
+roach1,246.25,247.047,797.0,True,,cfg4_A_r2_outage,outage
+roach1,247.25,248.265,1015.0,True,,cfg4_A_r2_outage,outage
+roach1,248.265,249.172,907.0,True,,cfg4_A_r2_outage,outage
+roach1,249.265,250.078,813.0,True,,cfg4_A_r2_outage,outage
+roach1,250.281,251.812,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,251.812,253.343,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,253.343,254.89,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,254.89,256.406,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,256.406,257.218,812.0,True,,cfg4_A_r2_outage,outage
+roach1,257.406,258.515,1109.0,True,,cfg4_A_r2_outage,outage
+roach1,258.515,259.375,860.0,True,,cfg4_A_r2_outage,outage
+roach1,259.515,260.468,953.0,True,,cfg4_A_r2_outage,outage
+roach1,260.515,261.828,1313.0,True,,cfg4_A_r2_outage,outage
+roach1,261.828,262.64,812.0,True,,cfg4_A_r2_outage,outage
+roach1,262.828,263.562,734.0,True,,cfg4_A_r2_outage,outage
+roach1,263.828,264.64,812.0,True,,cfg4_A_r2_outage,outage
+roach1,264.843,265.609,766.0,True,,cfg4_A_r2_outage,outage
+roach1,265.859,266.718,859.0,True,,cfg4_A_r2_outage,outage
+roach1,266.859,267.75,891.0,True,,cfg4_A_r2_outage,outage
+roach1,267.875,268.875,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,268.875,269.703,828.0,True,,cfg4_A_r2_outage,outage
+roach1,269.875,271.25,1375.0,True,,cfg4_A_r2_outage,outage
+roach1,271.25,271.875,625.0,True,,cfg4_A_r2_outage,outage
+roach1,272.265,273.078,813.0,True,,cfg4_A_r2_outage,outage
+roach1,273.281,274.109,828.0,True,,cfg4_A_r2_outage,outage
+roach1,274.281,275.218,937.0,True,,cfg4_A_r2_outage,outage
+roach1,275.297,276.125,828.0,True,,cfg4_A_r2_outage,outage
+roach1,276.312,277.172,860.0,True,,cfg4_A_r2_outage,outage
+roach1,277.312,278.234,922.0,True,,cfg4_A_r2_outage,outage
+roach1,278.328,279.234,906.0,True,,cfg4_A_r2_outage,outage
+roach1,279.343,280.64,1297.0,True,,cfg4_A_r2_outage,outage
+roach1,280.64,282.14,1500.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,282.14,282.953,813.0,True,,cfg4_A_r2_outage,outage
+roach1,283.14,284.047,907.0,True,,cfg4_A_r2_outage,outage
+roach1,284.14,285.062,922.0,True,,cfg4_A_r2_outage,outage
+roach1,285.156,286.156,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,286.156,287.156,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,287.156,288.14,984.0,True,,cfg4_A_r2_outage,outage
+roach1,288.172,289.14,968.0,True,,cfg4_A_r2_outage,outage
+roach1,289.172,290.218,1046.0,True,,cfg4_A_r2_outage,outage
+roach1,290.218,291.734,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,291.734,292.234,500.0,True,,cfg4_A_r2_outage,outage
+roach1,292.734,293.218,484.0,True,,cfg4_A_r2_outage,outage
+roach1,293.75,294.734,984.0,True,,cfg4_A_r2_outage,outage
+roach1,294.765,295.765,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,295.765,296.703,938.0,True,,cfg4_A_r2_outage,outage
+roach1,296.781,297.687,906.0,True,,cfg4_A_r2_outage,outage
+roach1,297.797,298.765,968.0,True,,cfg4_A_r2_outage,outage
+roach1,298.797,299.781,984.0,True,,cfg4_A_r2_outage,outage
+roach1,299.797,301.328,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,301.328,302.593,1265.0,True,,cfg4_A_r2_outage,outage
+roach1,302.593,303.562,969.0,True,,cfg4_A_r2_outage,outage
+roach1,303.593,304.5,907.0,True,,cfg4_A_r2_outage,outage
+roach1,304.593,305.578,985.0,True,,cfg4_A_r2_outage,outage
+roach1,305.609,306.547,938.0,True,,cfg4_A_r2_outage,outage
+roach1,306.625,307.547,922.0,True,,cfg4_A_r2_outage,outage
+roach1,307.625,308.672,1047.0,True,,cfg4_A_r2_outage,outage
+roach1,308.672,309.515,843.0,True,,cfg4_A_r2_outage,outage
+roach1,309.687,311.218,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,311.218,312.422,1204.0,True,,cfg4_A_r2_outage,outage
+roach1,312.422,313.25,828.0,False,"ERROR: remote wall time is too far ahead (717.82243ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,313.422,314.265,843.0,True,,cfg4_A_r2_outage,outage
+roach1,314.437,315.172,735.0,True,,cfg4_A_r2_outage,outage
+roach1,315.453,315.984,531.0,True,,cfg4_A_r2_outage,outage
+roach1,316.468,316.89,422.0,True,,cfg4_A_r2_outage,outage
+roach1,317.484,317.922,438.0,True,,cfg4_A_r2_outage,outage
+roach1,318.484,319.109,625.0,True,,cfg4_A_r2_outage,outage
+roach1,319.484,320.75,1266.0,True,,cfg4_A_r2_outage,outage
+roach1,320.75,322.281,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,322.281,323.234,953.0,True,,cfg4_A_r2_outage,outage
+roach1,323.281,324.218,937.0,True,,cfg4_A_r2_outage,outage
+roach1,324.297,325.25,953.0,True,,cfg4_A_r2_outage,outage
+roach1,325.312,326.297,985.0,True,,cfg4_A_r2_outage,outage
+roach1,326.328,327.234,906.0,True,,cfg4_A_r2_outage,outage
+roach1,327.328,328.218,890.0,True,,cfg4_A_r2_outage,outage
+roach1,328.343,329.312,969.0,True,,cfg4_A_r2_outage,outage
+roach1,329.343,330.515,1172.0,True,,cfg4_A_r2_outage,outage
+roach1,330.515,331.953,1438.0,True,,cfg4_A_r2_outage,outage
+roach1,331.953,332.843,890.0,True,,cfg4_A_r2_outage,outage
+roach1,332.953,334.031,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,334.031,335.265,1234.0,True,,cfg4_A_r2_outage,outage
+roach1,335.265,336.172,907.0,True,,cfg4_A_r2_outage,outage
+roach1,336.281,337.218,937.0,True,,cfg4_A_r2_outage,outage
+roach1,337.281,338.218,937.0,True,,cfg4_A_r2_outage,outage
+roach1,338.281,339.297,1016.0,True,,cfg4_A_r2_outage,outage
+roach1,339.297,340.187,890.0,True,,cfg4_A_r2_outage,outage
+roach1,340.312,341.843,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,341.843,342.937,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,342.937,344.047,1110.0,False,"ERROR: remote wall time is too far ahead (721.983491ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,344.047,345.578,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,345.578,347.109,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,347.109,348.64,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,348.64,349.718,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,349.718,351.234,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,351.234,352.765,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,352.765,353.937,1172.0,True,,cfg4_A_r2_outage,outage
+roach1,353.937,355.062,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,355.062,356.047,985.0,True,,cfg4_A_r2_outage,outage
+roach1,356.078,357.14,1062.0,True,,cfg4_A_r2_outage,outage
+roach1,357.14,358.172,1032.0,True,,cfg4_A_r2_outage,outage
+roach1,358.172,359.547,1375.0,True,,cfg4_A_r2_outage,outage
+roach1,359.547,360.64,1093.0,True,,cfg4_A_r2_outage,outage
+roach1,360.64,362.172,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,362.172,363.703,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,363.703,364.984,1281.0,True,,cfg4_A_r2_outage,outage
+roach1,364.984,366.109,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,366.109,367.203,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,367.203,368.203,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,368.203,369.281,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,369.281,370.062,781.0,True,,cfg4_A_r2_outage,outage
+roach1,370.297,371.687,1390.0,True,,cfg4_A_r2_outage,outage
+roach1,371.687,372.625,938.0,True,,cfg4_A_r2_outage,outage
+roach1,372.687,374.093,1406.0,False,"ERROR: remote wall time is too far ahead (1.440249026s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,374.093,375.156,1063.0,True,,cfg4_A_r2_outage,outage
+roach1,375.156,376.187,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,376.187,377.484,1297.0,True,,cfg4_A_r2_outage,outage
+roach1,377.484,378.672,1188.0,True,,cfg4_A_r2_outage,outage
+roach1,378.672,379.343,671.0,True,,cfg4_A_r2_outage,outage
+roach1,379.687,380.14,453.0,True,,cfg4_A_r2_outage,outage
+roach1,380.703,381.843,1140.0,True,,cfg4_A_r2_outage,outage
+roach1,381.843,382.765,922.0,True,,cfg4_A_r2_outage,outage
+roach1,382.859,384.39,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,384.39,385.547,1157.0,True,,cfg4_A_r2_outage,outage
+roach1,385.547,386.578,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,386.578,387.234,656.0,True,,cfg4_A_r2_outage,outage
+roach1,387.593,388.297,704.0,True,,cfg4_A_r2_outage,outage
+roach1,388.609,389.64,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,389.64,390.781,1141.0,True,,cfg4_A_r2_outage,outage
+roach1,390.781,392.218,1437.0,True,,cfg4_A_r2_outage,outage
+roach1,392.218,393.75,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,393.75,395.047,1297.0,True,,cfg4_A_r2_outage,outage
+roach1,395.047,395.922,875.0,True,,cfg4_A_r2_outage,outage
+roach1,396.062,396.984,922.0,True,,cfg4_A_r2_outage,outage
+roach1,397.062,397.64,578.0,True,,cfg4_A_r2_outage,outage
+roach1,398.062,398.906,844.0,True,,cfg4_A_r2_outage,outage
+roach1,399.078,399.922,844.0,True,,cfg4_A_r2_outage,outage
+roach1,400.078,401.609,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,401.609,402.703,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,402.703,403.578,875.0,True,,cfg4_A_r2_outage,outage
+roach1,403.718,404.687,969.0,True,,cfg4_A_r2_outage,outage
+roach1,404.718,405.625,907.0,False,"ERROR: remote wall time is too far ahead (612.608558ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,405.734,406.765,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,406.765,407.64,875.0,True,,cfg4_A_r2_outage,outage
+roach1,407.765,408.718,953.0,True,,cfg4_A_r2_outage,outage
+roach1,408.765,409.906,1141.0,True,,cfg4_A_r2_outage,outage
+roach1,409.906,411.453,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,411.453,412.984,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,412.984,413.89,906.0,True,,cfg4_A_r2_outage,outage
+roach1,414.0,414.797,797.0,True,,cfg4_A_r2_outage,outage
+roach1,415.015,415.828,813.0,True,,cfg4_A_r2_outage,outage
+roach1,416.031,417.203,1172.0,True,,cfg4_A_r2_outage,outage
+roach1,417.203,418.39,1187.0,True,,cfg4_A_r2_outage,outage
+roach1,418.39,419.468,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,419.468,420.843,1375.0,True,,cfg4_A_r2_outage,outage
+roach1,420.843,422.312,1469.0,True,,cfg4_A_r2_outage,outage
+roach1,422.312,423.718,1406.0,True,,cfg4_A_r2_outage,outage
+roach1,423.718,425.0,1282.0,True,,cfg4_A_r2_outage,outage
+roach1,425.0,426.062,1062.0,True,,cfg4_A_r2_outage,outage
+roach1,426.062,427.0,938.0,True,,cfg4_A_r2_outage,outage
+roach1,427.078,427.953,875.0,True,,cfg4_A_r2_outage,outage
+roach1,428.093,429.172,1079.0,True,,cfg4_A_r2_outage,outage
+roach1,429.172,430.093,921.0,True,,cfg4_A_r2_outage,outage
+roach1,430.172,431.703,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,431.703,432.89,1187.0,True,,cfg4_A_r2_outage,outage
+roach1,432.89,433.718,828.0,True,,cfg4_A_r2_outage,outage
+roach1,433.89,434.828,938.0,True,,cfg4_A_r2_outage,outage
+roach1,434.89,435.812,922.0,False,"ERROR: remote wall time is too far ahead (1.278297129s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,435.89,437.422,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,437.422,438.953,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,438.953,440.515,1562.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,440.515,442.031,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,442.031,442.859,828.0,True,,cfg4_A_r2_outage,outage
+roach1,443.031,443.875,844.0,True,,cfg4_A_r2_outage,outage
+roach1,444.031,444.984,953.0,True,,cfg4_A_r2_outage,outage
+roach1,445.047,445.906,859.0,True,,cfg4_A_r2_outage,outage
+roach1,446.062,446.906,844.0,True,,cfg4_A_r2_outage,outage
+roach1,447.078,447.922,844.0,True,,cfg4_A_r2_outage,outage
+roach1,448.078,449.078,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,449.078,450.0,922.0,True,,cfg4_A_r2_outage,outage
+roach1,450.093,451.609,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,451.609,452.656,1047.0,True,,cfg4_A_r2_outage,outage
+roach1,452.656,453.547,891.0,True,,cfg4_A_r2_outage,outage
+roach1,453.656,454.468,812.0,True,,cfg4_A_r2_outage,outage
+roach1,454.656,455.578,922.0,True,,cfg4_A_r2_outage,outage
+roach1,455.656,456.531,875.0,True,,cfg4_A_r2_outage,outage
+roach1,456.672,457.484,812.0,True,,cfg4_A_r2_outage,outage
+roach1,457.672,458.39,718.0,True,,cfg4_A_r2_outage,outage
+roach1,458.687,459.484,797.0,True,,cfg4_A_r2_outage,outage
+roach1,459.687,460.906,1219.0,True,,cfg4_A_r2_outage,outage
+roach1,460.906,462.234,1328.0,True,,cfg4_A_r2_outage,outage
+roach1,462.234,463.203,969.0,True,,cfg4_A_r2_outage,outage
+roach1,463.234,464.156,922.0,True,,cfg4_A_r2_outage,outage
+roach1,464.25,465.078,828.0,True,,cfg4_A_r2_outage,outage
+roach1,465.25,466.297,1047.0,True,,cfg4_A_r2_outage,outage
+roach1,466.297,467.093,796.0,False,"ERROR: remote wall time is too far ahead (866.853658ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,467.312,468.203,891.0,True,,cfg4_A_r2_outage,outage
+roach1,468.328,469.125,797.0,True,,cfg4_A_r2_outage,outage
+roach1,469.343,469.953,610.0,True,,cfg4_A_r2_outage,outage
+roach1,470.359,471.422,1063.0,True,,cfg4_A_r2_outage,outage
+roach1,471.422,471.968,546.0,True,,cfg4_A_r2_outage,outage
+roach1,472.422,473.0,578.0,True,,cfg4_A_r2_outage,outage
+roach1,473.422,474.281,859.0,True,,cfg4_A_r2_outage,outage
+roach1,474.422,475.172,750.0,True,,cfg4_A_r2_outage,outage
+roach1,475.422,475.89,468.0,True,,cfg4_A_r2_outage,outage
+roach1,476.422,477.172,750.0,True,,cfg4_A_r2_outage,outage
+roach1,477.422,478.312,890.0,True,,cfg4_A_r2_outage,outage
+roach1,478.437,479.39,953.0,True,,cfg4_A_r2_outage,outage
+roach1,479.453,480.515,1062.0,True,,cfg4_A_r2_outage,outage
+roach1,480.515,481.922,1407.0,True,,cfg4_A_r2_outage,outage
+roach1,481.922,482.765,843.0,True,,cfg4_A_r2_outage,outage
+roach1,482.937,483.906,969.0,True,,cfg4_A_r2_outage,outage
+roach1,483.937,485.015,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,485.015,486.125,1110.0,True,,cfg4_A_r2_outage,outage
+roach1,486.125,487.234,1109.0,True,,cfg4_A_r2_outage,outage
+roach1,487.234,488.156,922.0,True,,cfg4_A_r2_outage,outage
+roach1,488.234,489.093,859.0,True,,cfg4_A_r2_outage,outage
+roach1,489.234,490.593,1359.0,True,,cfg4_A_r2_outage,outage
+roach1,490.593,492.047,1454.0,True,,cfg4_A_r2_outage,outage
+roach1,492.047,493.047,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,493.047,494.047,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,494.047,494.922,875.0,True,,cfg4_A_r2_outage,outage
+roach1,495.047,496.359,1312.0,True,,cfg4_A_r2_outage,outage
+roach1,496.359,497.609,1250.0,False,"ERROR: remote wall time is too far ahead (1.024916584s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,497.609,498.593,984.0,True,,cfg4_A_r2_outage,outage
+roach1,498.609,499.406,797.0,True,,cfg4_A_r2_outage,outage
+roach1,499.609,500.297,688.0,True,,cfg4_A_r2_outage,outage
+roach1,500.672,501.687,1015.0,True,,cfg4_A_r2_outage,outage
+roach1,501.687,502.218,531.0,True,,cfg4_A_r2_outage,outage
+roach1,502.703,503.109,406.0,True,,cfg4_A_r2_outage,outage
+roach1,503.718,504.531,813.0,True,,cfg4_A_r2_outage,outage
+roach1,504.718,505.718,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,505.718,506.687,969.0,True,,cfg4_A_r2_outage,outage
+roach1,506.734,507.343,609.0,True,,cfg4_A_r2_outage,outage
+roach1,507.75,508.265,515.0,True,,cfg4_A_r2_outage,outage
+roach1,508.75,509.203,453.0,True,,cfg4_A_r2_outage,outage
+roach1,509.75,510.922,1172.0,True,,cfg4_A_r2_outage,outage
+roach1,510.922,512.078,1156.0,True,,cfg4_A_r2_outage,outage
+roach1,512.078,513.0,922.0,True,,cfg4_A_r2_outage,outage
+roach1,513.078,513.906,828.0,True,,cfg4_A_r2_outage,outage
+roach1,514.078,514.937,859.0,True,,cfg4_A_r2_outage,outage
+roach1,515.093,516.031,938.0,True,,cfg4_A_r2_outage,outage
+roach1,516.093,517.015,922.0,True,,cfg4_A_r2_outage,outage
+roach1,517.109,518.125,1016.0,True,,cfg4_A_r2_outage,outage
+roach1,518.125,518.968,843.0,True,,cfg4_A_r2_outage,outage
+roach1,519.125,520.015,890.0,True,,cfg4_A_r2_outage,outage
+roach1,520.125,521.547,1422.0,True,,cfg4_A_r2_outage,outage
+roach1,521.547,522.468,921.0,True,,cfg4_A_r2_outage,outage
+roach1,522.547,523.39,843.0,True,,cfg4_A_r2_outage,outage
+roach1,523.547,524.468,921.0,True,,cfg4_A_r2_outage,outage
+roach1,524.547,525.453,906.0,True,,cfg4_A_r2_outage,outage
+roach1,525.547,526.14,593.0,True,,cfg4_A_r2_outage,outage
+roach1,526.547,527.453,906.0,True,,cfg4_A_r2_outage,outage
+roach1,527.562,528.406,844.0,False,"ERROR: remote wall time is too far ahead (1.015534421s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,528.578,530.093,1515.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,530.093,531.625,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,531.625,533.156,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,533.156,534.093,937.0,True,,cfg4_A_r2_outage,outage
+roach1,534.156,535.281,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,535.281,536.343,1062.0,True,,cfg4_A_r2_outage,outage
+roach1,536.343,537.437,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,537.437,538.375,938.0,True,,cfg4_A_r2_outage,outage
+roach1,538.453,539.328,875.0,True,,cfg4_A_r2_outage,outage
+roach1,539.453,540.234,781.0,True,,cfg4_A_r2_outage,outage
+roach1,540.468,541.937,1469.0,True,,cfg4_A_r2_outage,outage
+roach1,541.937,542.922,985.0,True,,cfg4_A_r2_outage,outage
+roach1,542.953,543.922,969.0,True,,cfg4_A_r2_outage,outage
+roach1,543.968,544.922,954.0,True,,cfg4_A_r2_outage,outage
+roach1,544.968,546.062,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,546.062,546.656,594.0,True,,cfg4_A_r2_outage,outage
+roach1,547.062,547.531,469.0,True,,cfg4_A_r2_outage,outage
+roach1,548.078,549.281,1203.0,True,,cfg4_A_r2_outage,outage
+roach1,549.281,550.593,1312.0,True,,cfg4_A_r2_outage,outage
+roach1,550.593,552.031,1438.0,True,,cfg4_A_r2_outage,outage
+roach1,552.031,552.875,844.0,True,,cfg4_A_r2_outage,outage
+roach1,553.047,553.89,843.0,True,,cfg4_A_r2_outage,outage
+roach1,554.062,554.968,906.0,True,,cfg4_A_r2_outage,outage
+roach1,555.078,555.812,734.0,True,,cfg4_A_r2_outage,outage
+roach1,556.093,556.922,829.0,True,,cfg4_A_r2_outage,outage
+roach1,557.093,557.937,844.0,True,,cfg4_A_r2_outage,outage
+roach1,558.109,558.953,844.0,False,"ERROR: remote wall time is too far ahead (1.268861698s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,559.109,559.937,828.0,True,,cfg4_A_r2_outage,outage
+roach1,560.109,561.593,1484.0,True,,cfg4_A_r2_outage,outage
+roach1,561.593,562.39,797.0,True,,cfg4_A_r2_outage,outage
+roach1,562.593,563.718,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,563.718,564.703,985.0,True,,cfg4_A_r2_outage,outage
+roach1,564.718,565.25,532.0,True,,cfg4_A_r2_outage,outage
+roach1,565.718,566.734,1016.0,True,,cfg4_A_r2_outage,outage
+roach1,566.734,567.75,1016.0,True,,cfg4_A_r2_outage,outage
+roach1,567.75,568.687,937.0,True,,cfg4_A_r2_outage,outage
+roach1,568.75,569.703,953.0,True,,cfg4_A_r2_outage,outage
+roach1,569.75,571.297,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,571.297,572.547,1250.0,True,,cfg4_A_r2_outage,outage
+roach1,572.547,573.468,921.0,True,,cfg4_A_r2_outage,outage
+roach1,573.562,574.468,906.0,True,,cfg4_A_r2_outage,outage
+roach1,574.578,575.578,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,575.578,576.562,984.0,True,,cfg4_A_r2_outage,outage
+roach1,576.593,577.562,969.0,True,,cfg4_A_r2_outage,outage
+roach1,577.593,578.562,969.0,True,,cfg4_A_r2_outage,outage
+roach1,578.593,579.484,891.0,True,,cfg4_A_r2_outage,outage
+roach1,579.593,580.672,1079.0,True,,cfg4_A_r2_outage,outage
+roach1,580.672,582.093,1421.0,True,,cfg4_A_r2_outage,outage
+roach1,582.093,583.297,1204.0,True,,cfg4_A_r2_outage,outage
+roach1,583.297,584.203,906.0,True,,cfg4_A_r2_outage,outage
+roach1,584.297,585.343,1046.0,True,,cfg4_A_r2_outage,outage
+roach1,585.343,586.281,938.0,True,,cfg4_A_r2_outage,outage
+roach1,586.359,587.297,938.0,True,,cfg4_A_r2_outage,outage
+roach1,587.375,588.297,922.0,True,,cfg4_A_r2_outage,outage
+roach1,588.375,589.218,843.0,True,,cfg4_A_r2_outage,outage
+roach1,589.375,590.343,968.0,False,"ERROR: remote wall time is too far ahead (637.645823ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,590.375,591.89,1515.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,591.89,593.375,1485.0,True,,cfg4_A_r2_outage,outage
+roach1,593.375,594.406,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,594.406,595.234,828.0,True,,cfg4_A_r2_outage,outage
+roach1,595.406,596.328,922.0,True,,cfg4_A_r2_outage,outage
+roach1,596.406,597.547,1141.0,True,,cfg4_A_r2_outage,outage
+roach1,597.547,598.593,1046.0,True,,cfg4_A_r2_outage,outage
+roach1,598.593,599.64,1047.0,True,,cfg4_A_r2_outage,outage
+roach1,599.64,600.859,1219.0,True,,cfg4_A_r2_outage,outage
+roach1,600.859,602.172,1313.0,True,,cfg4_A_r2_outage,outage
+roach1,602.172,603.187,1015.0,True,,cfg4_A_r2_outage,outage
+roach1,603.187,604.078,891.0,True,,cfg4_A_r2_outage,outage
+roach1,604.203,605.234,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,605.234,606.218,984.0,True,,cfg4_A_r2_outage,outage
+roach1,606.234,607.172,938.0,True,,cfg4_A_r2_outage,outage
+roach1,607.25,608.187,937.0,True,,cfg4_A_r2_outage,outage
+roach1,608.25,609.468,1218.0,True,,cfg4_A_r2_outage,outage
+roach1,609.468,611.0,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,611.0,612.265,1265.0,True,,cfg4_A_r2_outage,outage
+roach1,612.265,612.984,719.0,True,,cfg4_A_r2_outage,outage
+roach1,613.281,614.25,969.0,True,,cfg4_A_r2_outage,outage
+roach1,614.297,615.297,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,615.297,616.187,890.0,True,,cfg4_A_r2_outage,outage
+roach1,616.312,617.343,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,617.343,618.218,875.0,True,,cfg4_A_r2_outage,outage
+roach1,618.343,619.265,922.0,True,,cfg4_A_r2_outage,outage
+roach1,619.359,620.422,1063.0,False,"ERROR: remote wall time is too far ahead (1.353505444s) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,620.422,621.953,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,621.953,623.468,1515.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,623.468,625.015,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,625.015,626.297,1282.0,True,,cfg4_A_r2_outage,outage
+roach1,626.297,627.281,984.0,True,,cfg4_A_r2_outage,outage
+roach1,627.297,628.297,1000.0,True,,cfg4_A_r2_outage,outage
+roach1,628.297,629.156,859.0,True,,cfg4_A_r2_outage,outage
+roach1,629.312,630.265,953.0,True,,cfg4_A_r2_outage,outage
+roach1,630.328,631.828,1500.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,631.828,632.75,922.0,True,,cfg4_A_r2_outage,outage
+roach1,632.843,633.406,563.0,True,,cfg4_A_r2_outage,outage
+roach1,633.859,634.562,703.0,True,,cfg4_A_r2_outage,outage
+roach1,634.875,636.0,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,636.0,636.937,937.0,True,,cfg4_A_r2_outage,outage
+roach1,637.015,638.0,985.0,True,,cfg4_A_r2_outage,outage
+roach1,638.031,639.234,1203.0,True,,cfg4_A_r2_outage,outage
+roach1,639.234,640.328,1094.0,True,,cfg4_A_r2_outage,outage
+roach1,640.328,641.859,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,outage
+roach1,641.859,643.109,1250.0,True,,cfg4_A_r2_outage,outage
+roach1,643.109,644.422,1313.0,True,,cfg4_A_r2_outage,outage
+roach1,644.422,645.578,1156.0,True,,cfg4_A_r2_outage,outage
+roach1,645.578,646.687,1109.0,True,,cfg4_A_r2_outage,outage
+roach1,646.687,647.672,985.0,True,,cfg4_A_r2_outage,outage
+roach1,647.703,648.609,906.0,True,,cfg4_A_r2_outage,outage
+roach1,648.703,649.734,1031.0,True,,cfg4_A_r2_outage,outage
+roach1,649.734,650.406,672.0,True,,cfg4_A_r2_outage,outage
+roach1,650.75,651.984,1234.0,False,"ERROR: remote wall time is too far ahead (536.539484ms) to be trustworthy
+Failed running ""sql""",cfg4_A_r2_outage,outage
+roach1,651.984,653.109,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,653.109,654.218,1109.0,True,,cfg4_A_r2_outage,outage
+roach1,654.218,655.422,1204.0,True,,cfg4_A_r2_outage,outage
+roach1,655.422,656.5,1078.0,True,,cfg4_A_r2_outage,outage
+roach1,656.5,657.625,1125.0,True,,cfg4_A_r2_outage,outage
+roach1,657.625,658.609,984.0,True,,cfg4_A_r2_outage,outage
+roach1,658.625,660.109,1484.0,True,,cfg4_A_r2_outage,outage
+roach1,660.109,661.64,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,boundary
+roach1,661.64,663.172,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,boundary
+roach1,663.172,664.687,1515.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,664.687,666.234,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,666.234,667.781,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,667.781,669.312,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,669.312,670.859,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,670.859,672.375,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,672.375,673.906,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,673.906,675.437,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,675.437,676.89,1453.0,True,,cfg4_A_r2_outage,recovery
+roach1,676.89,678.078,1188.0,True,,cfg4_A_r2_outage,recovery
+roach1,678.078,679.265,1187.0,True,,cfg4_A_r2_outage,recovery
+roach1,679.265,680.39,1125.0,True,,cfg4_A_r2_outage,recovery
+roach1,680.39,681.922,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,681.922,683.047,1125.0,True,,cfg4_A_r2_outage,recovery
+roach1,683.047,684.281,1234.0,True,,cfg4_A_r2_outage,recovery
+roach1,684.281,685.281,1000.0,True,,cfg4_A_r2_outage,recovery
+roach1,685.281,686.343,1062.0,True,,cfg4_A_r2_outage,recovery
+roach1,686.343,687.453,1110.0,True,,cfg4_A_r2_outage,recovery
+roach1,687.453,688.859,1406.0,True,,cfg4_A_r2_outage,recovery
+roach1,688.859,689.937,1078.0,True,,cfg4_A_r2_outage,recovery
+roach1,689.953,691.343,1390.0,True,,cfg4_A_r2_outage,recovery
+roach1,691.343,692.828,1485.0,True,,cfg4_A_r2_outage,recovery
+roach1,692.828,693.906,1078.0,True,,cfg4_A_r2_outage,recovery
+roach1,693.906,694.906,1000.0,True,,cfg4_A_r2_outage,recovery
+roach1,694.906,695.859,953.0,True,,cfg4_A_r2_outage,recovery
+roach1,695.906,696.906,1000.0,True,,cfg4_A_r2_outage,recovery
+roach1,696.906,697.875,969.0,True,,cfg4_A_r2_outage,recovery
+roach1,697.922,698.859,937.0,True,,cfg4_A_r2_outage,recovery
+roach1,698.937,699.797,860.0,True,,cfg4_A_r2_outage,recovery
+roach1,699.953,701.468,1515.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,701.468,702.797,1329.0,True,,cfg4_A_r2_outage,recovery
+roach1,702.797,704.062,1265.0,True,,cfg4_A_r2_outage,recovery
+roach1,704.062,705.172,1110.0,True,,cfg4_A_r2_outage,recovery
+roach1,705.172,706.312,1140.0,True,,cfg4_A_r2_outage,recovery
+roach1,706.312,707.312,1000.0,True,,cfg4_A_r2_outage,recovery
+roach1,707.312,708.531,1219.0,True,,cfg4_A_r2_outage,recovery
+roach1,708.531,709.406,875.0,True,,cfg4_A_r2_outage,recovery
+roach1,709.547,710.922,1375.0,True,,cfg4_A_r2_outage,recovery
+roach1,710.922,712.453,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,712.453,713.656,1203.0,True,,cfg4_A_r2_outage,recovery
+roach1,713.656,714.718,1062.0,True,,cfg4_A_r2_outage,recovery
+roach1,714.718,716.109,1391.0,True,,cfg4_A_r2_outage,recovery
+roach1,716.109,717.187,1078.0,True,,cfg4_A_r2_outage,recovery
+roach1,717.187,717.922,735.0,True,,cfg4_A_r2_outage,recovery
+roach1,718.187,719.343,1156.0,True,,cfg4_A_r2_outage,recovery
+roach1,719.343,720.89,1547.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,720.89,722.422,1532.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,722.422,723.828,1406.0,True,,cfg4_A_r2_outage,recovery
+roach1,723.828,725.343,1515.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,725.343,726.859,1516.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery
+roach1,726.859,727.875,1016.0,True,,cfg4_A_r2_outage,recovery
+roach1,727.875,729.406,1531.0,False,Probe timed out after 1.5 seconds,cfg4_A_r2_outage,recovery

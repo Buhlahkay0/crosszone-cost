@@ -1,0 +1,651 @@
+gateway,start_s,end_s,latency_ms,success,error,run_id,phase
+roach1,0.015,1.547,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,healthy
+roach1,1.547,2.39,843.0,True,,cfg3_B_r3_outage,healthy
+roach1,2.547,3.344,797.0,True,,cfg3_B_r3_outage,healthy
+roach1,3.562,4.375,813.0,True,,cfg3_B_r3_outage,healthy
+roach1,4.578,5.5,922.0,True,,cfg3_B_r3_outage,healthy
+roach1,5.578,6.469,891.0,True,,cfg3_B_r3_outage,healthy
+roach1,6.594,7.547,953.0,True,,cfg3_B_r3_outage,healthy
+roach1,7.594,8.422,828.0,True,,cfg3_B_r3_outage,healthy
+roach1,8.594,9.515,921.0,True,,cfg3_B_r3_outage,healthy
+roach1,9.594,10.906,1312.0,True,,cfg3_B_r3_outage,healthy
+roach1,10.906,12.0,1094.0,True,,cfg3_B_r3_outage,healthy
+roach1,12.0,12.781,781.0,True,,cfg3_B_r3_outage,healthy
+roach1,13.0,13.75,750.0,True,,cfg3_B_r3_outage,healthy
+roach1,14.015,14.859,844.0,True,,cfg3_B_r3_outage,healthy
+roach1,15.015,15.64,625.0,True,,cfg3_B_r3_outage,healthy
+roach1,16.015,16.515,500.0,True,,cfg3_B_r3_outage,healthy
+roach1,17.015,17.89,875.0,True,,cfg3_B_r3_outage,healthy
+roach1,18.015,18.984,969.0,True,,cfg3_B_r3_outage,healthy
+roach1,19.015,19.89,875.0,True,,cfg3_B_r3_outage,healthy
+roach1,20.015,21.547,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,healthy
+roach1,21.547,22.5,953.0,True,,cfg3_B_r3_outage,healthy
+roach1,22.562,23.515,953.0,True,,cfg3_B_r3_outage,healthy
+roach1,23.578,24.937,1359.0,True,,cfg3_B_r3_outage,healthy
+roach1,24.937,25.906,969.0,True,,cfg3_B_r3_outage,healthy
+roach1,25.937,27.0,1063.0,True,,cfg3_B_r3_outage,healthy
+roach1,27.0,27.859,859.0,True,,cfg3_B_r3_outage,healthy
+roach1,28.0,28.89,890.0,True,,cfg3_B_r3_outage,healthy
+roach1,29.0,29.906,906.0,True,,cfg3_B_r3_outage,healthy
+roach1,30.0,31.515,1515.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,healthy
+roach1,31.515,32.5,985.0,True,,cfg3_B_r3_outage,healthy
+roach1,32.531,33.375,844.0,True,,cfg3_B_r3_outage,healthy
+roach1,33.531,34.344,813.0,True,,cfg3_B_r3_outage,healthy
+roach1,34.531,35.344,813.0,True,,cfg3_B_r3_outage,healthy
+roach1,35.531,36.281,750.0,True,,cfg3_B_r3_outage,healthy
+roach1,36.531,37.39,859.0,True,,cfg3_B_r3_outage,healthy
+roach1,37.531,38.453,922.0,True,,cfg3_B_r3_outage,healthy
+roach1,38.547,39.484,937.0,True,,cfg3_B_r3_outage,healthy
+roach1,39.562,41.094,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,healthy
+roach1,41.094,42.047,953.0,True,,cfg3_B_r3_outage,healthy
+roach1,42.094,42.875,781.0,True,,cfg3_B_r3_outage,healthy
+roach1,43.094,44.0,906.0,True,,cfg3_B_r3_outage,healthy
+roach1,44.094,44.89,796.0,True,,cfg3_B_r3_outage,healthy
+roach1,45.109,46.047,938.0,True,,cfg3_B_r3_outage,healthy
+roach1,46.109,46.859,750.0,True,,cfg3_B_r3_outage,healthy
+roach1,47.109,48.047,938.0,True,,cfg3_B_r3_outage,healthy
+roach1,48.109,49.015,906.0,True,,cfg3_B_r3_outage,healthy
+roach1,49.109,50.047,938.0,True,,cfg3_B_r3_outage,healthy
+roach1,50.109,51.656,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,healthy
+roach1,51.656,52.594,938.0,True,,cfg3_B_r3_outage,healthy
+roach1,52.656,53.656,1000.0,True,,cfg3_B_r3_outage,healthy
+roach1,53.656,54.547,891.0,True,,cfg3_B_r3_outage,healthy
+roach1,54.672,55.625,953.0,True,,cfg3_B_r3_outage,healthy
+roach1,55.687,56.5,813.0,True,,cfg3_B_r3_outage,healthy
+roach1,56.687,57.515,828.0,True,,cfg3_B_r3_outage,healthy
+roach1,57.703,58.75,1047.0,True,,cfg3_B_r3_outage,healthy
+roach1,58.75,59.797,1047.0,True,,cfg3_B_r3_outage,healthy
+roach1,59.797,61.344,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,boundary
+roach1,61.344,62.859,1515.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,62.859,63.578,719.0,True,,cfg3_B_r3_outage,outage
+roach1,63.875,64.765,890.0,True,,cfg3_B_r3_outage,outage
+roach1,64.89,65.469,579.0,True,,cfg3_B_r3_outage,outage
+roach1,65.89,66.609,719.0,True,,cfg3_B_r3_outage,outage
+roach1,66.89,67.719,829.0,True,,cfg3_B_r3_outage,outage
+roach1,67.89,68.687,797.0,True,,cfg3_B_r3_outage,outage
+roach1,68.89,69.812,922.0,True,,cfg3_B_r3_outage,outage
+roach1,69.906,71.265,1359.0,True,,cfg3_B_r3_outage,outage
+roach1,71.265,72.078,813.0,True,,cfg3_B_r3_outage,outage
+roach1,72.265,73.015,750.0,True,,cfg3_B_r3_outage,outage
+roach1,73.281,74.015,734.0,True,,cfg3_B_r3_outage,outage
+roach1,74.281,74.984,703.0,True,,cfg3_B_r3_outage,outage
+roach1,75.281,76.031,750.0,True,,cfg3_B_r3_outage,outage
+roach1,76.281,77.015,734.0,True,,cfg3_B_r3_outage,outage
+roach1,77.281,78.031,750.0,True,,cfg3_B_r3_outage,outage
+roach1,78.281,79.14,859.0,True,,cfg3_B_r3_outage,outage
+roach1,79.297,80.031,734.0,True,,cfg3_B_r3_outage,outage
+roach1,80.312,81.656,1344.0,True,,cfg3_B_r3_outage,outage
+roach1,81.656,82.406,750.0,True,,cfg3_B_r3_outage,outage
+roach1,82.656,83.437,781.0,True,,cfg3_B_r3_outage,outage
+roach1,83.656,84.625,969.0,True,,cfg3_B_r3_outage,outage
+roach1,84.656,85.547,891.0,True,,cfg3_B_r3_outage,outage
+roach1,85.656,86.453,797.0,True,,cfg3_B_r3_outage,outage
+roach1,86.656,87.531,875.0,True,,cfg3_B_r3_outage,outage
+roach1,87.656,88.5,844.0,True,,cfg3_B_r3_outage,outage
+roach1,88.656,89.609,953.0,True,,cfg3_B_r3_outage,outage
+roach1,89.672,91.203,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,91.203,92.234,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,92.234,93.281,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,93.281,94.281,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,94.281,95.281,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,95.281,96.703,1422.0,True,,cfg3_B_r3_outage,outage
+roach1,96.703,97.562,859.0,True,,cfg3_B_r3_outage,outage
+roach1,97.719,98.64,921.0,True,,cfg3_B_r3_outage,outage
+roach1,98.719,99.687,968.0,True,,cfg3_B_r3_outage,outage
+roach1,99.719,101.187,1468.0,True,,cfg3_B_r3_outage,outage
+roach1,101.187,102.312,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,102.312,103.234,922.0,True,,cfg3_B_r3_outage,outage
+roach1,103.328,104.234,906.0,True,,cfg3_B_r3_outage,outage
+roach1,104.344,105.219,875.0,True,,cfg3_B_r3_outage,outage
+roach1,105.359,106.219,860.0,True,,cfg3_B_r3_outage,outage
+roach1,106.359,107.406,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,107.406,108.234,828.0,True,,cfg3_B_r3_outage,outage
+roach1,108.422,109.203,781.0,True,,cfg3_B_r3_outage,outage
+roach1,109.422,110.344,922.0,True,,cfg3_B_r3_outage,outage
+roach1,110.422,111.781,1359.0,True,,cfg3_B_r3_outage,outage
+roach1,111.781,112.562,781.0,True,,cfg3_B_r3_outage,outage
+roach1,112.781,113.562,781.0,True,,cfg3_B_r3_outage,outage
+roach1,113.781,114.547,766.0,True,,cfg3_B_r3_outage,outage
+roach1,114.781,115.609,828.0,True,,cfg3_B_r3_outage,outage
+roach1,115.781,116.578,797.0,True,,cfg3_B_r3_outage,outage
+roach1,116.797,117.547,750.0,True,,cfg3_B_r3_outage,outage
+roach1,117.797,118.64,843.0,True,,cfg3_B_r3_outage,outage
+roach1,118.797,119.265,468.0,True,,cfg3_B_r3_outage,outage
+roach1,119.812,120.594,782.0,True,,cfg3_B_r3_outage,outage
+roach1,120.812,121.719,907.0,True,,cfg3_B_r3_outage,outage
+roach1,121.812,122.594,782.0,True,,cfg3_B_r3_outage,outage
+roach1,122.828,123.64,812.0,True,,cfg3_B_r3_outage,outage
+roach1,123.844,124.609,765.0,True,,cfg3_B_r3_outage,outage
+roach1,124.859,125.64,781.0,True,,cfg3_B_r3_outage,outage
+roach1,125.859,126.765,906.0,True,,cfg3_B_r3_outage,outage
+roach1,126.875,127.656,781.0,True,,cfg3_B_r3_outage,outage
+roach1,127.875,128.703,828.0,True,,cfg3_B_r3_outage,outage
+roach1,128.875,129.64,765.0,True,,cfg3_B_r3_outage,outage
+roach1,129.875,131.156,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,131.156,132.062,906.0,True,,cfg3_B_r3_outage,outage
+roach1,132.156,133.0,844.0,True,,cfg3_B_r3_outage,outage
+roach1,133.172,134.047,875.0,True,,cfg3_B_r3_outage,outage
+roach1,134.172,135.0,828.0,True,,cfg3_B_r3_outage,outage
+roach1,135.187,136.031,844.0,True,,cfg3_B_r3_outage,outage
+roach1,136.203,137.015,812.0,True,,cfg3_B_r3_outage,outage
+roach1,137.203,138.0,797.0,True,,cfg3_B_r3_outage,outage
+roach1,138.203,139.062,859.0,True,,cfg3_B_r3_outage,outage
+roach1,139.203,139.703,500.0,True,,cfg3_B_r3_outage,outage
+roach1,140.219,141.609,1390.0,True,,cfg3_B_r3_outage,outage
+roach1,141.609,142.469,860.0,True,,cfg3_B_r3_outage,outage
+roach1,142.609,143.422,813.0,True,,cfg3_B_r3_outage,outage
+roach1,143.609,144.594,985.0,True,,cfg3_B_r3_outage,outage
+roach1,144.609,145.547,938.0,True,,cfg3_B_r3_outage,outage
+roach1,145.609,146.469,860.0,True,,cfg3_B_r3_outage,outage
+roach1,146.609,147.484,875.0,True,,cfg3_B_r3_outage,outage
+roach1,147.609,148.594,985.0,True,,cfg3_B_r3_outage,outage
+roach1,148.609,149.547,938.0,True,,cfg3_B_r3_outage,outage
+roach1,149.609,151.094,1485.0,True,,cfg3_B_r3_outage,outage
+roach1,151.094,152.109,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,152.109,152.969,860.0,True,,cfg3_B_r3_outage,outage
+roach1,153.109,153.969,860.0,True,,cfg3_B_r3_outage,outage
+roach1,154.125,154.906,781.0,True,,cfg3_B_r3_outage,outage
+roach1,155.14,155.922,782.0,True,,cfg3_B_r3_outage,outage
+roach1,156.156,157.0,844.0,True,,cfg3_B_r3_outage,outage
+roach1,157.172,157.984,812.0,True,,cfg3_B_r3_outage,outage
+roach1,158.172,159.062,890.0,True,,cfg3_B_r3_outage,outage
+roach1,159.187,160.015,828.0,True,,cfg3_B_r3_outage,outage
+roach1,160.187,161.719,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,161.719,162.672,953.0,True,,cfg3_B_r3_outage,outage
+roach1,162.719,163.5,781.0,True,,cfg3_B_r3_outage,outage
+roach1,163.719,164.515,796.0,True,,cfg3_B_r3_outage,outage
+roach1,164.734,165.281,547.0,True,,cfg3_B_r3_outage,outage
+roach1,165.75,166.469,719.0,True,,cfg3_B_r3_outage,outage
+roach1,166.765,167.594,829.0,True,,cfg3_B_r3_outage,outage
+roach1,167.765,168.594,829.0,True,,cfg3_B_r3_outage,outage
+roach1,168.781,169.625,844.0,True,,cfg3_B_r3_outage,outage
+roach1,169.781,171.219,1438.0,True,,cfg3_B_r3_outage,outage
+roach1,171.219,172.234,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,172.234,173.078,844.0,True,,cfg3_B_r3_outage,outage
+roach1,173.234,174.047,813.0,True,,cfg3_B_r3_outage,outage
+roach1,174.234,174.969,735.0,True,,cfg3_B_r3_outage,outage
+roach1,175.25,176.125,875.0,True,,cfg3_B_r3_outage,outage
+roach1,176.25,177.031,781.0,True,,cfg3_B_r3_outage,outage
+roach1,177.25,178.078,828.0,True,,cfg3_B_r3_outage,outage
+roach1,178.25,179.094,844.0,True,,cfg3_B_r3_outage,outage
+roach1,179.25,180.094,844.0,True,,cfg3_B_r3_outage,outage
+roach1,180.265,181.687,1422.0,True,,cfg3_B_r3_outage,outage
+roach1,181.687,182.578,891.0,True,,cfg3_B_r3_outage,outage
+roach1,182.687,183.578,891.0,True,,cfg3_B_r3_outage,outage
+roach1,183.687,184.547,860.0,True,,cfg3_B_r3_outage,outage
+roach1,184.687,185.515,828.0,True,,cfg3_B_r3_outage,outage
+roach1,185.703,186.515,812.0,True,,cfg3_B_r3_outage,outage
+roach1,186.719,187.578,859.0,True,,cfg3_B_r3_outage,outage
+roach1,187.734,188.625,891.0,True,,cfg3_B_r3_outage,outage
+roach1,188.75,189.656,906.0,True,,cfg3_B_r3_outage,outage
+roach1,189.765,191.0,1235.0,True,,cfg3_B_r3_outage,outage
+roach1,191.0,191.89,890.0,True,,cfg3_B_r3_outage,outage
+roach1,192.0,192.89,890.0,True,,cfg3_B_r3_outage,outage
+roach1,193.015,193.828,813.0,True,,cfg3_B_r3_outage,outage
+roach1,194.015,194.922,907.0,True,,cfg3_B_r3_outage,outage
+roach1,195.015,195.812,797.0,True,,cfg3_B_r3_outage,outage
+roach1,196.031,196.906,875.0,True,,cfg3_B_r3_outage,outage
+roach1,197.031,197.906,875.0,True,,cfg3_B_r3_outage,outage
+roach1,198.031,198.953,922.0,True,,cfg3_B_r3_outage,outage
+roach1,199.031,199.906,875.0,True,,cfg3_B_r3_outage,outage
+roach1,200.047,201.562,1515.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,201.562,202.5,938.0,True,,cfg3_B_r3_outage,outage
+roach1,202.578,203.437,859.0,True,,cfg3_B_r3_outage,outage
+roach1,203.594,204.469,875.0,True,,cfg3_B_r3_outage,outage
+roach1,204.609,205.437,828.0,True,,cfg3_B_r3_outage,outage
+roach1,205.609,206.422,813.0,True,,cfg3_B_r3_outage,outage
+roach1,206.609,207.437,828.0,True,,cfg3_B_r3_outage,outage
+roach1,207.625,208.609,984.0,True,,cfg3_B_r3_outage,outage
+roach1,208.625,209.578,953.0,True,,cfg3_B_r3_outage,outage
+roach1,209.625,210.765,1140.0,True,,cfg3_B_r3_outage,outage
+roach1,210.765,212.109,1344.0,True,,cfg3_B_r3_outage,outage
+roach1,212.109,212.984,875.0,True,,cfg3_B_r3_outage,outage
+roach1,213.109,214.031,922.0,True,,cfg3_B_r3_outage,outage
+roach1,214.125,214.922,797.0,True,,cfg3_B_r3_outage,outage
+roach1,215.14,216.047,907.0,True,,cfg3_B_r3_outage,outage
+roach1,216.14,216.984,844.0,True,,cfg3_B_r3_outage,outage
+roach1,217.156,218.125,969.0,True,,cfg3_B_r3_outage,outage
+roach1,218.156,219.078,922.0,True,,cfg3_B_r3_outage,outage
+roach1,219.172,220.0,828.0,True,,cfg3_B_r3_outage,outage
+roach1,220.172,221.703,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,221.703,222.672,969.0,True,,cfg3_B_r3_outage,outage
+roach1,222.703,223.547,844.0,True,,cfg3_B_r3_outage,outage
+roach1,223.703,224.64,937.0,True,,cfg3_B_r3_outage,outage
+roach1,224.703,225.515,812.0,True,,cfg3_B_r3_outage,outage
+roach1,225.719,226.484,765.0,True,,cfg3_B_r3_outage,outage
+roach1,226.734,227.562,828.0,True,,cfg3_B_r3_outage,outage
+roach1,227.734,228.594,860.0,True,,cfg3_B_r3_outage,outage
+roach1,228.75,229.594,844.0,True,,cfg3_B_r3_outage,outage
+roach1,229.765,231.125,1360.0,True,,cfg3_B_r3_outage,outage
+roach1,231.125,231.969,844.0,True,,cfg3_B_r3_outage,outage
+roach1,232.14,233.047,907.0,True,,cfg3_B_r3_outage,outage
+roach1,233.156,233.922,766.0,True,,cfg3_B_r3_outage,outage
+roach1,234.172,235.015,843.0,True,,cfg3_B_r3_outage,outage
+roach1,235.187,235.953,766.0,True,,cfg3_B_r3_outage,outage
+roach1,236.187,237.031,844.0,True,,cfg3_B_r3_outage,outage
+roach1,237.203,238.14,937.0,True,,cfg3_B_r3_outage,outage
+roach1,238.203,239.234,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,239.234,240.531,1297.0,True,,cfg3_B_r3_outage,outage
+roach1,240.531,242.062,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,242.062,243.031,969.0,True,,cfg3_B_r3_outage,outage
+roach1,243.078,243.859,781.0,True,,cfg3_B_r3_outage,outage
+roach1,244.094,245.375,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,245.375,246.828,1453.0,True,,cfg3_B_r3_outage,outage
+roach1,246.828,248.39,1562.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,248.39,249.922,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,249.922,251.469,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,251.469,252.75,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,252.75,253.969,1219.0,True,,cfg3_B_r3_outage,outage
+roach1,253.969,255.156,1187.0,True,,cfg3_B_r3_outage,outage
+roach1,255.156,256.062,906.0,True,,cfg3_B_r3_outage,outage
+roach1,256.172,257.234,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,257.234,258.734,1500.0,True,,cfg3_B_r3_outage,outage
+roach1,258.734,260.031,1297.0,True,,cfg3_B_r3_outage,outage
+roach1,260.031,261.594,1563.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,261.594,263.094,1500.0,True,,cfg3_B_r3_outage,outage
+roach1,263.094,264.281,1187.0,True,,cfg3_B_r3_outage,outage
+roach1,264.281,265.812,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,265.812,267.328,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,267.328,268.859,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,268.859,270.422,1563.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,270.422,271.953,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,271.953,273.5,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,273.5,275.031,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,275.031,276.312,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,276.312,277.469,1157.0,True,,cfg3_B_r3_outage,outage
+roach1,277.469,278.562,1093.0,True,,cfg3_B_r3_outage,outage
+roach1,278.562,279.719,1157.0,True,,cfg3_B_r3_outage,outage
+roach1,279.719,281.265,1546.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,281.265,282.5,1235.0,True,,cfg3_B_r3_outage,outage
+roach1,282.5,283.562,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,283.562,284.75,1188.0,True,,cfg3_B_r3_outage,outage
+roach1,284.75,285.75,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,285.75,286.64,890.0,True,,cfg3_B_r3_outage,outage
+roach1,286.765,287.75,985.0,True,,cfg3_B_r3_outage,outage
+roach1,287.781,288.781,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,288.781,289.797,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,289.797,291.344,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,291.344,292.562,1218.0,True,,cfg3_B_r3_outage,outage
+roach1,292.562,293.687,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,293.687,294.625,938.0,True,,cfg3_B_r3_outage,outage
+roach1,294.687,295.594,907.0,True,,cfg3_B_r3_outage,outage
+roach1,295.703,296.75,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,296.75,297.703,953.0,True,,cfg3_B_r3_outage,outage
+roach1,297.75,298.828,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,298.828,299.781,953.0,True,,cfg3_B_r3_outage,outage
+roach1,299.828,301.359,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,301.359,302.25,891.0,True,,cfg3_B_r3_outage,outage
+roach1,302.375,303.265,890.0,True,,cfg3_B_r3_outage,outage
+roach1,303.39,304.297,907.0,True,,cfg3_B_r3_outage,outage
+roach1,304.39,305.312,922.0,True,,cfg3_B_r3_outage,outage
+roach1,305.39,306.172,782.0,True,,cfg3_B_r3_outage,outage
+roach1,306.39,307.297,907.0,True,,cfg3_B_r3_outage,outage
+roach1,307.39,308.219,829.0,True,,cfg3_B_r3_outage,outage
+roach1,308.406,309.328,922.0,True,,cfg3_B_r3_outage,outage
+roach1,309.406,310.25,844.0,True,,cfg3_B_r3_outage,outage
+roach1,310.406,311.937,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,311.937,312.781,844.0,True,,cfg3_B_r3_outage,outage
+roach1,312.937,313.969,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,313.969,314.828,859.0,True,,cfg3_B_r3_outage,outage
+roach1,314.984,315.906,922.0,True,,cfg3_B_r3_outage,outage
+roach1,316.0,317.047,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,317.047,318.0,953.0,True,,cfg3_B_r3_outage,outage
+roach1,318.062,319.203,1141.0,True,,cfg3_B_r3_outage,outage
+roach1,319.203,320.484,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,320.484,321.984,1500.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,321.984,323.203,1219.0,True,,cfg3_B_r3_outage,outage
+roach1,323.203,324.172,969.0,True,,cfg3_B_r3_outage,outage
+roach1,324.219,325.203,984.0,True,,cfg3_B_r3_outage,outage
+roach1,325.234,326.172,938.0,True,,cfg3_B_r3_outage,outage
+roach1,326.234,327.125,891.0,True,,cfg3_B_r3_outage,outage
+roach1,327.25,328.203,953.0,True,,cfg3_B_r3_outage,outage
+roach1,328.265,329.5,1235.0,True,,cfg3_B_r3_outage,outage
+roach1,329.5,330.328,828.0,True,,cfg3_B_r3_outage,outage
+roach1,330.5,331.859,1359.0,True,,cfg3_B_r3_outage,outage
+roach1,331.859,333.031,1172.0,True,,cfg3_B_r3_outage,outage
+roach1,333.031,333.984,953.0,True,,cfg3_B_r3_outage,outage
+roach1,334.047,334.922,875.0,True,,cfg3_B_r3_outage,outage
+roach1,335.047,335.906,859.0,True,,cfg3_B_r3_outage,outage
+roach1,336.047,336.969,922.0,True,,cfg3_B_r3_outage,outage
+roach1,337.062,337.89,828.0,True,,cfg3_B_r3_outage,outage
+roach1,338.078,338.937,859.0,True,,cfg3_B_r3_outage,outage
+roach1,339.078,340.015,937.0,True,,cfg3_B_r3_outage,outage
+roach1,340.094,341.578,1484.0,True,,cfg3_B_r3_outage,outage
+roach1,341.578,342.406,828.0,True,,cfg3_B_r3_outage,outage
+roach1,342.594,343.437,843.0,True,,cfg3_B_r3_outage,outage
+roach1,343.594,344.406,812.0,True,,cfg3_B_r3_outage,outage
+roach1,344.609,345.5,891.0,True,,cfg3_B_r3_outage,outage
+roach1,345.609,346.469,860.0,True,,cfg3_B_r3_outage,outage
+roach1,346.609,347.515,906.0,True,,cfg3_B_r3_outage,outage
+roach1,347.609,348.64,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,348.64,349.672,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,349.672,350.734,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,350.734,352.14,1406.0,True,,cfg3_B_r3_outage,outage
+roach1,352.14,353.0,860.0,True,,cfg3_B_r3_outage,outage
+roach1,353.156,354.031,875.0,True,,cfg3_B_r3_outage,outage
+roach1,354.156,355.0,844.0,True,,cfg3_B_r3_outage,outage
+roach1,355.156,356.094,938.0,True,,cfg3_B_r3_outage,outage
+roach1,356.156,357.015,859.0,True,,cfg3_B_r3_outage,outage
+roach1,357.156,357.984,828.0,True,,cfg3_B_r3_outage,outage
+roach1,358.172,359.062,890.0,True,,cfg3_B_r3_outage,outage
+roach1,359.172,360.062,890.0,True,,cfg3_B_r3_outage,outage
+roach1,360.187,361.562,1375.0,True,,cfg3_B_r3_outage,outage
+roach1,361.562,362.594,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,362.594,363.531,937.0,True,,cfg3_B_r3_outage,outage
+roach1,363.609,364.687,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,364.687,365.812,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,365.812,366.844,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,366.844,368.015,1171.0,True,,cfg3_B_r3_outage,outage
+roach1,368.015,369.25,1235.0,True,,cfg3_B_r3_outage,outage
+roach1,369.25,370.625,1375.0,True,,cfg3_B_r3_outage,outage
+roach1,370.625,372.14,1515.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,372.14,373.609,1469.0,True,,cfg3_B_r3_outage,outage
+roach1,373.609,374.672,1063.0,True,,cfg3_B_r3_outage,outage
+roach1,374.672,375.937,1265.0,True,,cfg3_B_r3_outage,outage
+roach1,375.937,376.984,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,376.984,377.859,875.0,True,,cfg3_B_r3_outage,outage
+roach1,377.984,378.984,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,378.984,379.75,766.0,True,,cfg3_B_r3_outage,outage
+roach1,380.0,381.5,1500.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,381.5,382.953,1453.0,True,,cfg3_B_r3_outage,outage
+roach1,382.953,384.14,1187.0,True,,cfg3_B_r3_outage,outage
+roach1,384.14,385.359,1219.0,True,,cfg3_B_r3_outage,outage
+roach1,385.359,386.547,1188.0,True,,cfg3_B_r3_outage,outage
+roach1,386.547,387.64,1093.0,True,,cfg3_B_r3_outage,outage
+roach1,387.64,388.64,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,388.64,389.953,1313.0,True,,cfg3_B_r3_outage,outage
+roach1,389.953,391.484,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,391.484,392.484,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,392.484,393.594,1110.0,True,,cfg3_B_r3_outage,outage
+roach1,393.594,394.625,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,394.625,395.984,1359.0,True,,cfg3_B_r3_outage,outage
+roach1,395.984,397.25,1266.0,True,,cfg3_B_r3_outage,outage
+roach1,397.25,398.469,1219.0,True,,cfg3_B_r3_outage,outage
+roach1,398.469,399.5,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,399.5,400.531,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,400.531,401.984,1453.0,True,,cfg3_B_r3_outage,outage
+roach1,401.984,403.0,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,403.0,404.0,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,404.0,404.89,890.0,True,,cfg3_B_r3_outage,outage
+roach1,405.015,406.015,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,406.015,406.922,907.0,True,,cfg3_B_r3_outage,outage
+roach1,407.031,407.953,922.0,True,,cfg3_B_r3_outage,outage
+roach1,408.031,409.062,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,409.062,410.015,953.0,True,,cfg3_B_r3_outage,outage
+roach1,410.078,411.531,1453.0,True,,cfg3_B_r3_outage,outage
+roach1,411.531,412.656,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,412.656,413.453,797.0,True,,cfg3_B_r3_outage,outage
+roach1,413.672,414.687,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,414.687,415.687,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,415.687,416.859,1172.0,True,,cfg3_B_r3_outage,outage
+roach1,416.859,417.75,891.0,True,,cfg3_B_r3_outage,outage
+roach1,417.875,418.984,1109.0,True,,cfg3_B_r3_outage,outage
+roach1,418.984,419.922,938.0,True,,cfg3_B_r3_outage,outage
+roach1,420.0,421.39,1390.0,True,,cfg3_B_r3_outage,outage
+roach1,421.39,422.0,610.0,True,,cfg3_B_r3_outage,outage
+roach1,422.39,423.297,907.0,True,,cfg3_B_r3_outage,outage
+roach1,423.39,424.265,875.0,True,,cfg3_B_r3_outage,outage
+roach1,424.406,425.687,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,425.687,426.765,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,426.765,427.687,922.0,True,,cfg3_B_r3_outage,outage
+roach1,427.765,428.89,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,428.89,429.89,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,429.89,431.203,1313.0,True,,cfg3_B_r3_outage,outage
+roach1,431.203,432.359,1156.0,True,,cfg3_B_r3_outage,outage
+roach1,432.359,433.187,828.0,True,,cfg3_B_r3_outage,outage
+roach1,433.359,434.531,1172.0,True,,cfg3_B_r3_outage,outage
+roach1,434.531,435.484,953.0,True,,cfg3_B_r3_outage,outage
+roach1,435.547,436.39,843.0,True,,cfg3_B_r3_outage,outage
+roach1,436.547,437.359,812.0,True,,cfg3_B_r3_outage,outage
+roach1,437.562,438.5,938.0,True,,cfg3_B_r3_outage,outage
+roach1,438.578,439.484,906.0,True,,cfg3_B_r3_outage,outage
+roach1,439.594,440.562,968.0,True,,cfg3_B_r3_outage,outage
+roach1,440.609,442.094,1485.0,True,,cfg3_B_r3_outage,outage
+roach1,442.094,443.015,921.0,True,,cfg3_B_r3_outage,outage
+roach1,443.109,443.984,875.0,True,,cfg3_B_r3_outage,outage
+roach1,444.109,444.984,875.0,True,,cfg3_B_r3_outage,outage
+roach1,445.109,445.906,797.0,True,,cfg3_B_r3_outage,outage
+roach1,446.109,446.984,875.0,True,,cfg3_B_r3_outage,outage
+roach1,447.109,447.953,844.0,True,,cfg3_B_r3_outage,outage
+roach1,448.109,449.125,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,449.125,450.047,922.0,True,,cfg3_B_r3_outage,outage
+roach1,450.14,451.656,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,451.656,452.844,1188.0,True,,cfg3_B_r3_outage,outage
+roach1,452.844,453.797,953.0,True,,cfg3_B_r3_outage,outage
+roach1,453.844,455.062,1218.0,True,,cfg3_B_r3_outage,outage
+roach1,455.062,456.094,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,456.094,456.906,812.0,True,,cfg3_B_r3_outage,outage
+roach1,457.109,457.969,860.0,True,,cfg3_B_r3_outage,outage
+roach1,458.109,459.156,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,459.156,460.047,891.0,True,,cfg3_B_r3_outage,outage
+roach1,460.156,461.64,1484.0,True,,cfg3_B_r3_outage,outage
+roach1,461.64,462.594,954.0,True,,cfg3_B_r3_outage,outage
+roach1,462.64,463.64,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,463.64,464.797,1157.0,True,,cfg3_B_r3_outage,outage
+roach1,464.797,465.64,843.0,True,,cfg3_B_r3_outage,outage
+roach1,465.812,466.734,922.0,True,,cfg3_B_r3_outage,outage
+roach1,466.828,467.719,891.0,True,,cfg3_B_r3_outage,outage
+roach1,467.844,468.75,906.0,True,,cfg3_B_r3_outage,outage
+roach1,468.844,469.781,937.0,True,,cfg3_B_r3_outage,outage
+roach1,469.844,471.39,1546.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,471.39,472.437,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,472.437,473.25,813.0,True,,cfg3_B_r3_outage,outage
+roach1,473.437,474.344,907.0,True,,cfg3_B_r3_outage,outage
+roach1,474.437,475.562,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,475.562,476.562,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,476.562,477.609,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,477.609,478.656,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,478.656,479.687,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,479.687,480.765,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,480.765,482.047,1282.0,True,,cfg3_B_r3_outage,outage
+roach1,482.047,482.937,890.0,True,,cfg3_B_r3_outage,outage
+roach1,483.062,484.047,985.0,True,,cfg3_B_r3_outage,outage
+roach1,484.078,485.094,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,485.094,486.047,953.0,True,,cfg3_B_r3_outage,outage
+roach1,486.109,487.094,985.0,True,,cfg3_B_r3_outage,outage
+roach1,487.109,487.984,875.0,True,,cfg3_B_r3_outage,outage
+roach1,488.125,489.25,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,489.25,490.219,969.0,True,,cfg3_B_r3_outage,outage
+roach1,490.25,491.781,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,491.781,492.781,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,492.781,493.687,906.0,True,,cfg3_B_r3_outage,outage
+roach1,493.781,494.765,984.0,True,,cfg3_B_r3_outage,outage
+roach1,494.797,495.703,906.0,True,,cfg3_B_r3_outage,outage
+roach1,495.812,496.687,875.0,True,,cfg3_B_r3_outage,outage
+roach1,496.812,497.672,860.0,True,,cfg3_B_r3_outage,outage
+roach1,497.812,498.828,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,498.828,499.812,984.0,True,,cfg3_B_r3_outage,outage
+roach1,499.844,501.015,1171.0,True,,cfg3_B_r3_outage,outage
+roach1,501.015,502.359,1344.0,True,,cfg3_B_r3_outage,outage
+roach1,502.359,503.422,1063.0,True,,cfg3_B_r3_outage,outage
+roach1,503.422,504.469,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,504.469,505.594,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,505.594,506.5,906.0,True,,cfg3_B_r3_outage,outage
+roach1,506.594,507.531,937.0,True,,cfg3_B_r3_outage,outage
+roach1,507.594,508.75,1156.0,True,,cfg3_B_r3_outage,outage
+roach1,508.75,509.859,1109.0,True,,cfg3_B_r3_outage,outage
+roach1,509.859,511.047,1188.0,True,,cfg3_B_r3_outage,outage
+roach1,511.047,512.328,1281.0,True,,cfg3_B_r3_outage,outage
+roach1,512.328,513.344,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,513.344,514.312,968.0,True,,cfg3_B_r3_outage,outage
+roach1,514.359,515.359,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,515.359,516.484,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,516.484,517.719,1235.0,True,,cfg3_B_r3_outage,outage
+roach1,517.719,519.109,1390.0,True,,cfg3_B_r3_outage,outage
+roach1,519.109,520.64,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,520.64,522.172,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,522.172,523.703,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,523.703,525.0,1297.0,True,,cfg3_B_r3_outage,outage
+roach1,525.0,525.953,953.0,True,,cfg3_B_r3_outage,outage
+roach1,526.015,526.984,969.0,True,,cfg3_B_r3_outage,outage
+roach1,527.031,528.078,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,528.078,529.187,1109.0,True,,cfg3_B_r3_outage,outage
+roach1,529.187,530.359,1172.0,True,,cfg3_B_r3_outage,outage
+roach1,530.359,531.875,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,531.875,532.984,1109.0,True,,cfg3_B_r3_outage,outage
+roach1,532.984,534.125,1141.0,True,,cfg3_B_r3_outage,outage
+roach1,534.125,535.234,1109.0,True,,cfg3_B_r3_outage,outage
+roach1,535.234,536.344,1110.0,True,,cfg3_B_r3_outage,outage
+roach1,536.344,537.297,953.0,True,,cfg3_B_r3_outage,outage
+roach1,537.344,538.328,984.0,True,,cfg3_B_r3_outage,outage
+roach1,538.344,539.484,1140.0,True,,cfg3_B_r3_outage,outage
+roach1,539.484,540.687,1203.0,True,,cfg3_B_r3_outage,outage
+roach1,540.687,542.219,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,542.219,543.359,1140.0,True,,cfg3_B_r3_outage,outage
+roach1,543.359,544.344,985.0,True,,cfg3_B_r3_outage,outage
+roach1,544.375,545.469,1094.0,True,,cfg3_B_r3_outage,outage
+roach1,545.469,546.437,968.0,True,,cfg3_B_r3_outage,outage
+roach1,546.469,547.484,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,547.484,548.5,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,548.5,549.578,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,549.578,550.609,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,550.609,552.14,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,552.14,553.172,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,553.172,554.187,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,554.187,555.14,953.0,True,,cfg3_B_r3_outage,outage
+roach1,555.203,556.422,1219.0,True,,cfg3_B_r3_outage,outage
+roach1,556.422,557.812,1390.0,True,,cfg3_B_r3_outage,outage
+roach1,557.812,558.969,1157.0,True,,cfg3_B_r3_outage,outage
+roach1,558.969,560.031,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,560.031,561.328,1297.0,True,,cfg3_B_r3_outage,outage
+roach1,561.328,562.625,1297.0,True,,cfg3_B_r3_outage,outage
+roach1,562.625,563.578,953.0,True,,cfg3_B_r3_outage,outage
+roach1,563.625,564.547,922.0,True,,cfg3_B_r3_outage,outage
+roach1,564.625,565.656,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,565.656,566.562,906.0,True,,cfg3_B_r3_outage,outage
+roach1,566.656,567.625,969.0,True,,cfg3_B_r3_outage,outage
+roach1,567.656,568.594,938.0,True,,cfg3_B_r3_outage,outage
+roach1,568.672,569.687,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,569.687,570.719,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,570.719,572.219,1500.0,True,,cfg3_B_r3_outage,outage
+roach1,572.219,573.375,1156.0,True,,cfg3_B_r3_outage,outage
+roach1,573.375,574.312,937.0,True,,cfg3_B_r3_outage,outage
+roach1,574.39,575.344,954.0,True,,cfg3_B_r3_outage,outage
+roach1,575.406,576.359,953.0,True,,cfg3_B_r3_outage,outage
+roach1,576.422,577.375,953.0,True,,cfg3_B_r3_outage,outage
+roach1,577.422,578.484,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,578.484,579.25,766.0,True,,cfg3_B_r3_outage,outage
+roach1,579.5,580.453,953.0,True,,cfg3_B_r3_outage,outage
+roach1,580.515,582.0,1485.0,True,,cfg3_B_r3_outage,outage
+roach1,582.0,582.969,969.0,True,,cfg3_B_r3_outage,outage
+roach1,583.015,584.219,1204.0,True,,cfg3_B_r3_outage,outage
+roach1,584.219,585.344,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,585.344,586.422,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,586.422,587.484,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,587.484,588.609,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,588.609,589.656,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,589.656,590.781,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,590.781,592.25,1469.0,True,,cfg3_B_r3_outage,outage
+roach1,592.25,593.203,953.0,True,,cfg3_B_r3_outage,outage
+roach1,593.25,594.187,937.0,True,,cfg3_B_r3_outage,outage
+roach1,594.265,595.297,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,595.297,596.265,968.0,True,,cfg3_B_r3_outage,outage
+roach1,596.297,597.359,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,597.359,598.312,953.0,True,,cfg3_B_r3_outage,outage
+roach1,598.359,599.406,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,599.406,600.39,984.0,True,,cfg3_B_r3_outage,outage
+roach1,600.422,601.953,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,601.953,602.875,922.0,True,,cfg3_B_r3_outage,outage
+roach1,602.953,604.0,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,604.0,604.922,922.0,True,,cfg3_B_r3_outage,outage
+roach1,605.015,606.047,1032.0,True,,cfg3_B_r3_outage,outage
+roach1,606.047,607.109,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,607.109,608.047,938.0,True,,cfg3_B_r3_outage,outage
+roach1,608.109,609.094,985.0,True,,cfg3_B_r3_outage,outage
+roach1,609.109,610.234,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,610.234,611.75,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,611.75,612.875,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,612.875,613.937,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,613.937,615.031,1094.0,True,,cfg3_B_r3_outage,outage
+roach1,615.031,615.906,875.0,True,,cfg3_B_r3_outage,outage
+roach1,616.047,616.937,890.0,True,,cfg3_B_r3_outage,outage
+roach1,617.062,618.047,985.0,True,,cfg3_B_r3_outage,outage
+roach1,618.078,619.094,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,619.094,620.109,1015.0,True,,cfg3_B_r3_outage,outage
+roach1,620.109,621.625,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,621.625,622.765,1140.0,True,,cfg3_B_r3_outage,outage
+roach1,622.765,623.687,922.0,True,,cfg3_B_r3_outage,outage
+roach1,623.781,624.75,969.0,True,,cfg3_B_r3_outage,outage
+roach1,624.781,625.75,969.0,True,,cfg3_B_r3_outage,outage
+roach1,625.797,626.828,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,626.828,627.765,937.0,True,,cfg3_B_r3_outage,outage
+roach1,627.828,628.953,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,628.953,630.031,1078.0,True,,cfg3_B_r3_outage,outage
+roach1,630.031,631.578,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,631.578,632.594,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,632.594,633.812,1218.0,True,,cfg3_B_r3_outage,outage
+roach1,633.812,634.906,1094.0,True,,cfg3_B_r3_outage,outage
+roach1,634.906,635.89,984.0,True,,cfg3_B_r3_outage,outage
+roach1,635.906,636.89,984.0,True,,cfg3_B_r3_outage,outage
+roach1,636.922,637.875,953.0,True,,cfg3_B_r3_outage,outage
+roach1,637.937,639.125,1188.0,True,,cfg3_B_r3_outage,outage
+roach1,639.125,640.125,1000.0,True,,cfg3_B_r3_outage,outage
+roach1,640.125,641.656,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,outage
+roach1,641.656,642.687,1031.0,True,,cfg3_B_r3_outage,outage
+roach1,642.687,643.672,985.0,True,,cfg3_B_r3_outage,outage
+roach1,643.687,644.812,1125.0,True,,cfg3_B_r3_outage,outage
+roach1,644.812,645.859,1047.0,True,,cfg3_B_r3_outage,outage
+roach1,645.859,646.875,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,646.875,647.969,1094.0,True,,cfg3_B_r3_outage,outage
+roach1,647.969,649.359,1390.0,True,,cfg3_B_r3_outage,outage
+roach1,649.359,650.375,1016.0,True,,cfg3_B_r3_outage,outage
+roach1,650.375,651.859,1484.0,True,,cfg3_B_r3_outage,outage
+roach1,651.859,653.062,1203.0,True,,cfg3_B_r3_outage,outage
+roach1,653.062,654.031,969.0,True,,cfg3_B_r3_outage,outage
+roach1,654.062,655.047,985.0,True,,cfg3_B_r3_outage,outage
+roach1,655.078,656.14,1062.0,True,,cfg3_B_r3_outage,outage
+roach1,656.14,657.015,875.0,True,,cfg3_B_r3_outage,outage
+roach1,657.14,658.015,875.0,True,,cfg3_B_r3_outage,outage
+roach1,658.156,659.297,1141.0,True,,cfg3_B_r3_outage,outage
+roach1,659.297,660.515,1218.0,True,,cfg3_B_r3_outage,outage
+roach1,660.515,662.047,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,boundary
+roach1,662.047,663.578,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,boundary
+roach1,663.578,665.109,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,665.109,666.64,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,666.64,668.156,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,668.156,669.687,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,669.687,671.219,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,671.219,672.765,1546.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,672.765,673.953,1188.0,True,,cfg3_B_r3_outage,recovery
+roach1,673.953,675.156,1203.0,True,,cfg3_B_r3_outage,recovery
+roach1,675.156,676.109,953.0,True,,cfg3_B_r3_outage,recovery
+roach1,676.172,677.234,1062.0,True,,cfg3_B_r3_outage,recovery
+roach1,677.234,678.344,1110.0,True,,cfg3_B_r3_outage,recovery
+roach1,678.344,679.609,1265.0,True,,cfg3_B_r3_outage,recovery
+roach1,679.609,680.547,938.0,True,,cfg3_B_r3_outage,recovery
+roach1,680.609,682.14,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,682.14,683.672,1532.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,683.672,684.625,953.0,True,,cfg3_B_r3_outage,recovery
+roach1,684.672,685.594,922.0,True,,cfg3_B_r3_outage,recovery
+roach1,685.687,686.609,922.0,True,,cfg3_B_r3_outage,recovery
+roach1,686.703,687.719,1016.0,True,,cfg3_B_r3_outage,recovery
+roach1,687.719,689.015,1296.0,True,,cfg3_B_r3_outage,recovery
+roach1,689.015,690.344,1329.0,True,,cfg3_B_r3_outage,recovery
+roach1,690.344,691.875,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,691.875,693.078,1203.0,True,,cfg3_B_r3_outage,recovery
+roach1,693.078,694.14,1062.0,True,,cfg3_B_r3_outage,recovery
+roach1,694.14,695.172,1032.0,True,,cfg3_B_r3_outage,recovery
+roach1,695.172,696.25,1078.0,True,,cfg3_B_r3_outage,recovery
+roach1,696.25,697.484,1234.0,True,,cfg3_B_r3_outage,recovery
+roach1,697.484,698.687,1203.0,True,,cfg3_B_r3_outage,recovery
+roach1,698.687,699.984,1297.0,True,,cfg3_B_r3_outage,recovery
+roach1,699.984,701.515,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,701.515,703.015,1500.0,True,,cfg3_B_r3_outage,recovery
+roach1,703.015,704.015,1000.0,True,,cfg3_B_r3_outage,recovery
+roach1,704.015,705.344,1329.0,True,,cfg3_B_r3_outage,recovery
+roach1,705.344,706.859,1515.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,706.859,708.047,1188.0,True,,cfg3_B_r3_outage,recovery
+roach1,708.047,709.422,1375.0,True,,cfg3_B_r3_outage,recovery
+roach1,709.422,710.953,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,710.953,712.484,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,712.484,714.015,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,714.015,715.297,1282.0,True,,cfg3_B_r3_outage,recovery
+roach1,715.297,716.828,1531.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,716.828,718.109,1281.0,True,,cfg3_B_r3_outage,recovery
+roach1,718.109,719.562,1453.0,True,,cfg3_B_r3_outage,recovery
+roach1,719.562,720.906,1344.0,True,,cfg3_B_r3_outage,recovery
+roach1,720.906,722.422,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,722.422,723.969,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,723.969,725.484,1515.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,725.484,727.0,1516.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery
+roach1,727.0,728.547,1547.0,False,Probe timed out after 1.5 seconds,cfg3_B_r3_outage,recovery

@@ -1,0 +1,5 @@
+I261210 01:48:50.082200 1 workload/cli/run.go:649  [-] 1  random seed: 364073454845400882
+I261210 01:48:50.082449 1 workload/cli/run.go:460  [-] 2  creating load generator...
+I261210 01:48:50.477255 1 workload/cli/run.go:499  [-] 3  creating load generator... done (took 394.804027ms)
+E261210 01:49:51.596911 1 workload/cli/run.go:578  [-] 4  unexpected EOF
+E261210 01:49:56.700589 1 workload/cli/run.go:578  [-] 5  ERROR: result is ambiguous: error=failed to connect to n6 at roach5:26357: initial connection heartbeat failed: grpc: connection error: desc = "error reading server preface: read tcp 172.28.0.17:36576->172.28.0.15:26357: read: connection reset by peer" [code 14/Unavailable] [exhausted] (last error: failed to send RPC: sending to all replicas failed; last error: failed to connect to n6 at roach5:26357: initial connection heartbeat failed: grpc: connection error: desc = "error reading server preface: read tcp 172.28.0.17:36576->172.28.0.15:26357: read: connection reset by peer" [code 14/Unavailable]) (SQLSTATE 40003)

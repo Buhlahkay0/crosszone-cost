@@ -1,0 +1,658 @@
+node,start_s,end_s,error,ranges_underreplicated,ranges_unavailable,range_snapshots_rebalancing_sent_bytes,range_snapshots_recovery_sent_bytes,range_snapshots_sent_bytes,range_snapshots_cross_zone_sent_bytes,range_snapshots_cross_region_sent_bytes,run_id,phase
+roach1,0.0,1.14,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,healthy
+roach2,0.0,0.984,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,healthy
+roach3,0.015,1.046,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,healthy
+roach4,0.015,0.984,,0,0,2816,0,88855,87747,0,cfg2_C_r2_outage,healthy
+roach5,0.015,1.015,,0,0,1789,0,389052,389052,0,cfg2_C_r2_outage,healthy
+roach6,0.015,1.093,,0,0,4504,0,70636,68948,0,cfg2_C_r2_outage,healthy
+roach7,0.015,0.937,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,healthy
+roach8,0.015,1.078,,0,0,54785,0,63953,62845,0,cfg2_C_r2_outage,healthy
+roach9,0.031,1.109,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,healthy
+roach1,10.015,10.968,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,healthy
+roach2,10.015,10.906,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,healthy
+roach3,10.015,10.937,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,healthy
+roach4,10.015,10.781,,0,0,2816,0,88855,87747,0,cfg2_C_r2_outage,healthy
+roach5,10.015,11.015,,0,0,1789,0,389052,389052,0,cfg2_C_r2_outage,healthy
+roach6,10.015,11.015,,0,0,4504,0,70636,68948,0,cfg2_C_r2_outage,healthy
+roach7,10.015,10.859,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,healthy
+roach8,10.015,10.906,,0,0,54785,0,63953,62845,0,cfg2_C_r2_outage,healthy
+roach9,10.015,11.031,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,healthy
+roach1,20.031,20.734,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,healthy
+roach2,20.031,20.765,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,healthy
+roach3,20.031,20.906,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,healthy
+roach4,20.031,20.937,,0,0,2816,0,88855,87747,0,cfg2_C_r2_outage,healthy
+roach5,20.031,21.0,,0,0,1789,0,389052,389052,0,cfg2_C_r2_outage,healthy
+roach6,20.031,20.89,,0,0,4504,0,70636,68948,0,cfg2_C_r2_outage,healthy
+roach7,20.031,20.843,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,healthy
+roach8,20.031,20.937,,0,0,54785,0,63953,62845,0,cfg2_C_r2_outage,healthy
+roach9,20.031,20.953,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,healthy
+roach1,30.031,31.031,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,healthy
+roach2,30.031,31.062,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,healthy
+roach3,30.031,31.046,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,healthy
+roach4,30.046,31.031,,0,0,2816,0,88855,87747,0,cfg2_C_r2_outage,healthy
+roach5,30.046,31.078,,0,0,1789,0,389052,389052,0,cfg2_C_r2_outage,healthy
+roach6,30.046,30.968,,0,0,4504,0,70636,68948,0,cfg2_C_r2_outage,healthy
+roach7,30.046,30.781,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,healthy
+roach8,30.046,30.875,,0,0,54785,0,63953,62845,0,cfg2_C_r2_outage,healthy
+roach9,30.046,30.812,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,healthy
+roach1,40.046,41.031,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,healthy
+roach2,40.046,40.703,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,healthy
+roach3,40.046,40.812,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,healthy
+roach4,40.046,40.984,,0,0,2816,0,88855,87747,0,cfg2_C_r2_outage,healthy
+roach5,40.046,40.921,,0,0,1789,0,389052,389052,0,cfg2_C_r2_outage,healthy
+roach6,40.046,40.828,,0,0,4504,0,70636,68948,0,cfg2_C_r2_outage,healthy
+roach7,40.046,40.718,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,healthy
+roach8,40.046,40.984,,0,0,54785,0,63953,62845,0,cfg2_C_r2_outage,healthy
+roach9,40.046,40.953,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,healthy
+roach1,50.062,50.875,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,healthy
+roach2,50.062,50.921,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,healthy
+roach3,50.062,51.015,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,healthy
+roach4,50.062,50.843,,0,0,2816,0,88855,87747,0,cfg2_C_r2_outage,healthy
+roach5,50.062,50.687,,0,0,1789,0,389052,389052,0,cfg2_C_r2_outage,healthy
+roach6,50.062,50.968,,0,0,4504,0,70636,68948,0,cfg2_C_r2_outage,healthy
+roach7,50.062,50.953,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,healthy
+roach8,50.062,50.796,,0,0,54785,0,63953,62845,0,cfg2_C_r2_outage,healthy
+roach9,50.062,50.937,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,healthy
+roach1,60.078,61.015,,0,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,kill
+roach2,60.078,61.328,,0,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,boundary
+roach3,60.078,60.937,,0,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,kill
+roach4,60.078,60.781,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,kill
+roach5,60.078,61.046,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,kill
+roach6,60.078,60.953,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,kill
+roach7,60.078,61.453,,0,0,77707,0,92912,91622,0,cfg2_C_r2_outage,boundary
+roach8,60.078,61.343,,0,0,56075,0,65243,64135,0,cfg2_C_r2_outage,boundary
+roach9,60.078,61.484,,0,0,6123,0,26356,24800,0,cfg2_C_r2_outage,boundary
+roach1,70.093,70.828,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,70.093,70.859,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,70.093,70.89,,15,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,70.093,70.703,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,70.093,70.593,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,70.093,70.703,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,70.093,70.718,,9,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,70.093,70.968,,15,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,70.093,70.953,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,80.109,80.734,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,80.109,80.875,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,80.109,80.953,,15,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,80.109,80.765,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,80.109,80.671,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,80.109,80.625,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,80.109,80.953,,10,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,80.109,80.859,,15,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,80.109,80.671,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,90.125,90.828,,11,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,90.125,90.953,,13,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,90.125,91.0,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,90.125,90.64,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,90.125,90.609,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,90.125,90.656,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,90.125,90.921,,12,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,90.125,90.89,,14,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,90.125,90.953,,13,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,100.125,100.984,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,100.125,101.0,,13,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,100.125,100.781,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,100.125,100.718,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,100.125,100.859,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,100.125,100.796,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,100.125,101.031,,12,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,100.125,101.062,,13,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,100.125,100.906,,13,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,110.125,110.906,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,110.125,110.765,,13,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,110.125,110.89,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,110.125,110.578,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,110.125,110.671,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,110.125,110.609,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,110.125,110.734,,12,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,110.125,110.875,,13,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,110.125,110.859,,13,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,120.14,120.937,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,120.14,120.953,,13,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,120.14,120.765,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,120.14,120.703,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,120.14,120.625,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,120.14,120.64,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,120.14,120.859,,12,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,120.14,120.781,,13,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,120.14,120.921,,13,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,130.156,130.984,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,130.156,130.828,,13,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,130.156,131.015,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,130.156,130.796,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,130.156,130.703,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,130.156,130.687,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,130.156,131.015,,12,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,130.156,130.859,,13,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,130.156,130.953,,13,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,140.156,140.937,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,140.156,140.953,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,140.156,140.859,,17,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,140.156,140.671,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,140.156,140.718,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,140.156,140.671,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,140.156,140.984,,9,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,140.171,140.984,,11,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,140.171,140.875,,18,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,150.156,150.859,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,150.156,150.968,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,150.156,150.796,,17,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,150.156,150.625,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,150.156,150.625,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,150.156,150.734,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,150.156,150.89,,9,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,150.156,150.906,,11,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,150.156,150.937,,17,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,160.156,160.812,,12,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,160.156,160.921,,10,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,160.156,160.906,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,160.156,160.703,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,160.156,160.75,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,160.156,160.625,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,160.156,160.906,,12,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,160.156,160.843,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,160.156,160.765,,17,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,170.156,170.968,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,170.156,170.953,,10,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,170.171,170.781,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,170.171,170.625,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,170.171,170.656,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,170.171,170.671,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,170.171,170.796,,13,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,170.171,170.953,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,170.171,170.953,,15,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,180.156,180.796,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,180.156,180.984,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,180.156,180.953,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,180.156,180.671,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,180.156,180.625,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,180.156,180.625,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,180.156,180.906,,13,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,180.156,180.828,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,180.156,180.937,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,190.156,190.953,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,190.156,191.0,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,190.156,190.843,,14,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,190.156,190.796,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,190.156,190.687,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,190.156,190.64,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,190.156,190.937,,13,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,190.156,190.984,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,190.156,190.906,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,200.171,201.0,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,200.171,201.031,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,200.171,201.031,,13,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,200.171,200.843,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,200.171,200.671,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,200.171,200.718,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,200.171,200.875,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,200.171,200.968,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,200.171,200.796,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,210.171,210.796,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,210.171,210.968,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,210.171,211.0,,13,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,210.171,210.625,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,210.171,210.687,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,210.171,210.718,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,210.187,210.843,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,210.187,210.921,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,210.187,210.89,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,220.171,220.906,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,220.171,220.906,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,220.171,220.765,,13,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,220.171,220.656,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,220.171,220.718,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,220.171,220.703,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,220.171,220.953,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,220.171,220.796,,12,0,56075,0,65243,64135,0,cfg2_C_r2_outage,outage
+roach9,220.171,220.859,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,230.171,230.984,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,230.171,230.828,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,230.171,230.984,,13,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,230.171,230.718,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,230.171,230.718,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,230.171,230.75,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,230.171,230.984,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,230.171,230.875,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,230.171,230.843,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,240.187,241.015,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,240.187,241.015,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,240.187,240.859,,13,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,240.187,240.687,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,240.187,240.625,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,240.187,240.64,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,240.203,241.015,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,240.203,240.875,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,240.203,240.968,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,250.187,251.046,,13,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,250.187,250.875,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,250.187,251.0,,13,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,250.187,250.656,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,250.203,250.687,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,250.203,250.687,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,250.203,251.015,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,250.203,250.968,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,250.203,250.937,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,260.187,260.859,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,260.187,260.828,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,260.187,260.937,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,260.187,260.828,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,260.187,260.656,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,260.187,260.875,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,260.187,260.875,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,260.187,260.796,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,260.187,260.937,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,270.187,270.843,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,270.187,271.0,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,270.187,271.062,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,270.187,270.765,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,270.187,270.781,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,270.187,270.734,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,270.187,271.062,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,270.187,270.968,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,270.187,270.984,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,280.203,280.89,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,280.203,280.921,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,280.203,280.984,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,280.203,280.703,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,280.203,280.765,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,280.203,280.734,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,280.203,280.984,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,280.203,280.953,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,280.203,280.859,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,290.203,290.859,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,290.203,290.984,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,290.203,290.984,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,290.203,290.75,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,290.203,290.812,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,290.203,290.781,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,290.203,290.875,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,290.203,290.75,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,290.203,290.921,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,300.203,300.984,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,300.203,300.953,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,300.203,301.0,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,300.203,300.703,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,300.203,300.734,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,300.203,300.671,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,300.203,300.718,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,300.203,300.921,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,300.203,300.906,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,310.218,310.968,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,310.218,311.046,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,310.218,311.109,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,310.218,310.75,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,310.218,310.734,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,310.218,310.765,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,310.218,311.093,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,310.218,311.0,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,310.218,311.015,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,320.234,320.859,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,320.234,321.015,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,320.234,321.031,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,320.234,320.875,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,320.234,320.875,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,320.234,320.75,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,320.234,321.093,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,320.234,320.859,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,320.25,321.046,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,330.25,331.093,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,330.25,331.125,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,330.25,331.14,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,330.25,330.765,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,330.25,330.75,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,330.25,330.843,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,330.25,330.89,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,330.25,331.14,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,330.25,331.015,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,340.265,341.093,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,340.265,341.078,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,340.265,341.062,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,340.265,340.765,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,340.265,340.796,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,340.265,340.828,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,340.265,340.984,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,340.265,341.015,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,340.265,340.921,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,350.281,351.078,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,350.281,350.906,,11,0,8880388,0,8880388,8878833,0,cfg2_C_r2_outage,outage
+roach3,350.281,351.046,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,350.281,350.781,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,350.281,350.812,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,350.281,350.828,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,350.281,350.968,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,350.281,351.109,,12,0,57335,0,66503,65395,0,cfg2_C_r2_outage,outage
+roach9,350.281,351.156,,14,0,6123,0,26356,24800,0,cfg2_C_r2_outage,outage
+roach1,360.281,361.015,,14,0,22925660,0,68787563,43967691,0,cfg2_C_r2_outage,outage
+roach2,360.281,361.156,,11,0,8880388,0,8948803,8945028,0,cfg2_C_r2_outage,outage
+roach3,360.281,361.109,,12,0,5535610,0,5535610,5535610,0,cfg2_C_r2_outage,outage
+roach4,360.281,360.859,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,360.281,360.781,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,360.281,360.843,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,360.281,361.062,,14,0,77707,0,92912,91622,0,cfg2_C_r2_outage,outage
+roach8,360.281,361.125,,12,0,57335,0,67793,66685,0,cfg2_C_r2_outage,outage
+roach9,360.281,360.953,,13,0,6123,0,96758,26488,0,cfg2_C_r2_outage,outage
+roach1,370.281,371.187,,13,0,22927880,0,68791073,43968981,0,cfg2_C_r2_outage,outage
+roach2,370.281,371.375,,10,0,8880388,0,37315405,29880990,0,cfg2_C_r2_outage,outage
+roach3,370.281,371.359,,11,0,5921509,0,5923787,5920637,0,cfg2_C_r2_outage,outage
+roach4,370.281,371.25,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,370.281,371.0,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,370.281,371.046,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,370.281,371.234,,10,0,167059,0,571540,97790,0,cfg2_C_r2_outage,outage
+roach8,370.281,371.281,,10,0,58595,0,70343,69235,0,cfg2_C_r2_outage,outage
+roach9,370.281,371.093,,11,0,6123,0,135610,65340,0,cfg2_C_r2_outage,outage
+roach1,380.296,381.203,,10,0,22968203,0,68878697,44012607,0,cfg2_C_r2_outage,outage
+roach2,380.296,381.156,,5,0,8892888,0,37349151,29905269,0,cfg2_C_r2_outage,outage
+roach3,380.296,381.015,,8,0,5947183,0,9322912,5948345,0,cfg2_C_r2_outage,outage
+roach4,380.296,380.89,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,380.296,381.062,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,380.296,380.906,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,380.296,381.296,,7,0,1923314,0,5840143,3605220,0,cfg2_C_r2_outage,outage
+roach8,380.296,381.203,,8,0,70361,0,1581103,79189,0,cfg2_C_r2_outage,outage
+roach9,380.296,381.312,,7,0,3361682,0,3520350,3437590,0,cfg2_C_r2_outage,outage
+roach1,390.296,391.421,,7,0,22968203,0,76305035,49259462,0,cfg2_C_r2_outage,outage
+roach2,390.296,391.265,,4,0,8962410,0,37479227,30033657,0,cfg2_C_r2_outage,outage
+roach3,390.296,391.125,,7,0,7446185,0,10827510,7450325,0,cfg2_C_r2_outage,outage
+roach4,390.296,390.828,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,390.296,390.937,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,390.296,391.031,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,390.296,391.343,,4,0,1923314,0,5899736,3605220,0,cfg2_C_r2_outage,outage
+roach8,390.296,391.421,,4,0,150200,0,1670401,85506,0,cfg2_C_r2_outage,outage
+roach9,390.296,391.39,,5,0,3366918,0,3536331,3448733,0,cfg2_C_r2_outage,outage
+roach1,400.296,401.078,,5,0,23007035,0,77467796,49557298,0,cfg2_C_r2_outage,outage
+roach2,400.296,401.125,,0,0,8964611,0,38524578,30041871,0,cfg2_C_r2_outage,outage
+roach3,400.296,401.046,,2,0,7446185,0,10830887,7452412,0,cfg2_C_r2_outage,outage
+roach4,400.296,400.843,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,400.312,400.906,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,400.312,400.875,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,400.312,401.062,,2,0,1932738,0,5913943,3615997,0,cfg2_C_r2_outage,outage
+roach8,400.312,400.968,,2,0,154770,0,2688253,1098654,0,cfg2_C_r2_outage,outage
+roach9,400.312,400.906,,1,0,3437904,0,4511370,4353716,0,cfg2_C_r2_outage,outage
+roach1,410.312,411.031,,4,0,23007035,0,77469852,49557298,0,cfg2_C_r2_outage,outage
+roach2,410.312,411.187,,0,0,8964611,0,38747707,30265000,0,cfg2_C_r2_outage,outage
+roach3,410.312,411.14,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,410.312,410.984,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,410.312,410.843,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,410.312,410.968,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,410.312,411.203,,0,0,1932738,0,5921163,3620254,0,cfg2_C_r2_outage,outage
+roach8,410.312,411.14,,1,0,154770,0,2688253,1098654,0,cfg2_C_r2_outage,outage
+roach9,410.312,411.156,,0,0,3437904,0,4512660,4353716,0,cfg2_C_r2_outage,outage
+roach1,420.328,421.125,,3,0,23011061,0,77482055,49561324,0,cfg2_C_r2_outage,outage
+roach2,420.328,421.14,,0,0,8964611,0,38747707,30265000,0,cfg2_C_r2_outage,outage
+roach3,420.328,421.031,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,420.328,420.843,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,420.328,420.828,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,420.328,420.828,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,420.328,421.125,,0,0,1932738,0,5921163,3620254,0,cfg2_C_r2_outage,outage
+roach8,420.328,421.156,,1,0,156856,0,2694600,1105001,0,cfg2_C_r2_outage,outage
+roach9,420.328,421.062,,0,0,4261938,0,5336694,5177750,0,cfg2_C_r2_outage,outage
+roach1,430.328,431.281,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,430.328,431.312,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,430.328,431.062,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,430.328,430.937,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,430.328,430.921,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,430.328,431.062,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,430.328,431.187,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,430.328,431.328,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,430.328,431.281,,0,0,9797216,0,10871972,10713028,0,cfg2_C_r2_outage,outage
+roach1,440.328,441.25,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,440.328,440.906,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,440.328,441.25,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,440.328,440.812,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,440.328,440.937,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,440.328,440.953,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,440.328,441.156,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,440.328,441.187,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,440.328,441.093,,0,0,9797216,0,10871972,10713028,0,cfg2_C_r2_outage,outage
+roach1,450.328,451.14,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,450.328,451.125,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,450.343,450.921,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,450.343,450.796,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,450.343,450.781,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,450.343,450.875,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,450.343,451.031,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,450.343,451.14,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,450.343,451.0,,0,0,9797216,0,10871972,10713028,0,cfg2_C_r2_outage,outage
+roach1,460.343,461.171,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,460.343,461.14,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,460.343,461.015,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,460.343,460.906,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,460.343,460.968,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,460.343,460.937,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,460.343,461.187,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,460.343,460.906,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,460.343,461.093,,0,0,9797216,0,10871972,10713028,0,cfg2_C_r2_outage,outage
+roach1,470.343,471.015,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,470.343,471.14,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,470.343,471.234,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,470.343,471.046,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,470.343,470.859,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,470.343,470.968,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,470.343,471.0,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,470.343,471.218,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,470.343,471.156,,0,0,9800098,0,10874854,10715910,0,cfg2_C_r2_outage,outage
+roach1,480.359,481.203,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,480.359,481.109,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,480.359,481.0,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,480.359,480.828,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,480.359,480.937,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,480.359,480.875,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,480.359,481.156,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,480.359,481.187,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,480.359,481.171,,0,0,9800098,0,10874854,10715910,0,cfg2_C_r2_outage,outage
+roach1,490.375,491.218,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,490.375,491.187,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,490.375,491.234,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,490.375,491.046,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,490.375,490.937,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,490.375,490.906,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,490.375,491.328,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,490.375,491.265,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,490.375,491.328,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,500.375,501.015,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,500.375,501.281,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,500.375,501.156,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,500.375,500.89,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,500.375,500.859,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,500.375,500.859,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,500.375,501.265,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,500.375,501.234,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,500.375,501.14,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,510.375,511.14,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,510.375,511.093,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,510.375,511.125,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,510.375,510.984,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,510.375,510.968,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,510.375,510.921,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,510.375,511.062,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,510.375,511.031,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,510.375,511.171,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,520.375,521.062,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,520.375,521.187,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,520.375,521.125,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,520.375,520.921,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,520.375,520.953,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,520.375,521.015,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,520.375,521.046,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,520.375,521.14,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,520.375,520.89,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,530.375,531.203,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,530.375,531.156,,0,0,8964611,0,38753953,30271246,0,cfg2_C_r2_outage,outage
+roach3,530.375,531.109,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,530.375,530.937,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,530.375,530.984,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,530.375,530.828,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,530.375,531.203,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,530.375,531.171,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,530.375,530.921,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,540.39,541.062,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,540.39,541.125,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,540.39,541.14,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,540.39,540.906,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,540.39,540.906,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,540.39,541.0,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,540.39,541.109,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,540.39,541.031,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,540.39,541.0,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,550.406,551.171,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,550.406,551.218,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,550.406,551.14,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,550.406,550.906,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,550.406,550.875,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,550.406,550.937,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,550.406,551.234,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,550.406,550.984,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,550.406,551.125,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,560.421,561.218,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,560.421,561.093,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,560.421,561.046,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,560.421,560.906,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,560.421,561.031,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,560.421,560.89,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,560.421,561.14,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,560.421,561.203,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,560.421,561.171,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,570.437,571.296,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,570.437,571.234,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,570.437,570.984,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,570.437,570.984,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,570.437,571.0,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,570.437,570.968,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,570.437,571.203,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,570.437,571.296,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,570.437,571.296,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,580.453,581.187,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,580.453,581.281,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,580.453,581.093,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,580.453,581.0,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,580.453,581.0,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,580.453,580.984,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,580.453,581.312,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,580.453,581.125,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,580.453,581.203,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,590.468,591.312,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,590.468,591.203,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,590.468,591.343,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,590.468,591.109,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,590.468,591.015,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,590.468,591.0,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,590.468,591.171,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,590.468,591.359,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,590.468,591.406,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,600.468,601.093,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,600.468,601.25,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,600.468,601.156,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,600.468,600.968,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,600.468,600.984,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,600.468,601.046,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,600.468,601.203,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,600.468,601.093,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,600.468,601.218,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,610.484,611.265,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,610.484,611.343,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,610.484,611.343,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,610.484,611.015,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,610.484,611.0,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,610.484,611.0,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,610.484,611.281,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,610.484,611.218,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,610.484,611.203,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,620.5,621.375,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,620.5,621.078,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,620.5,621.218,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,620.5,620.921,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,620.5,621.031,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,620.5,621.187,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,620.5,621.375,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,620.5,621.312,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,620.5,621.375,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,630.5,631.25,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,630.5,631.343,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,630.5,631.187,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,630.5,631.062,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,630.5,631.046,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,630.5,631.046,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,630.5,631.359,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,630.5,631.328,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,630.515,631.218,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,640.515,641.234,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,640.515,641.328,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,640.515,641.234,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,640.515,641.078,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,640.515,641.031,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,640.515,641.015,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,640.515,641.328,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,640.515,641.156,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,640.515,641.281,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,650.531,651.296,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,outage
+roach2,650.531,651.343,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,outage
+roach3,650.531,651.25,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,outage
+roach4,650.546,651.015,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,650.546,651.078,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,650.546,651.062,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,650.546,651.265,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,outage
+roach8,650.546,651.187,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,outage
+roach9,650.546,651.343,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,outage
+roach1,660.531,661.546,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,boundary
+roach2,660.531,661.421,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,boundary
+roach3,660.531,661.421,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,boundary
+roach4,660.531,661.156,"Command '['docker', 'exec', 'crosszone-net-roach4-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach5,660.531,661.078,"Command '['docker', 'exec', 'crosszone-net-roach5-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach6,660.531,661.203,"Command '['docker', 'exec', 'crosszone-net-roach6-1', 'wget', '-qO-', 'http://localhost:8080/_status/vars']' returned non-zero exit status 1.",,,,,,,,cfg2_C_r2_outage,outage
+roach7,660.531,661.515,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,boundary
+roach8,660.531,661.453,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,boundary
+roach9,660.531,661.546,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,boundary
+roach1,670.531,671.453,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,recovery
+roach2,670.531,671.671,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,recovery
+roach3,670.531,671.703,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,recovery
+roach4,670.531,671.25,,1,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach5,670.531,671.765,,2,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach6,670.531,671.734,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach7,670.531,671.406,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,recovery
+roach8,670.531,671.625,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,recovery
+roach9,670.531,671.656,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,recovery
+roach1,680.546,681.39,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,recovery
+roach2,680.546,681.468,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,recovery
+roach3,680.546,681.359,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,recovery
+roach4,680.546,681.14,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach5,680.546,681.25,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach6,680.546,681.453,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach7,680.546,681.437,,0,0,1932738,0,5925754,3624845,0,cfg2_C_r2_outage,recovery
+roach8,680.546,681.171,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,recovery
+roach9,680.546,681.218,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,recovery
+roach1,690.562,691.375,,0,0,23011061,0,77483496,49561324,0,cfg2_C_r2_outage,recovery
+roach2,690.562,691.5,,0,0,10740358,0,40529700,32046993,0,cfg2_C_r2_outage,recovery
+roach3,690.562,691.468,,0,0,7449150,0,10973165,7522861,0,cfg2_C_r2_outage,recovery
+roach4,690.562,691.453,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach5,690.562,691.359,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach6,690.562,691.421,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach7,690.562,691.25,,0,0,1938933,0,5931949,3631040,0,cfg2_C_r2_outage,recovery
+roach8,690.562,691.281,,0,0,156856,0,2695890,1106291,0,cfg2_C_r2_outage,recovery
+roach9,690.562,691.406,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,recovery
+roach1,700.578,701.734,,0,0,23020155,0,77492590,49567566,0,cfg2_C_r2_outage,recovery
+roach2,700.578,701.64,,0,0,14088192,0,43877534,35394827,0,cfg2_C_r2_outage,recovery
+roach3,700.578,701.546,,0,0,7505728,0,11029743,7579439,0,cfg2_C_r2_outage,recovery
+roach4,700.578,701.75,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach5,700.578,701.718,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach6,700.578,701.593,,0,0,0,0,0,0,0,cfg2_C_r2_outage,recovery
+roach7,700.578,701.609,,0,0,1938933,0,5931949,3631040,0,cfg2_C_r2_outage,recovery
+roach8,700.578,701.531,,0,0,3505600,0,6044634,4455035,0,cfg2_C_r2_outage,recovery
+roach9,700.578,701.687,,0,0,9801786,0,10876542,10717598,0,cfg2_C_r2_outage,recovery
+roach1,710.593,711.25,,0,0,23020155,0,77492590,49567566,0,cfg2_C_r2_outage,recovery
+roach2,710.593,711.406,,0,0,21521583,0,51310925,42828218,0,cfg2_C_r2_outage,recovery
+roach3,710.593,711.531,,0,0,7508212,0,11032227,7581923,0,cfg2_C_r2_outage,recovery
+roach4,710.593,711.546,,0,0,3347649,0,3347649,0,0,cfg2_C_r2_outage,recovery
+roach5,710.593,711.312,,0,0,3414,0,3414,0,0,cfg2_C_r2_outage,recovery
+roach6,710.593,711.421,,0,0,3812,0,3812,0,0,cfg2_C_r2_outage,recovery
+roach7,710.593,711.187,,0,0,1938933,0,5931949,3631040,0,cfg2_C_r2_outage,recovery
+roach8,710.593,711.546,,0,0,3505600,0,6044634,4455035,0,cfg2_C_r2_outage,recovery
+roach9,710.593,711.453,,0,0,15340424,0,16415180,16256236,0,cfg2_C_r2_outage,recovery
+roach1,720.609,721.406,,0,0,23118468,0,77590903,49665879,0,cfg2_C_r2_outage,recovery
+roach2,720.609,721.562,,0,0,21563880,0,51353222,42870515,0,cfg2_C_r2_outage,recovery
+roach3,720.609,721.453,,0,0,7515385,0,11039400,7589096,0,cfg2_C_r2_outage,recovery
+roach4,720.609,721.578,,0,0,3347649,0,3347649,0,0,cfg2_C_r2_outage,recovery
+roach5,720.609,721.343,,0,0,104556,0,104556,0,0,cfg2_C_r2_outage,recovery
+roach6,720.609,721.328,,0,0,5545718,0,5545718,0,0,cfg2_C_r2_outage,recovery
+roach7,720.609,721.625,,0,0,2070465,0,6063481,3762572,0,cfg2_C_r2_outage,recovery
+roach8,720.609,721.437,,0,0,3524199,0,6063233,4470752,0,cfg2_C_r2_outage,recovery
+roach9,720.609,721.656,,0,0,15491234,0,16565990,16407046,0,cfg2_C_r2_outage,recovery

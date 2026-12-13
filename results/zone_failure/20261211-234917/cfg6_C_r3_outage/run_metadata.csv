@@ -1,0 +1,2 @@
+run_id,config,mix,control,zone,probe_gateway,placement_gateway,store_dead_after,planned_outage_s
+cfg6_C_r3_outage,6,C,False,us-east-1b,roach1,roach1,00:05:00,600

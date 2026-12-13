@@ -1,0 +1,5 @@
+I261210 02:42:31.019088 1 workload/cli/run.go:649  [-] 1  random seed: 4489180681537722192
+I261210 02:42:31.019384 1 workload/cli/run.go:460  [-] 2  creating load generator...
+I261210 02:42:31.377280 1 workload/cli/run.go:499  [-] 3  creating load generator... done (took 357.894488ms)
+E261210 02:43:29.994256 1 workload/cli/run.go:578  [-] 4  unexpected EOF
+E261210 02:43:33.641149 1 workload/cli/run.go:578  [-] 5  ERROR: result is ambiguous: error=ba: Put [/Table/106/1/"user5236221497909207955"/6/1], EndTxn(parallel commit) [/Table/106/1/"user5236221497909207955"/6/1], [txn: 995f92e0], [protect-ambiguous-replay] RPC error: grpc: grpc: the client connection is closing [code 1/Canceled] [exhausted] (last error: failed to send RPC: sending to all replicas failed; last error: ba: Put [/Table/106/1/"user5236221497909207955"/6/1], EndTxn(parallel commit) [/Table/106/1/"user5236221497909207955"/6/1], [txn: 995f92e0], [protect-ambiguous-replay] RPC error: grpc: grpc: the client connection is closing [code 1/Canceled]) (SQLSTATE 40003)

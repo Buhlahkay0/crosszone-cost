@@ -1,0 +1,178 @@
+start_s,end_s,error,range_id,voting_replicas,replica_localities,run_id,phase
+0.063,3.094,Replica placement query timed out,,,,cfg6_C_r1_outage,healthy
+10.016,12.641,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,healthy
+10.016,12.641,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,healthy
+10.016,12.641,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,healthy
+20.016,23.047,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,healthy
+20.016,23.047,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,healthy
+20.016,23.047,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,healthy
+30.016,33.063,Replica placement query timed out,,,,cfg6_C_r1_outage,healthy
+40.031,43.094,Replica placement query timed out,,,,cfg6_C_r1_outage,healthy
+50.047,53.11,Replica placement query timed out,,,,cfg6_C_r1_outage,healthy
+60.078,63.203,Replica placement query timed out,,,,cfg6_C_r1_outage,boundary
+70.094,73.156,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+80.11,83.156,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+90.125,92.11,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+90.125,92.11,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+90.125,92.11,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+100.125,102.188,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+100.125,102.188,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+100.125,102.188,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+110.125,113.172,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+120.297,124.188,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+130.297,133.375,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+140.297,142.953,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+140.297,142.953,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+140.297,142.953,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+150.297,153.0,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+150.297,153.0,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+150.297,153.0,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+160.313,162.156,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+160.313,162.156,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+160.313,162.156,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+170.313,172.266,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+170.313,172.266,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+170.313,172.266,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+180.313,183.078,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+180.313,183.078,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+180.313,183.078,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+190.313,192.969,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+190.313,192.969,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+190.313,192.969,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+200.328,202.313,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+200.328,202.313,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+200.328,202.313,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+210.328,212.391,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+210.328,212.391,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+210.328,212.391,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+220.344,223.406,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+230.344,232.078,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+230.344,232.078,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+230.344,232.078,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+240.36,242.11,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+240.36,242.11,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+240.36,242.11,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+250.375,252.547,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+250.375,252.547,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+250.375,252.547,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+260.391,262.063,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+260.391,262.063,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+260.391,262.063,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+270.406,272.188,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+270.406,272.188,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+270.406,272.188,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+280.406,282.281,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+280.406,282.281,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+280.406,282.281,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+290.406,292.547,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+290.406,292.547,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+290.406,292.547,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+300.406,302.344,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+300.406,302.344,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+300.406,302.344,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+310.422,312.86,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+310.422,312.86,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+310.422,312.86,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+320.438,322.672,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+320.438,322.672,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+320.438,322.672,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+330.438,332.36,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+330.438,332.36,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+330.438,332.36,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+340.438,342.375,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+340.438,342.375,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+340.438,342.375,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+350.438,352.203,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+350.438,352.203,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+350.438,352.203,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+360.453,363.485,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+370.469,373.156,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+370.469,373.156,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+370.469,373.156,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+380.485,382.594,,75,"{2,8,6}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+380.485,382.594,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+380.485,382.594,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+390.5,392.906,,75,"{8,6,4}","{""region=us-east-1,zone=us-east-1c"",""region=us-west-2,zone=us-west-2a"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+390.5,392.906,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+390.5,392.906,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+400.5,402.344,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+400.5,402.344,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+400.5,402.344,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+410.516,412.781,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+410.516,412.781,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+410.516,412.781,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+420.531,422.672,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+420.531,422.672,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+420.531,422.672,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+430.531,432.531,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+430.531,432.531,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+430.531,432.531,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+440.531,442.828,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+440.531,442.828,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+440.531,442.828,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+450.547,452.469,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+450.547,452.469,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+450.547,452.469,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+460.547,463.641,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+470.563,473.094,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+470.563,473.094,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+470.563,473.094,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+480.547,482.828,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+480.547,482.828,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+480.547,482.828,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+490.547,493.0,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+490.547,493.0,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+490.547,493.0,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+500.563,502.703,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+500.563,502.703,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+500.563,502.703,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+510.578,513.688,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+520.594,523.688,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+530.594,533.656,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+540.61,543.344,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+540.61,543.344,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+540.61,543.344,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+550.61,553.719,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+560.61,562.391,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+560.61,562.391,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+560.61,562.391,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+570.61,573.031,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+570.61,573.031,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+570.61,573.031,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+580.625,583.61,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+580.625,583.61,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+580.625,583.61,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+590.625,593.625,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+590.625,593.625,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+590.625,593.625,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+600.625,602.969,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+600.625,602.969,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+600.625,602.969,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+610.625,613.453,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+610.625,613.453,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+610.625,613.453,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+620.625,623.375,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+620.625,623.375,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+620.625,623.375,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+630.641,633.688,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+640.656,643.719,Replica placement query timed out,,,,cfg6_C_r1_outage,outage
+650.672,652.531,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,outage
+650.672,652.531,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,outage
+650.672,652.531,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,outage
+660.688,663.344,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,boundary
+660.688,663.344,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,boundary
+660.688,663.344,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,boundary
+670.703,673.766,Replica placement query timed out,,,,cfg6_C_r1_outage,recovery
+680.719,683.313,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,recovery
+680.719,683.313,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,recovery
+680.719,683.313,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,recovery
+690.719,693.188,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,recovery
+690.719,693.188,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,recovery
+690.719,693.188,,77,"{1,7,3}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,recovery
+700.719,703.766,Replica placement query timed out,,,,cfg6_C_r1_outage,recovery
+710.735,713.735,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,recovery
+710.735,713.735,,76,"{1,8,7}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,recovery
+710.735,713.735,,77,"{2,7,3}","{""region=us-east-1,zone=us-east-1b"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,recovery
+720.735,723.375,,75,"{4,5,6}","{""region=us-east-1,zone=us-east-1c"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_C_r1_outage,recovery
+720.735,723.375,,76,"{2,8,7}","{""region=us-east-1,zone=us-east-1b"",""region=us-west-2,zone=us-west-2b"",""region=eu-west-1,zone=eu-west-1b""}",cfg6_C_r1_outage,recovery
+720.735,723.375,,77,"{2,7,3}","{""region=us-east-1,zone=us-east-1b"",""region=eu-west-1,zone=eu-west-1a"",""region=us-west-2,zone=us-west-2b""}",cfg6_C_r1_outage,recovery

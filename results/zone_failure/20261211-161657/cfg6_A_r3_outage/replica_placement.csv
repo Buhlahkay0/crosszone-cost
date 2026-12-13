@@ -1,0 +1,182 @@
+start_s,end_s,error,range_id,voting_replicas,replica_localities,run_id,phase
+0.047,2.0,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,healthy
+0.047,2.0,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,healthy
+10.016,12.391,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,healthy
+20.016,22.219,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,healthy
+20.016,22.219,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,healthy
+30.031,31.875,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,healthy
+30.031,31.875,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,healthy
+40.031,42.11,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,healthy
+40.031,42.11,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,healthy
+50.031,51.86,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,healthy
+50.031,51.86,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,healthy
+60.047,63.125,Replica placement query timed out,,,,cfg6_A_r3_outage,boundary
+70.047,71.953,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+70.047,71.953,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+80.063,81.953,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+80.063,81.953,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+90.078,91.719,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+90.078,91.719,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+100.078,101.781,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+100.078,101.781,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+110.078,111.813,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+110.078,111.813,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+120.094,121.844,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+120.094,121.844,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+130.11,131.875,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+130.11,131.875,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+140.125,142.0,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+140.125,142.0,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+150.141,151.891,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+150.141,151.891,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+160.141,161.875,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+160.141,161.875,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+170.156,172.078,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+170.156,172.078,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+180.156,182.188,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+180.156,182.188,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+190.172,192.0,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+190.172,192.0,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+200.172,202.266,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+200.172,202.266,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+210.188,211.828,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+210.188,211.828,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+220.188,222.047,"ERROR: remote wall time is too far ahead (2.667929742s) to be trustworthy
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+230.188,232.656,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+230.188,232.656,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+240.188,242.078,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+240.188,242.078,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+250.203,251.719,"ERROR: remote wall time is too far ahead (2.503828211s) to be trustworthy
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+260.219,262.11,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+260.219,262.11,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+270.235,272.094,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+270.235,272.094,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+280.235,282.078,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+280.235,282.078,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+290.235,291.813,"ERROR: remote wall time is too far ahead (1.604761533s) to be trustworthy
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+300.25,302.235,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+300.25,302.235,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+310.266,312.094,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+310.266,312.094,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+320.266,322.625,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+330.281,331.938,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+330.281,331.938,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+340.297,341.953,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+340.297,341.953,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+350.313,352.016,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+350.313,352.016,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+360.328,362.688,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+360.328,362.688,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+370.328,372.156,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+370.328,372.156,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+380.344,382.922,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+390.344,393.094,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+390.344,393.094,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+400.344,402.172,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+400.344,402.172,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+410.344,412.438,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+420.36,422.531,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+420.36,422.531,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+430.375,432.016,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+430.375,432.016,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+440.391,442.5,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+450.406,451.922,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+450.406,451.922,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+460.391,461.953,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+460.391,461.953,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+470.422,472.781,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+480.422,482.656,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+480.422,482.656,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+490.438,492.406,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+490.438,492.406,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+500.453,502.797,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+510.469,512.625,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+510.469,512.625,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+520.485,522.266,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+520.485,522.266,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+530.485,532.547,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+540.5,542.813,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+540.5,542.813,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+550.516,552.578,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+550.516,552.578,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+560.531,562.656,"ERROR: cannot dial server.
+Is the server running?
+If the server is running, check --host client-side and --advertise server-side.
+
+failed to connect to `host=localhost user=root database=`: failed to receive message (timeout: context deadline exceeded)
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+570.547,572.172,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+570.547,572.172,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+580.547,582.266,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+580.547,582.266,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+590.563,592.766,"ERROR: collecting referenced descriptors: remote wall time is too far ahead (1.654901736s) to be trustworthy
+Failed running ""sql""",,,,cfg6_A_r3_outage,outage
+600.563,602.391,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+600.563,602.391,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+610.578,612.625,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+610.578,612.625,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+620.578,622.453,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+620.578,622.453,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+630.594,632.297,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+630.594,632.297,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+640.594,642.156,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+640.594,642.156,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+650.594,652.36,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,outage
+650.594,652.36,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,outage
+660.594,662.781,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,boundary
+660.594,662.781,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,boundary
+670.61,672.688,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,recovery
+670.61,672.688,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,recovery
+680.625,682.235,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,recovery
+680.625,682.235,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,recovery
+690.641,692.25,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,recovery
+690.641,692.25,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,recovery
+700.656,702.25,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,recovery
+700.656,702.25,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,recovery
+710.656,712.391,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,recovery
+710.656,712.391,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,recovery
+720.672,722.766,,75,"{1,8,5}","{""region=us-east-1,zone=us-east-1a"",""region=eu-west-1,zone=eu-west-1c"",""region=us-west-2,zone=us-west-2a""}",cfg6_A_r3_outage,recovery
+720.672,722.766,,77,"{1,2,3}","{""region=us-east-1,zone=us-east-1a"",""region=us-west-2,zone=us-west-2c"",""region=eu-west-1,zone=eu-west-1a""}",cfg6_A_r3_outage,recovery
