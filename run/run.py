@@ -64,22 +64,19 @@ from cost_calc import calculate_cost, cost_summary, print_totals, save_costs
 RESULTS = ROOT / "results" / "raw"
 CLIENT = "client1"
 CONCURRENCY = 8
-YCSB_TABLE = "TABLE ycsb.usertable"   # what setup_sql configures; TPC-C configures its whole database
 
 CONFIGS = {
     1: {"preset": "single-zone", "targets": "all"},
     2: {"preset": "three-zone", "targets": "all"},
     3: {"preset": "three-zone", "targets": "local"},
     4: {"preset": "three-zone", "targets": "local",
-        "setup_sql": f"ALTER {YCSB_TABLE} CONFIGURE ZONE USING "
-                     "constraints = '[]', lease_preferences = '[[+zone=us-east-1a]]'"},
+        "lease_preferences": "[[+zone=us-east-1a]]"},
     5: {"preset": "three-zone", "targets": "all",
         "url_options": "&options=-c%20default_transaction_use_follower_reads%3Don",
         "workload_flags": ["--tolerate-errors"],
         "mixes": ["C"]},
     6: {"preset": "three-region", "targets": "region",
-        "setup_sql": f"ALTER {YCSB_TABLE} CONFIGURE ZONE USING "
-                     "constraints = '[]', lease_preferences = '[[+region=us-east-1]]'"},
+        "lease_preferences": "[[+region=us-east-1]]"},
 }
 MIXES = ["A", "B", "C"]
 TPCC = "tpcc"           # TPC-C's stand-in for a mix (run ids, summary.csv's mix column)
@@ -91,8 +88,18 @@ def mixes_for(config, mixes):
     return [mix for mix in mixes if mix in CONFIGS[config].get("mixes", [*MIXES, TPCC])]
 
 
-def workload_name(mix):
-    return "tpcc" if mix == TPCC else "ycsb"
+def data_target(mix):
+    """What holds the workload's data: YCSB's one table, or TPC-C's whole database."""
+    return "DATABASE tpcc" if mix == TPCC else "TABLE ycsb.usertable"
+
+
+def setup_sql(config, mix):
+    """SQL that pins this config's leases for the workload's data, or None if the config doesn't pin them."""
+    preferences = CONFIGS[config].get("lease_preferences")
+    if not preferences:
+        return None
+    return (f"ALTER {data_target(mix)} CONFIGURE ZONE USING "
+            f"constraints = '[]', lease_preferences = '{preferences}'")
 
 
 def workload_args(mix, warehouses):
@@ -139,12 +146,11 @@ def target_nodes(config, topology):
     return [m["name"] for m in nodes]
 
 
-def lease_zones(mix="A"):
+def lease_zones(mix):
     """Zone of each usertable range's leaseholder (every range of the tpcc database for TPC-C),
     e.g. "us-east-1a us-east-1a us-east-1b".
     Leases can move during a run, so run_single reads this before and after measuring."""
-    source = "DATABASE tpcc" if mix == TPCC else YCSB_TABLE
-    result = cluster.sql(f"SELECT lease_holder_locality FROM [SHOW RANGES FROM {source} "
+    result = cluster.sql(f"SELECT lease_holder_locality FROM [SHOW RANGES FROM {data_target(mix)} "
                          "WITH DETAILS] ORDER BY range_id")
     return " ".join(line.split("zone=")[-1] for line in result.stdout.splitlines()[1:])
 
@@ -317,11 +323,9 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology, warehouses
     common = [*workload_args(mix, warehouses), *CONFIGS[config].get("workload_flags", [])]
     log(f"{run_id}: client talks to {len(urls)} node(s)")
 
-    setup_sql = CONFIGS[config].get("setup_sql")
-    if setup_sql and mix == TPCC:
-        setup_sql = setup_sql.replace(YCSB_TABLE, "DATABASE tpcc")
-    if setup_sql:
-        setup = cluster.sql(setup_sql, check=False)
+    sql = setup_sql(config, mix)
+    if sql:
+        setup = cluster.sql(sql, check=False)
         if setup.returncode != 0:
             sys.exit(f"setup SQL failed:\n{setup.stderr}")
 

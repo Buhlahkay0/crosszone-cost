@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from run import (CLIENT, CONCURRENCY, CONFIGS, MIXES, cluster, collect_traffic,
-                 db_url, log, mixes_for, start_cluster, target_nodes, workload,
+                 db_url, log, mixes_for, setup_sql, start_cluster, target_nodes, workload,
                  write_csv)
 from cost_calc import calculate_cost, cost_summary, save_costs
 
@@ -86,8 +86,9 @@ def run_case(config, mix, repeat, control, args, batch):
     log(f"{run_id}: target zone {zone}")
     folder = batch / run_id
     folder.mkdir(parents=True)
-    if "setup_sql" in settings:
-        cluster.sql(settings["setup_sql"])
+    sql = setup_sql(config, mix)
+    if sql:
+        cluster.sql(sql)
     urls = [db_url(node) + settings.get("url_options", "") for node in target_nodes(config, topology)]
     common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
     warm = workload(["run", *common, *settings.get("workload_flags", []), f"--duration={args.warmup}s", *urls])
