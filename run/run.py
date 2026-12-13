@@ -155,10 +155,10 @@ def lease_zones(mix):
     return " ".join(line.split("zone=")[-1] for line in result.stdout.splitlines()[1:])
 
 
-def workload(args_list, capture=True):
+def workload(args_list, capture=True, timeout=None):
     """Run 'cockroach workload ...' inside the client container."""
     command = ["docker", "exec", cluster.container(CLIENT), "./cockroach", "workload", *args_list]
-    return subprocess.run(command, capture_output=capture, text=True)
+    return subprocess.run(command, capture_output=capture, text=True, timeout=timeout)
 
 
 def netagent(member, *args_list):
@@ -166,14 +166,14 @@ def netagent(member, *args_list):
     return subprocess.run(command, capture_output=True, text=True, check=True)
 
 
-def node_vars(node):
+def node_vars(node, timeout=None):
     """Magic function that gets a node's /_status/vars page (every counter it keeps). Fetched with wget inside the
     node's netagent, which shares the node's network, so it goes over localhost and adds
     no traffic between machines.
     https://www.cockroachlabs.com/docs/stable/monitoring-and-alerting#prometheus-endpoint"""
     command = ["docker", "exec", cluster.container(f"net-{node}"),
                "wget", "-qO-", f"http://localhost:{cluster.HTTP_PORT}/_status/vars"]
-    return subprocess.run(command, capture_output=True, text=True, check=True).stdout
+    return subprocess.run(command, capture_output=True, text=True, check=True, timeout=timeout).stdout
 
 
 def follower_reads(topology):
@@ -398,22 +398,33 @@ def run_single(config, mix, repeat, warmup, duration, idle, topology, warehouses
 
 def start_cluster(preset, mix="A", warehouses=WAREHOUSES):
     """Fresh cluster loaded with the data `mix` needs: YCSB's usertable, or TPC-C's `warehouses` warehouses."""
-    log(f"starting fresh cluster: {preset}")
-    t0 = time.time()
-    cluster.down(quiet=True)
-    cluster.up(preset, quiet=True)
-    if mix == TPCC:
-        log(f"loading TPC-C data ({warehouses} warehouses)")
-        # INSERT, not the default IMPORT: IMPORT runs out of memory with --max-sql-memory=128MiB.
-        init = workload(["init", "tpcc", f"--warehouses={warehouses}", "--data-loader=INSERT", db_url("roach1")])
-    else:
-        log("loading YCSB data")
-        init = workload(["init", "ycsb", db_url("roach1")])
-    if init.returncode != 0:
-        sys.exit(f"workload init failed:\n{init.stderr[-2000:]}")
-    time.sleep(10)
-    log(f"cluster ready in {time.time() - t0:.0f}s")
-    return cluster.read_topology()
+    attempts = 1 if mix == TPCC else 3
+    transient_errors = ("remote wall time is too far ahead", "lost quorum", "replica unavailable")
+    t0 = time.monotonic()
+    for attempt in range(1, attempts + 1):
+        log(f"starting fresh cluster: {preset} (attempt {attempt}/{attempts})")
+        cluster.down(quiet=True)
+        cluster.up(preset, quiet=True)
+        if mix == TPCC:
+            log(f"loading TPC-C data ({warehouses} warehouses)")
+            # INSERT avoids the memory limit that the default IMPORT can exceed.
+            init = workload(["init", "tpcc", f"--warehouses={warehouses}",
+                             "--data-loader=INSERT", db_url("roach1")])
+        else:
+            log("loading YCSB data")
+            init = workload(["init", "ycsb", db_url("roach1")])
+        if init.returncode == 0:
+            time.sleep(10)
+            log(f"cluster ready in {time.monotonic() - t0:.0f}s")
+            return cluster.read_topology()
+
+        # An ambiguous import may have partially committed. Recreate the test
+        # cluster before retrying so every attempt starts with an empty database.
+        error = init.stderr.lower()
+        reason = next((message for message in transient_errors if message in error), None)
+        if reason is None or attempt == attempts:
+            sys.exit(f"workload init failed (attempt {attempt}/{attempts}):\n{init.stderr[-2000:]}")
+        log(f"YCSB setup failed ({reason}). Retrying with a fresh cluster.")
 
 
 def run_matrix(configs, mixes, repeats, warmup, duration, idle, keep, warehouses=WAREHOUSES):

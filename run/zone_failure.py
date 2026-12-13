@@ -4,13 +4,16 @@ import re
 import shutil
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from pathlib import Path
 from uuid import uuid4
 
 from run import (CLIENT, CONCURRENCY, CONFIGS, MIXES, cluster, collect_traffic,
-                 db_url, log, mixes_for, setup_sql, start_cluster, target_nodes, workload,
-                 write_csv)
+                 db_url, log, mixes_for, parse_workload_summary, setup_sql, start_cluster,
+                 target_nodes, workload, write_csv)
 from cost_calc import calculate_cost, cost_summary, save_costs
+from zone_failure_metrics import Observer
 
 
 RESULTS = Path(__file__).resolve().parents[1] / "results" / "zone_failure"
@@ -78,28 +81,68 @@ def save_phases(folder, snapshots, output):
     write_csv(folder / "phases.csv", summaries)
 
 
-def run_case(config, mix, repeat, control, args, batch):
+def wait_for_workload(process, seconds, phase, folder):
+    try:
+        process.wait(timeout=max(0, seconds))
+    except subprocess.TimeoutExpired:
+        return
+    raise RuntimeError(f"YCSB exited during {phase} with exit code {process.returncode}. "
+                       f"See {folder / 'workload-errors.log'}")
+
+
+def prepare_case(config, mix, common, warmup, folder):
     settings = CONFIGS[config]
-    topology = start_cluster(settings["preset"])
-    zone, containers = failure_nodes(topology, args.zone)
+    timeout = warmup + 60
+    sql = setup_sql(config, mix)
+    for attempt in (1, 2):
+        topology = start_cluster(settings["preset"], mix)
+        if sql:
+            cluster.sql(sql)
+        urls = [db_url(node) + settings.get("url_options", "") for node in target_nodes(config, topology)]
+        log(f"{folder.name}: warming up (attempt {attempt}/2)")
+        try:
+            warm = workload(["run", *common, "--tolerate-errors", f"--duration={warmup}s", *urls],
+                            timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            stdout = (error.stdout or b"").decode(errors="replace")
+            stderr = (error.stderr or b"").decode(errors="replace")
+            reason = f"exceeded the host's {timeout}-second limit"
+            retry = True
+        else:
+            stdout, stderr = warm.stdout, warm.stderr
+            if warm.returncode == 0 and int(parse_workload_summary(stdout)["ops_total"] or 0) > 0:
+                return topology, urls
+            reason = f"exit code {warm.returncode}" if warm.returncode else "no successful operations"
+            retry = "failed to initialize the load generator: context canceled" in stderr.lower()
+
+        (folder / f"warmup-attempt-{attempt}.log").write_text(stdout, encoding="utf-8")
+        errors = folder / f"warmup-attempt-{attempt}-errors.log"
+        errors.write_text(stderr, encoding="utf-8")
+        if attempt == 2 or not retry:
+            raise RuntimeError(f"YCSB warm-up failed for {folder.name} ({reason}). See {errors}")
+        log(f"{folder.name}: warm-up failed ({reason}). Retrying with a fresh cluster.")
+
+
+def run_case(config, mix, repeat, control, args, batch):
     run_id = f"cfg{config}_{mix}_r{repeat}_{'control' if control else 'outage'}"
-    log(f"{run_id}: target zone {zone}")
     folder = batch / run_id
     folder.mkdir(parents=True)
-    sql = setup_sql(config, mix)
-    if sql:
-        cluster.sql(sql)
-    urls = [db_url(node) + settings.get("url_options", "") for node in target_nodes(config, topology)]
     common = ["ycsb", f"--workload={mix}", f"--concurrency={CONCURRENCY}"]
-    warm = workload(["run", *common, *settings.get("workload_flags", []), f"--duration={args.warmup}s", *urls])
-    warm.check_returncode()
+    topology, urls = prepare_case(config, mix, common, args.warmup, folder)
+    zone, containers = failure_nodes(topology, args.zone)
+    log(f"{run_id}: target zone {zone}")
 
-    # Keep the same client process and connection pool through failure and recovery.
+    # The host's phase deadlines control the run. A timer inside Docker can
+    # finish early relative to those deadlines if the VM's time jumps.
     command = ["docker", "exec", cluster.container(CLIENT), "./cockroach", "workload",
-               "run", *common, "--tolerate-errors", f"--duration={args.healthy + args.outage + args.recovery + 60}s", *urls]
+               "run", *common, "--tolerate-errors", "--duration=0s", *urls]
     events = []
     snapshots = []
-    with (folder / "workload.log").open("w") as stdout, (folder / "workload-errors.log").open("w") as stderr:
+    with ExitStack() as stack:
+        stdout = stack.enter_context((folder / "workload.log").open("w"))
+        stderr = stack.enter_context((folder / "workload-errors.log").open("w"))
+        observer = Observer(config, mix, control, topology, zone, folder)
+        snapshots_worker = stack.enter_context(ThreadPoolExecutor(max_workers=1))
         started = time.monotonic()
         traffic = collect_traffic(run_id, topology)
         origin = time.monotonic()
@@ -107,19 +150,22 @@ def run_case(config, mix, repeat, control, args, batch):
         process = subprocess.Popen(command, stdout=stdout, stderr=stderr)
         restore = False
         try:
+            stack.callback(observer.close, events, args.outage)
+            observer.start(origin)
             before = first
+            phase_started = origin
             for phase, seconds, action in (("healthy", args.healthy, "kill"),
                                            ("outage", args.outage, "start"),
                                            ("recovery", args.recovery, None)):
-                try:
-                    process.wait(timeout=seconds)
-                except subprocess.TimeoutExpired:
-                    pass
+                deadline = phase_started + seconds
+                if action:
+                    wait_for_workload(process, deadline - time.monotonic() - 2, phase, folder)
+                    pending = snapshots_worker.submit(take_snapshot, run_id, topology, origin)
+                    wait_for_workload(process, deadline - time.monotonic(), phase, folder)
                 else:
-                    raise RuntimeError(f"YCSB exited during {phase}. See {folder / 'workload-errors.log'}")
-                after = take_snapshot(run_id, topology, origin)
-                snapshots.append((phase, before, after))
-                before = after
+                    wait_for_workload(process, deadline - time.monotonic(), phase, folder)
+                    after = take_snapshot(run_id, topology, origin)
+                    snapshots.append((phase, before, after))
                 if action:
                     log(f"{run_id}: {'control marker' if control else action} at the end of {phase}")
                     start = time.monotonic() - origin
@@ -132,6 +178,9 @@ def run_case(config, mix, repeat, control, args, batch):
                     end = time.monotonic() - origin
                     events.append({"event": action, "zone": zone, "control": control,
                                    "start_s": round(start, 3), "end_s": round(end, 3)})
+                    phase_started = origin + end
+                    after = pending.result()
+                    snapshots.append((phase, before, after))
                     # Measure transitions separately from the steady phase on either side.
                     before = take_snapshot(run_id, topology, origin)
                     snapshots.append((action, after, before))
@@ -147,18 +196,20 @@ def run_case(config, mix, repeat, control, args, batch):
             save_phases(folder, snapshots, (folder / "workload.log").read_text(errors="replace"))
 
 
-def main():
+def main(*, results=RESULTS):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--configs", nargs="+", type=int, choices=CONFIGS, default=sorted(CONFIGS))
     parser.add_argument("--mixes", nargs="+", choices=MIXES, default=MIXES,
-                        help="workloads to test (default: A B C)")
+                        help="workloads to test (default: %(default)s)")
     parser.add_argument("--repeats", type=int, default=3,
-                        help="repeats per configuration and workload (default: 3)")
+                        help="repeats per configuration and workload (default: %(default)s)")
     parser.add_argument("--zone", help="zone to fail (default: another zone in the client's region if available)")
     parser.add_argument("--warmup", type=int, default=300)
     parser.add_argument("--healthy", type=int, default=60)
-    parser.add_argument("--outage", type=int, default=60)
-    parser.add_argument("--recovery", type=int, default=60)
+    parser.add_argument("--outage", type=int, default=600,
+                        help="seconds with zone down (default: %(default)s)")
+    parser.add_argument("--recovery", type=int, default=60,
+                        help="seconds to observe after restart (default: %(default)s)")
     parser.add_argument("--no-control", action="store_true")
     parser.add_argument("--overwrite", metavar="TIMESTAMP", help="replace an existing results batch after all runs succeed")
     args = parser.parse_args()
@@ -178,13 +229,13 @@ def main():
     if args.overwrite:
         if not re.fullmatch(r"[0-9]{8}-[0-9]{6}", args.overwrite):
             parser.error("--overwrite requires an existing batch timestamp in YYYYMMDD-HHMMSS format")
-        destination = RESULTS / args.overwrite
-        if not destination.is_dir() or destination.resolve() != RESULTS.resolve() / args.overwrite:
+        destination = results / args.overwrite
+        if not destination.is_dir() or destination.resolve() != results.resolve() / args.overwrite:
             parser.error(f"no local results batch named {args.overwrite}")
-        batch = RESULTS / f"rerun-{args.overwrite}-{uuid4().hex}"
+        batch = results / f"rerun-{args.overwrite}-{uuid4().hex}"
         batch.mkdir()
     else:
-        batch = RESULTS / time.strftime("%Y%m%d-%H%M%S")
+        batch = results / time.strftime("%Y%m%d-%H%M%S")
         batch.mkdir(parents=True)
     try:
         for config, mix in cases:
@@ -201,7 +252,7 @@ def main():
         except OSError:
             backup.rename(destination)
             raise
-        if backup.resolve() != RESULTS.resolve() / backup.name:
+        if backup.resolve() != results.resolve() / backup.name:
             raise RuntimeError(f"Cannot remove backup outside the results directory: {backup}")
         shutil.rmtree(backup)
         batch = destination
