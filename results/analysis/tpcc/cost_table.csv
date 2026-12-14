@@ -1,0 +1,6 @@
+Config,Mix,Workload $/M ops,Background $/hour
+1 Single zone,tpcc,0.0000 (0.0000–0.0000),0.000 (0.000–0.000)
+2 Three zones,tpcc,0.7663 (0.7282–0.8352),0.043 (0.042–0.045)
+3 Local routing,tpcc,0.6275 (0.5273–0.7689),0.049 (0.045–0.051)
+4 Pinned leaseholder,tpcc,0.3730 (0.3391–0.4230),0.048 (0.047–0.051)
+6 Three regions,tpcc,0.8614 (0.6826–1.1353),0.061 (0.058–0.062)

@@ -1,0 +1,5 @@
+config,name,mix,raw_savings,workload_savings
+1,Single zone,tpcc,1.0,1.0
+3,Local routing,tpcc,0.1996276422478407,0.1811702492914855
+4,Pinned leaseholder,tpcc,0.43383532255643453,0.5132515920133486
+6,Three regions,tpcc,-0.29356560718320557,-0.12402121843374303
