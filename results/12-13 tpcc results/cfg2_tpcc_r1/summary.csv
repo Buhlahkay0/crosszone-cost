@@ -1,0 +1,2 @@
+run_id,config,preset,mix,repeat,started,warmup_s,duration_s,metered_s,concurrency,warehouses,targets,lease_zones_start,lease_zones_end,follower_reads,elapsed_s,errors,ops_total,ops_per_sec,avg_ms,p50_ms,p95_ms,p99_ms,pmax_ms
+cfg2_tpcc_r1,2,three-zone,tpcc,1,2026-12-13 16:02:37,300,300,344.5,8,5,9,us-east-1c us-east-1c us-east-1c,us-east-1b us-east-1a us-east-1c,96,300.0,0,12084,40.3,198.5,176.2,436.2,671.1,1610.6
