@@ -54,6 +54,10 @@ output files are the same as for YCSB.
   `ycsb.usertable`. Config 5 is skipped: follower reads make every transaction
   read-only, and TPC-C writes.
 
+The full TPC-C matrix (configs 1–4 and 6, 3 repeats) is in `results/12-13 tpcc results/`.
+`python3 analysis/tpcc_table.py` turns it into the same cost, savings and latency
+tables as the YCSB analysis (background removed), in `results/analysis/tpcc/`.
+
 ## Zone-failure benchmark
 
 ```powershell
@@ -99,6 +103,12 @@ Phase costs use outbound byte counter deltas. Snapshots read the agents in seque
 so phase boundaries use approximate snapshot midpoints. Cost per million operations
 uses the rounded one-second throughput samples and is blank when no operations
 succeed. Compare the workload intervals against the event timestamps for recovery.
+
+`python3 analysis/zone_failure_table.py` summarizes all batches (mean, min and max
+over repeats; the newest batch wins when a case was run twice) into two tables in
+`results/analysis/`: `zone_failure_10min.csv` (downtime, recovery time and
+re-replication MB for the 10-minute outages) and `zone_failure_1min.csv` (outage
+throughput and recovery time for the 1-minute outages, compared with their controls).
 
 ## traffic.csv
  
