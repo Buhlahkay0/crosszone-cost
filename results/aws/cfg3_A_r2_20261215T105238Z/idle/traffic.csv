@@ -1,0 +1,11 @@
+run_id,from_node,from_zone,from_region,to_node,to_zone,to_region,class,bytes,packets,cross_zone,cross_region
+cfg3_A_r2,ec2-a,us-east-1a,us-east-1,ec2-b,us-east-1b,us-east-1,other,9465053,19964,1,0
+cfg3_A_r2,ec2-a,us-east-1a,us-east-1,ec2-c,us-east-1c,us-east-1,other,6571099,22922,1,0
+cfg3_A_r2,ec2-b,us-east-1b,us-east-1,ec2-a,us-east-1a,us-east-1,other,8074931,20184,1,0
+cfg3_A_r2,ec2-b,us-east-1b,us-east-1,ec2-c,us-east-1c,us-east-1,other,7103213,23290,1,0
+cfg3_A_r2,ec2-b,us-east-1b,us-east-1,ec2-client,us-east-1a,us-east-1,other,0,0,1,0
+cfg3_A_r2,ec2-c,us-east-1c,us-east-1,ec2-a,us-east-1a,us-east-1,other,6840080,23466,1,0
+cfg3_A_r2,ec2-c,us-east-1c,us-east-1,ec2-b,us-east-1b,us-east-1,other,7711256,22890,1,0
+cfg3_A_r2,ec2-c,us-east-1c,us-east-1,ec2-client,us-east-1a,us-east-1,other,0,0,1,0
+cfg3_A_r2,ec2-client,us-east-1a,us-east-1,ec2-b,us-east-1b,us-east-1,other,0,0,1,0
+cfg3_A_r2,ec2-client,us-east-1a,us-east-1,ec2-c,us-east-1c,us-east-1,other,0,0,1,0

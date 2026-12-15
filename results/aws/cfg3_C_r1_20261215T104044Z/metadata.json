@@ -1,0 +1,38 @@
+{
+  "run_id": "cfg3_C_r1",
+  "configuration": 3,
+  "mix": "C",
+  "repeat": 1,
+  "started_utc": "20261215T104044Z",
+  "warmup_s": 300,
+  "duration_s": 300,
+  "idle_s": 60,
+  "concurrency": 8,
+  "cockroach_image": "cockroachdb/cockroach:v25.2.4",
+  "gateways": [
+    "postgresql://root@172.31.12.86:26257?sslmode=disable",
+    "postgresql://root@172.31.12.86:26258?sslmode=disable",
+    "postgresql://root@172.31.12.86:26259?sslmode=disable"
+  ],
+  "host_ips_and_azs": {
+    "a": {
+      "private_ip": "172.31.12.86",
+      "zone": "us-east-1a"
+    },
+    "b": {
+      "private_ip": "172.31.82.251",
+      "zone": "us-east-1b"
+    },
+    "c": {
+      "private_ip": "172.31.20.182",
+      "zone": "us-east-1c"
+    },
+    "client": {
+      "private_ip": "172.31.7.170",
+      "zone": "us-east-1a"
+    }
+  },
+  "meter_scope": "Host-level outgoing cross-AZ packets; SQL/RPC not distinguished",
+  "pricing": "0.01 USD/decimal GB outbound + 0.01 inbound; model, not actual bill",
+  "db_data_reset": true
+}

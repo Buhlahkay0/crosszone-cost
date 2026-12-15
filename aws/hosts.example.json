@@ -1,0 +1,26 @@
+{
+  "region": "us-east-1",
+  "ssh_key": "C:/Users/YOUR_WINDOWS_USER/Downloads/csci5144-key.pem",
+  "hosts": {
+    "a": {
+      "ssh_host": "PUBLIC_IP_OF_DATABASE_EC2_IN_US_EAST_1A",
+      "private_ip": "10.0.1.10",
+      "ssh_user": "ubuntu"
+    },
+    "b": {
+      "ssh_host": "PUBLIC_IP_OF_DATABASE_EC2_IN_US_EAST_1B",
+      "private_ip": "10.0.2.10",
+      "ssh_user": "ubuntu"
+    },
+    "c": {
+      "ssh_host": "PUBLIC_IP_OF_DATABASE_EC2_IN_US_EAST_1C",
+      "private_ip": "10.0.3.10",
+      "ssh_user": "ubuntu"
+    },
+    "client": {
+      "ssh_host": "PUBLIC_IP_OF_YCSB_CLIENT_EC2_IN_US_EAST_1A",
+      "private_ip": "10.0.1.20",
+      "ssh_user": "ubuntu"
+    }
+  }
+}

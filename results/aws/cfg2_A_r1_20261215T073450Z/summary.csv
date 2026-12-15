@@ -1,0 +1,2 @@
+run_id,config,preset,mix,repeat,started,warmup_s,duration_s,metered_s,concurrency,targets,elapsed_s,errors,ops_total,ops_per_sec,avg_ms,p50_ms,p95_ms,p99_ms,pmax_ms
+cfg2_A_r1,2,three-zone-ec2,A,1,20261215T073450Z,30,30,31.36,8,9,30.0,0,51362,1712.0,4.7,5.0,10.0,14.7,88.1

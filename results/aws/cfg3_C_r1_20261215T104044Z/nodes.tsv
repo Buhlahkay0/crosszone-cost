@@ -1,0 +1,11 @@
+node_id	address	locality
+1	172.31.12.86:26357	region=us-east-1,zone=us-east-1a
+2	172.31.20.182:26359	region=us-east-1,zone=us-east-1c
+3	172.31.12.86:26359	region=us-east-1,zone=us-east-1a
+4	172.31.82.251:26357	region=us-east-1,zone=us-east-1b
+5	172.31.20.182:26357	region=us-east-1,zone=us-east-1c
+6	172.31.20.182:26358	region=us-east-1,zone=us-east-1c
+7	172.31.12.86:26358	region=us-east-1,zone=us-east-1a
+8	172.31.82.251:26358	region=us-east-1,zone=us-east-1b
+9	172.31.82.251:26359	region=us-east-1,zone=us-east-1b
+

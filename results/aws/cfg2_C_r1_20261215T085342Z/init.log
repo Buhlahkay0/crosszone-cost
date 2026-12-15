@@ -1,0 +1,6 @@
+
+--- stderr ---
+I261215 08:53:59.622077 1 workload/cli/run.go:649  [-] 1  random seed: 18180242582134771402
+I261215 08:53:59.674124 1 ccl/workloadccl/fixture.go:314  [-] 2  starting import of 1 tables
+I261215 08:54:01.024074 16 ccl/workloadccl/fixture.go:514  [-] 3  imported 14 MiB in usertable table (10000 rows, 0 index entries, took 1.270121222s, 11.17 MiB/s)
+I261215 08:54:01.024232 1 ccl/workloadccl/fixture.go:322  [-] 4  imported 14 MiB bytes in 1 tables (took 1.350049457s, 10.51 MiB/s)

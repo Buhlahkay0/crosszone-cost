@@ -1,0 +1,5 @@
+hosts.json
+*.pem
+__pycache__/
+
+CODEX_PROMPT.md
