@@ -13,6 +13,16 @@ from run import run
 from cost_calc import BYTES_PER_GB
 
 
+def no_cluster_reads():
+    """Fake the readings run_single takes from the cluster besides netagent: lease zones,
+    follower reads and CockroachDB's own byte counters (empty, so attribution.csv is empty)."""
+    stack = contextlib.ExitStack()
+    stack.enter_context(patch.object(run, "lease_zones", return_value="us-east-1a"))
+    stack.enter_context(patch.object(run, "follower_reads", return_value=0))
+    stack.enter_context(patch.object(run, "read_crdb_counters", return_value={}))
+    return stack
+
+
 class WorkflowTests(unittest.TestCase):
     def test_run_writes_traffic_summary_workload_and_cost_report(self):
         topology = [
@@ -32,8 +42,9 @@ class WorkflowTests(unittest.TestCase):
             output = io.StringIO()
             with patch.object(run, "ROOT", Path(directory)), patch.object(run, "RESULTS", Path(directory)), \
                     patch.object(run, "workload", return_value=result), \
-                    patch.object(run, "netagent", side_effect=netagent), contextlib.redirect_stdout(output):
-                run.run_single(2, "A", 1, 10, 20, topology)
+                    patch.object(run, "netagent", side_effect=netagent), no_cluster_reads(), \
+                    contextlib.redirect_stdout(output):
+                run.run_single(2, "A", 1, 10, 20, 0, topology)
             folder = Path(directory) / "cfg2_A_r1"
             self.assertTrue((folder / "workload.log").exists())
             with (folder / "traffic.csv").open(newline="") as file:
@@ -52,7 +63,7 @@ class WorkflowTests(unittest.TestCase):
     def test_matrix_saves_costs_for_every_mix_and_repeat(self):
         topology = cluster.members("three-zone")
         traffic = [{"from_region": "us-east-1", "from_zone": "a", "to_region": "us-east-1",
-                    "to_zone": "b", "bytes": BYTES_PER_GB, "cross_zone": 1}]
+                    "to_zone": "b", "class": "rpc", "bytes": BYTES_PER_GB, "cross_zone": 1}]
         stats = {key: "" for key in run.parse_workload_summary("")}
         stats.update(ops_total="250000", p99_ms="5.0")
         result = subprocess.CompletedProcess([], 0, stdout="workload output", stderr="")
@@ -63,12 +74,13 @@ class WorkflowTests(unittest.TestCase):
                     patch.object(run, "workload", return_value=result), patch.object(run, "netagent"), \
                     patch.object(run, "collect_traffic", return_value=traffic), \
                     patch.object(run, "parse_workload_summary", return_value=stats), \
-                    patch.object(run.cluster, "down") as shutdown, \
-                    patch("sys.argv", ["run.py", "matrix", "--configs", "2", "--mixes", "A", "C", "--repeats", "2"]), \
+                    patch.object(run.cluster, "down") as shutdown, no_cluster_reads(), \
+                    patch("sys.argv", ["run.py", "matrix", "--configs", "2", "--mixes", "A", "C", "--repeats", "2",
+                                       "--idle", "0"]), \
                     contextlib.redirect_stdout(io.StringIO()):
                 run.main()
             expected = {"cfg2_A_r1", "cfg2_A_r2", "cfg2_C_r1", "cfg2_C_r2"}
-            self.assertEqual({file.parent.name for file in root.rglob("cost.csv")}, expected)
+            self.assertEqual({file.parent.name for file in root.glob("*/cost.csv")}, expected)
             for name in expected:
                 with (root / name / "cost.csv").open(newline="") as file:
                     total = list(csv.DictReader(file))[-1]
@@ -88,9 +100,9 @@ class WorkflowTests(unittest.TestCase):
                 with patch.object(run, "ROOT", root), patch.object(run, "RESULTS", root), \
                         patch.object(run, "workload", return_value=result), patch.object(run, "netagent"), \
                         patch.object(run, "collect_traffic", return_value=[]), \
-                        patch.object(run, "parse_workload_summary", return_value=stats), \
+                        patch.object(run, "parse_workload_summary", return_value=stats), no_cluster_reads(), \
                         contextlib.redirect_stdout(io.StringIO()):
-                    run.run_single(1, "A", 1, 10, 20, topology)
+                    run.run_single(1, "A", 1, 10, 20, 0, topology)
                 with (root / "cfg1_A_r1" / "cost.csv").open(newline="") as file:
                     total = list(csv.DictReader(file))[-1]
                 self.assertEqual(float(total["traffic_gb"]), 0)

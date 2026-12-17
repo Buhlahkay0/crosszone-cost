@@ -10,10 +10,15 @@ from unittest.mock import patch
 import cost_calc
 
 
-def transfer(source_region, source_zone, destination_region, destination_zone, gb):
+def transfer(source_region, source_zone, destination_region, destination_zone, gb, traffic_class="rpc"):
     return {"from_region": source_region, "from_zone": source_zone,
             "to_region": destination_region, "to_zone": destination_zone,
-            "bytes": gb * cost_calc.BYTES_PER_GB}
+            "class": traffic_class, "bytes": gb * cost_calc.BYTES_PER_GB}
+
+
+def location(totals, kind, field):
+    """Add up one location's totals over every traffic class."""
+    return sum(values[field] for (k, _), values in totals.items() if k == kind)
 
 
 class CostCalculationTests(unittest.TestCase):
@@ -26,9 +31,9 @@ class CostCalculationTests(unittest.TestCase):
         for source, destination in cost_calc.INTER_REGION_RATES:
             rows.append(transfer(source, "a", destination, "a", 1))
         totals = cost_calc.calculate_cost(rows)
-        self.assertEqual(totals["same_zone"]["cost_usd"], 0)
-        self.assertAlmostEqual(totals["cross_zone"]["cost_usd"], 0.10)
-        self.assertAlmostEqual(totals["cross_region"]["cost_usd"], 0.12)
+        self.assertEqual(location(totals, "same_zone", "cost_usd"), 0)
+        self.assertAlmostEqual(location(totals, "cross_zone", "cost_usd"), 0.10)
+        self.assertAlmostEqual(location(totals, "cross_region", "cost_usd"), 0.12)
         self.assertEqual(sum(item["bytes"] for item in totals.values()), 21 * cost_calc.BYTES_PER_GB)
 
     def test_live_counters_count_outbound_once_for_all_classes(self):
@@ -43,16 +48,16 @@ class CostCalculationTests(unittest.TestCase):
         ]
         with patch("cost_calc.subprocess.run", side_effect=outputs) as run:
             totals = cost_calc.calculate_cost(cost_calc.live_traffic(topology))
-        self.assertEqual(totals["cross_zone"]["bytes"], 3 * gb)
-        self.assertAlmostEqual(totals["cross_zone"]["cost_usd"], 0.06)
+        self.assertEqual(location(totals, "cross_zone", "bytes"), 3 * gb)
+        self.assertAlmostEqual(location(totals, "cross_zone", "cost_usd"), 0.06)
         self.assertEqual(run.call_args_list[0].args[0],
                          ["docker", "exec", "crosszone-net-roach1-1", "netagent", "counters"])
 
     def test_saved_csv_uses_original_topology_and_prints_totals(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as folder:
             traffic = Path(folder) / "traffic.csv"
-            traffic.write_text("from_region,from_zone,to_region,to_zone,bytes\n"
-                               f"us-east-1,a,eu-west-1,b,{cost_calc.BYTES_PER_GB}\n")
+            traffic.write_text("from_region,from_zone,to_region,to_zone,class,bytes\n"
+                               f"us-east-1,a,eu-west-1,b,rpc,{cost_calc.BYTES_PER_GB}\n")
             output = io.StringIO()
             with patch("sys.argv", ["cost_calc.py", str(traffic)]), \
                     patch("cost_calc.read_topology", side_effect=AssertionError("must use saved topology")), \
@@ -60,8 +65,8 @@ class CostCalculationTests(unittest.TestCase):
                 cost_calc.main()
             with (Path(folder) / "cost.csv").open(newline="") as file:
                 rows = list(csv.DictReader(file))
-            self.assertEqual(len(rows), 4)
-            self.assertEqual(rows[-1]["category"], "total")
+            self.assertEqual(len(rows), 16)  # 4 categories x 4 classes
+            self.assertEqual((rows[-1]["category"], rows[-1]["class"]), ("total", "all"))
             self.assertEqual(float(rows[-1]["traffic_gb"]), 1.0)
             self.assertEqual(float(rows[-1]["estimated_cost_usd"]), 0.02)
             self.assertEqual(rows[-1]["cost_per_million_ops_usd"], "")
@@ -72,8 +77,8 @@ class CostCalculationTests(unittest.TestCase):
     def test_summary_operation_count_and_cli_override(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as folder:
             traffic = Path(folder) / "traffic.csv"
-            traffic.write_text("from_region,from_zone,to_region,to_zone,bytes\n"
-                               f"us-east-1,a,us-east-1,b,{cost_calc.BYTES_PER_GB}\n")
+            traffic.write_text("from_region,from_zone,to_region,to_zone,class,bytes\n"
+                               f"us-east-1,a,us-east-1,b,rpc,{cost_calc.BYTES_PER_GB}\n")
             (Path(folder) / "summary.csv").write_text("run_id,ops_total\nexample,250000\n")
             output_path = Path(folder) / "reports" / "costs.csv"
             for options, expected_operations, expected_cost in [
@@ -99,10 +104,10 @@ class CostCalculationTests(unittest.TestCase):
             transfer("us-east-1", "a", "us-east-1", "b", 2),
             transfer("us-east-1", "a", "eu-west-1", "b", 3),
         ])
-        rows = cost_calc.cost_summary(totals, 200000)
-        self.assertAlmostEqual(rows[1]["cost_per_million_ops_usd"], 0.2)
-        self.assertAlmostEqual(rows[2]["cost_per_million_ops_usd"], 0.3)
-        self.assertAlmostEqual(rows[-1]["cost_per_million_ops_usd"], 0.5)
+        rows = {(row["category"], row["class"]): row for row in cost_calc.cost_summary(totals, 200000)}
+        self.assertAlmostEqual(rows["cross_zone", "all"]["cost_per_million_ops_usd"], 0.2)
+        self.assertAlmostEqual(rows["cross_region", "all"]["cost_per_million_ops_usd"], 0.3)
+        self.assertAlmostEqual(rows["total", "all"]["cost_per_million_ops_usd"], 0.5)
         with self.assertRaisesRegex(ValueError, "nonnegative"):
             cost_calc.cost_summary(totals, -1)
 
@@ -111,7 +116,7 @@ class CostCalculationTests(unittest.TestCase):
             cost_calc.calculate_cost([transfer("us-east-1", "a", "us-east-1", "b", -1)])
         with self.assertRaisesRegex(ValueError, "No AWS transfer rate"):
             cost_calc.calculate_cost([transfer("us-east-1", "a", "ap-south-1", "b", 1)])
-        self.assertEqual(cost_calc.calculate_cost([])["same_zone"]["bytes"], 0)
+        self.assertEqual(location(cost_calc.calculate_cost([]), "same_zone", "bytes"), 0)
 
 
 if __name__ == "__main__":
