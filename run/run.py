@@ -4,7 +4,7 @@ Commonly used setups:
     python3 run/run.py smoke                    # Confirms if everything is working. Short test of config 2, mix A
     python3 run/run.py single 2 A               # Single full run: config 2, mix A, repeat 1
     python3 run/run.py single 3 B --repeat 2    # Single full run: config 3, mix B, repeat 2
-    python3 run/run.py matrix                   # Configs 1-3 x mixes A/B/C x 3 repeats
+    python3 run/run.py matrix                   # Configs 1-6 x mixes A/B/C x 3 repeats
     python3 run/run.py matrix --configs 2 --mixes A C --repeats 1   # Self explanatory
     python3 run/run.py smoke --workload tpcc                        # Same as smoke, but TPC-C
     python3 run/run.py single 2 --workload tpcc                     # TPC-C, config 2 (no mix)
