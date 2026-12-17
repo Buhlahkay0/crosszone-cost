@@ -364,9 +364,18 @@ monitoring. It costs money per second, not per operation.
 | `idle/summary.csv` | `run_id`, `phase` (`idle`), `started`, `duration_s` |
 | `idle/cost.csv` | Same columns as cost.csv. `operations` and `cost_per_million_ops_usd` are blank |
 
+## Tests
+
+```powershell
+python -m unittest test_cost_calc test_workflow aws/test_aws_runner.py
+```
+
+The tests fake Docker, so they don't need a running cluster. `test_cost_calc.py`
+checks the pricing and the cost report. `test_workflow.py` checks that a run and
+a matrix write the expected files and costs. `aws/test_aws_runner.py` covers the
+AWS harness.
+
 ## Known issues
 
-- `test_workflow.py` and `test_cost_calc.py` are out of date with the current
-  code and fail. `aws/test_aws_runner.py` covers the AWS harness and passes.
 - `run/zone_failure_metrics.py` reads range placement from
   `ycsb.public.usertable`, so the zone-failure runner only supports YCSB.
