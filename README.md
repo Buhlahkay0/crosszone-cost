@@ -224,6 +224,7 @@ python analysis/charts.py             # cost per million operations
 python analysis/charts2.py            # p99 latency
 python analysis/charts3.py            # cost and latency together
 python analysis/savings_chart.py      # savings vs. config 2, by mix
+python analysis/tpcc_chart.py         # TPC-C savings vs. config 2 -> results/figures/tpcc/
 python zone_failure_plots.py          # 1-minute zone-failure charts
 ```
 
