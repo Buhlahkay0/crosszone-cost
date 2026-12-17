@@ -1,4 +1,4 @@
-# Project notes (personal, not committed)
+# Project notes
 
 Things worth remembering about *why* the code is the way it is. The proposal
 (`5144_Proposal.pdf`) is the source of truth for scope and schedule.
